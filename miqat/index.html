@@ -707,6 +707,11 @@ button.ap{color:#fff;font-family:var(--ui)}
 .cf2 button:active{transform:scale(.95);background:#ffffff22}
 
 /* prayer card v3 — uniform columns + day line + detail panel */
+.card.tl{--c0:#f7f8fa;--card:color-mix(in srgb,var(--tp) 12%,var(--c0));background:linear-gradient(170deg,color-mix(in srgb,var(--tp) 19%,var(--c0)),color-mix(in srgb,var(--tp) 8%,var(--c0)) 70%);border-color:color-mix(in srgb,var(--tp) 22%,transparent);transition:border-color .6s}
+.tdark .card.tl{--c0:#1c222c;--card:color-mix(in srgb,var(--tp) 14%,var(--c0));background:linear-gradient(170deg,color-mix(in srgb,var(--tp) 22%,var(--c0)),color-mix(in srgb,var(--tp) 9%,var(--c0)) 70%)}
+.card.tl .pc{background:color-mix(in srgb,var(--pc) 10%,color-mix(in srgb,#fff 45%,var(--card)))}
+.tdark .card.tl .pc{background:color-mix(in srgb,var(--pc) 12%,color-mix(in srgb,#fff 4%,var(--card)))}
+.card.tl .pc.nx{background:color-mix(in srgb,var(--pc) 24%,color-mix(in srgb,#fff 35%,var(--card)))}
 .pdh{display:flex;align-items:center;gap:10px;padding:0 6px 12px}
 .pdh h3{margin:0;font-size:15.5px;font-weight:700}.pdh small{display:block;font-size:11.5px;color:color-mix(in srgb,var(--ink) 68%,var(--card));margin-top:2px}
 .pdr{margin-right:auto;width:42px;height:42px;position:relative;flex:none}
@@ -1659,7 +1664,7 @@ SCREENS.home=()=>{
     <div class="arcw">${sunArc(st)}</div>
    </div>
    ${off?`<div class="offbar" style="margin-top:14px">${I('wifioff','22')}<div>لا يوجد اتصال. نعرض مواقيت محفوظة${G.cachedUntil?` حتى <b>${G.cachedUntil}</b>`:''}، والقبلة والأذكار تعمل بلا إنترنت.</div></div>`:''}
-   <div class="card tl ${TLANIM?'':'noanim'}" style="${off?'margin-top:12px':''}">${rows}</div>
+   <div class="card tl ${TLANIM?'':'noanim'}" style="--tp:${PCOL[nxt.p]};${off?'margin-top:12px':''}">${rows}</div>
    ${homeBento(st)}
   </div>${nav('home')}</div>`;
 };
