@@ -91,12 +91,8 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .radio{width:22px;height:22px;border-radius:11px;display:grid;place-items:center;color:#fff}
 .radio.on{background:var(--navy)}
 .ob .radio.on{background:#455a75}
-.obgps{display:flex;align-items:center;gap:12px;width:calc(100% - 44px);margin:16px 22px 12px;padding:12px 14px;border-radius:18px;text-align:right;font:inherit;color:var(--ink);background:color-mix(in srgb,#526780 9%,#fff);border:1px solid color-mix(in srgb,#526780 20%,transparent);transition:transform .15s}
-.obgps:active{transform:scale(.98)}
-.obgps .gi{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:#455a75;color:#fff;flex:none}
-.obgps .tx,.obc .tx{flex:1;min-width:0}.obgps b,.obc b{display:block;font-size:14.5px;font-weight:700}
-.obgps small,.obc small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.obgps>svg{color:var(--muted)}
+.obc .tx{flex:1;min-width:0}.obc b{display:block;font-size:14.5px;font-weight:700}
+.obc small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ob .search{border:1px solid var(--line);background:#fff;height:50px;color:var(--muted);transition:border-color .2s,box-shadow .2s}
 .ob .search:focus-within{border-color:#8a9ab0;box-shadow:0 0 0 3px color-mix(in srgb,#526780 12%,transparent)}
 .obh{display:flex;align-items:center;gap:8px;margin:16px 26px 8px;font-size:12px;font-weight:700;color:color-mix(in srgb,var(--ink) 55%,var(--card))}
@@ -110,6 +106,23 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .obe{padding:18px;text-align:center;font-size:13px;color:var(--muted)}
 .obm{margin:0 22px;width:calc(100% - 44px);border:1px solid var(--line)}
 .ob .btn.gold:disabled,.btn.gold[disabled]{opacity:.55}
+/* v1 hero + tiles */
+.obhero{position:relative;margin:12px 16px 0;padding:22px 20px 44px;border-radius:24px;background:linear-gradient(160deg,#5d7088,#3f5068);color:#fff;overflow:hidden}
+.obhero .ill{position:absolute;left:-6px;bottom:-8px;width:130px;color:#ffffff2e}
+.obhero h2{padding:0;color:#fff;font-size:32px}.obhero p{font-size:13px;color:#e3e8ef;margin-top:2px}
+.obv1 .obs{position:relative;margin:-26px 26px 0;box-shadow:0 8px 22px #2a314022;border:0}
+.obrow{display:flex;justify-content:center;margin:12px 0 0}
+.obpill{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:20px;font:600 12.5px var(--ui);color:#3f5272;background:color-mix(in srgb,#526780 10%,#fff);border:1px solid color-mix(in srgb,#526780 18%,transparent)}
+.obpill.on{background:#455a75;color:#fff}
+.obgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 22px}
+.obt{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px 10px;border-radius:16px;background:#fff;border:1px solid var(--line);font:inherit;color:var(--ink);transition:transform .15s}
+.obt:active{transform:scale(.95)}
+.obt .f{font-size:26px;line-height:1.1;margin-bottom:4px;color:#526780}
+.obt b{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.obt small{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.obt.on{border-color:#455a75;background:color-mix(in srgb,#526780 8%,#fff);box-shadow:0 0 0 1px #455a75}
+.obt i{position:absolute;top:6px;left:6px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#455a75;color:#fff}
+
 .seg{display:flex;background:#e2e6eb;border-radius:14px;padding:4px;margin:0 22px}
 .seg button{flex:1;height:40px;border-radius:11px;font-size:13.5px;color:var(--muted);font-weight:600}
 .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0001}
@@ -1209,23 +1222,31 @@ function obSugg(){let cc='';try{cc=TZCC[Intl.DateTimeFormat().resolvedOptions().
   const L=CITIES.slice();if(cc){const i=L.findIndex(c=>c.cc===cc);if(i>0)L.unshift(L.splice(i,1)[0])}return L.slice(0,6)}
 function cityRow(c,sel){const on=sel&&sel.lat===c.lat&&sel.lng===c.lng;
   return `<button class="li obc ${on?'on':''}" onclick='pickCity(${esc(JSON.stringify(c))})'><span class="fl">${flag(c.cc)||I('pin','18')}</span><span class="tx"><b>${esc(c.ar)}</b><small>${esc([c.ad,c.co].filter(Boolean).join('، '))}</small></span><span class="radio ${on?'on':''}">${on?I('check','14'):''}</span></button>`}
+const MOSQ=`<svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 104h100"/><path d="M22 104V72a16 16 0 0132 0v32"/><path d="M60 104V64a20 20 0 0140 0v40"/><path d="M33 104V90a5 5 0 0110 0v14M74 104V86a6 6 0 0112 0v18"/><path d="M38 56V48M80 44V36"/><path d="M78 6a24 24 0 1020 36A20 20 0 0178 6z"/></svg>`;
+function obResults(q){const loc=CITIES.filter(c=>c.ar.includes(q)||c.en.toLowerCase().includes(q.toLowerCase())||c.co.includes(q));
+  const rem=(GEO.q===q&&GEO.res||[]).filter(r=>!loc.some(c=>Math.abs(c.lat-r.lat)<.05&&Math.abs(c.lng-r.lng)<.05));return loc.concat(rem)}
+const onSel=(c,sel)=>sel&&sel.lat===c.lat&&sel.lng===c.lng;
+const pk=c=>`onclick='pickCity(${esc(JSON.stringify(c))})'`;
+function obEmpty(all){return !all.length&&!GEO.busy?`<div class="obe">${GEO.err?'تعذّر البحث، تحقّق من الاتصال':'لم نجد مدينة بهذا الاسم'}</div>`:''}
 SCREENS.onboard=()=>{
   const q=OB.q.trim();const sel=OB.sel;const meth=METHODS.find(m=>m.id===OB.method)||METHODS[0];
-  let body;
-  if(!q){const L=obSugg();if(sel&&!L.some(c=>c.lat===sel.lat&&c.lng===sel.lng))L.unshift(sel);
-    body=`<div class="obh">${sel?'اختيارك':'مدن مقترحة'}</div><div class="card list">${L.map(c=>cityRow(c,sel)).join('')}</div>`}
-  else{const loc=CITIES.filter(c=>c.ar.includes(q)||c.en.toLowerCase().includes(q.toLowerCase())||c.co.includes(q));
-    const rem=(GEO.q===q&&GEO.res||[]).filter(r=>!loc.some(c=>Math.abs(c.lat-r.lat)<.05&&Math.abs(c.lng-r.lng)<.05));
-    const all=loc.concat(rem);
-    body=`<div class="obh">نتائج البحث ${GEO.busy?'<span class="spin"></span>':''}</div><div class="card list">${all.map(c=>cityRow(c,sel)).join('')}
-     ${!all.length&&!GEO.busy?`<div class="obe">${GEO.err?'تعذّر البحث، تحقّق من الاتصال':'لم نجد مدينة بهذا الاسم'}</div>`:''}</div>`}
+  const inp=`<input id="q" placeholder="ابحث عن مدينة… (عربي أو إنجليزي)" autocomplete="off" value="${esc(OB.q)}" oninput="obInput(this.value)">${q?`<button onclick="obInput('');rerenderOb(true)" class="muted">${I('x','18')}</button>`:''}`;
+  const gpsOn=sel&&sel.type==='coords';
+  const sugg=()=>{const L=obSugg();if(sel&&sel.type!=='coords'&&!L.some(c=>onSel(c,sel)))L.unshift(sel);return L.slice(0,6)};
+  const spin=GEO.busy?'<span class="spin"></span>':'';
+  let top;
+  {
+    const tile=c=>`<button class="obt ${onSel(c,sel)?'on':''}" ${pk(c)}><span class="f">${flag(c.cc)||I('loc','22')}</span><b>${esc(c.ar)}</b><small>${esc(c.co||c.ad||'')}</small>${onSel(c,sel)?`<i>${I('check','12')}</i>`:''}</button>`;
+    const L=q?obResults(q):sugg();
+    top=`<div class="obhero"><span class="ill">${MOSQ}</span><h2>أين تصلّي؟</h2><p>اختر مدينتك من أي مكان في العالم</p></div>
+     <div class="search obs">${I('search','20')}${inp}</div>
+     <div class="obrow"><button class="obpill ${gpsOn?'on':''}" onclick="useGPS()">${I('loc','16')} ${OB.busy==='gps'?'جارٍ التحديد…':gpsOn?'موقعي الحالي ✓':'استخدم موقعي الحالي'}</button></div>
+     <div class="obh">${q?'نتائج البحث':'مدن مقترحة'} ${spin}</div>
+     <div class="obgrid">${L.filter(c=>c.type!=='coords').map(tile).join('')}</div>${q?obEmpty(L):''}`}
   return `<div class="pt light" style="flex:1;display:flex;flex-direction:column;min-height:0">
   <div class="prog"><i class="on"></i><i class="on"></i><i></i></div>
-  <div class="scroll ob">
-   <h2>أين تصلّي؟</h2><p class="lead">اختر مدينتك من أي مكان في العالم، ويمكنك تغييرها في أي وقت.</p>
-   <button class="obgps" onclick="useGPS()"><span class="gi">${I('loc','20')}</span><span class="tx"><b>${OB.busy==='gps'?'جارٍ تحديد موقعك…':'استخدم موقعي الحالي'}</b><small>أدقّ طريقة لحساب المواقيت والقبلة</small></span>${sel&&sel.type==='coords'?`<span class="radio on">${I('check','14')}</span>`:I('chevL','18')}</button>
-   <div class="search">${I('search','20')}<input id="q" placeholder="ابحث عن مدينة… (عربي أو إنجليزي)" autocomplete="off" value="${esc(OB.q)}" oninput="obInput(this.value)">${q?`<button onclick="obInput('');rerenderOb(true)" class="muted">${I('x','18')}</button>`:''}</div>
-   ${body}
+  <div class="scroll ob obv1">
+   ${top}
    <div class="sec">طريقة الحساب</div>
    <button class="card li obm" onclick="methodSheet(id=>{OB.method=id;rerenderOb()})">
     <span class="radio on">${I('check','14')}</span><span class="tx"><b>${meth.ar}</b><small>${meth.p}${sel&&CCM[sel.cc]===meth.id?' · اقترحناها حسب بلدك':''}</small></span>${I('chevD','20')}</button>
