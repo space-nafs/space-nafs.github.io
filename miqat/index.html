@@ -970,32 +970,130 @@ const PR=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
 const PAR={Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء',Imsak:'الإمساك',Sunset:'الغروب',Firstthird:'الثلث الأول',Midnight:'منتصف الليل',Lastthird:'الثلث الأخير'};
 const PIC={Fajr:'fajr',Sunrise:'sun',Dhuhr:'sun',Asr:'asr',Maghrib:'sunset',Isha:'moon'};
 const KAABA=[21.4225,39.8262];
-const CITIES=[
- {ar:'الجزائر العاصمة',en:'Algiers, Algeria',co:'الجزائر',lat:36.7538,lng:3.0588,cc:'DZ'},
- {ar:'مكة المكرمة',en:'Mecca, Saudi Arabia',co:'السعودية',lat:21.4225,lng:39.8262,cc:'SA'},
- {ar:'المدينة المنورة',en:'Medina, Saudi Arabia',co:'السعودية',lat:24.4672,lng:39.6024,cc:'SA'},
- {ar:'القاهرة',en:'Cairo, Egypt',co:'مصر',lat:30.0444,lng:31.2357,cc:'EG'},
- {ar:'الدار البيضاء',en:'Casablanca, Morocco',co:'المغرب',lat:33.5731,lng:-7.5898,cc:'MA'},
- {ar:'تونس',en:'Tunis, Tunisia',co:'تونس',lat:36.8065,lng:10.1815,cc:'TN'},
- {ar:'الرياض',en:'Riyadh, Saudi Arabia',co:'السعودية',lat:24.7136,lng:46.6753,cc:'SA'},
- {ar:'دبي',en:'Dubai, UAE',co:'الإمارات',lat:25.2048,lng:55.2708,cc:'AE'},
- {ar:'إسطنبول',en:'Istanbul, Turkey',co:'تركيا',lat:41.0082,lng:28.9784,cc:'TR'},
- {ar:'عمّان',en:'Amman, Jordan',co:'الأردن',lat:31.9539,lng:35.9106,cc:'JO'},
- {ar:'الكويت',en:'Kuwait City, Kuwait',co:'الكويت',lat:29.3759,lng:47.9774,cc:'KW'},
- {ar:'الدوحة',en:'Doha, Qatar',co:'قطر',lat:25.2854,lng:51.531,cc:'QA'},
- {ar:'باريس',en:'Paris, France',co:'فرنسا',lat:48.8566,lng:2.3522,cc:'FR'},
- {ar:'لندن',en:'London, United Kingdom',co:'المملكة المتحدة',lat:51.5074,lng:-0.1278,cc:'GB'},
- {ar:'كوالالمبور',en:'Kuala Lumpur, Malaysia',co:'ماليزيا',lat:3.139,lng:101.6869,cc:'MY'},
- {ar:'جاكرتا',en:'Jakarta, Indonesia',co:'إندونيسيا',lat:-6.2088,lng:106.8456,cc:'ID'},
- {ar:'كراتشي',en:'Karachi, Pakistan',co:'باكستان',lat:24.8607,lng:67.0011,cc:'PK'},
- {ar:'نيويورك',en:'New York, United States',co:'الولايات المتحدة',lat:40.7128,lng:-74.006,cc:'US'},
-];
-const TZCC={'Africa/Algiers':'DZ','Asia/Riyadh':'SA','Africa/Cairo':'EG','Africa/Casablanca':'MA','Africa/Tunis':'TN','Asia/Dubai':'AE','Europe/Istanbul':'TR','Asia/Amman':'JO','Asia/Kuwait':'KW','Asia/Qatar':'QA','Europe/Paris':'FR','Europe/London':'GB','Asia/Kuala_Lumpur':'MY','Asia/Jakarta':'ID','Asia/Karachi':'PK','America/New_York':'US'};
+const CITIES=`مكة المكرمة|السعودية|SA|21.4225|39.8262
+المدينة المنورة|السعودية|SA|24.4672|39.6024
+الرياض|السعودية|SA|24.7136|46.6753
+جدة|السعودية|SA|21.4858|39.1925
+الدمام|السعودية|SA|26.4207|50.0888
+القاهرة|مصر|EG|30.0444|31.2357
+الإسكندرية|مصر|EG|31.2001|29.9187
+أسوان|مصر|EG|24.0889|32.8998
+الجزائر العاصمة|الجزائر|DZ|36.7538|3.0588
+وهران|الجزائر|DZ|35.6971|-0.6308
+قسنطينة|الجزائر|DZ|36.365|6.6147
+عنابة|الجزائر|DZ|36.9|7.7667
+سطيف|الجزائر|DZ|36.19|5.41
+ورقلة|الجزائر|DZ|31.9493|5.325
+تمنراست|الجزائر|DZ|22.785|5.5228
+الرباط|المغرب|MA|34.0209|-6.8416
+الدار البيضاء|المغرب|MA|33.5731|-7.5898
+فاس|المغرب|MA|34.0331|-5.0003
+مراكش|المغرب|MA|31.6295|-7.9811
+طنجة|المغرب|MA|35.7595|-5.834
+تونس|تونس|TN|36.8065|10.1815
+صفاقس|تونس|TN|34.7406|10.7603
+سوسة|تونس|TN|35.8256|10.6084
+طرابلس|ليبيا|LY|32.8872|13.1913
+بنغازي|ليبيا|LY|32.1167|20.0667
+نواكشوط|موريتانيا|MR|18.0735|-15.9582
+الخرطوم|السودان|SD|15.5007|32.5599
+باماكو|مالي|ML|12.6392|-8.0029
+نيامي|النيجر|NE|13.5116|2.1254
+داكار|السنغال|SN|14.7167|-17.4677
+نجامينا|تشاد|TD|12.1348|15.0557
+لاغوس|نيجيريا|NG|6.5244|3.3792
+كانو|نيجيريا|NG|12.0022|8.592
+مقديشو|الصومال|SO|2.0469|45.3182
+جيبوتي|جيبوتي|DJ|11.5721|43.1456
+أديس أبابا|إثيوبيا|ET|9.03|38.74
+نيروبي|كينيا|KE|-1.2921|36.8219
+دار السلام|تنزانيا|TZ|-6.7924|39.2083
+جوهانسبرغ|جنوب أفريقيا|ZA|-26.2041|28.0473
+كيب تاون|جنوب أفريقيا|ZA|-33.9249|18.4241
+دبي|الإمارات|AE|25.2048|55.2708
+أبوظبي|الإمارات|AE|24.4539|54.3773
+الدوحة|قطر|QA|25.2854|51.531
+الكويت|الكويت|KW|29.3759|47.9774
+المنامة|البحرين|BH|26.2285|50.586
+مسقط|عُمان|OM|23.588|58.3829
+صنعاء|اليمن|YE|15.3694|44.191
+عدن|اليمن|YE|12.7855|45.0187
+عمّان|الأردن|JO|31.9539|35.9106
+القدس|فلسطين|PS|31.7683|35.2137
+غزة|فلسطين|PS|31.5017|34.4668
+بيروت|لبنان|LB|33.8938|35.5018
+دمشق|سوريا|SY|33.5138|36.2765
+حلب|سوريا|SY|36.2021|37.1343
+بغداد|العراق|IQ|33.3152|44.3661
+البصرة|العراق|IQ|30.5085|47.7804
+أربيل|العراق|IQ|36.1901|44.0091
+إسطنبول|تركيا|TR|41.0082|28.9784
+أنقرة|تركيا|TR|39.9334|32.8597
+طهران|إيران|IR|35.6892|51.389
+مشهد|إيران|IR|36.2605|59.6168
+باكو|أذربيجان|AZ|40.4093|49.8671
+كابل|أفغانستان|AF|34.5553|69.2075
+كراتشي|باكستان|PK|24.8607|67.0011
+لاهور|باكستان|PK|31.5204|74.3587
+إسلام آباد|باكستان|PK|33.6844|73.0479
+دلهي|الهند|IN|28.6139|77.209
+مومباي|الهند|IN|19.076|72.8777
+حيدر آباد|الهند|IN|17.385|78.4867
+دكا|بنغلاديش|BD|23.8103|90.4125
+طشقند|أوزبكستان|UZ|41.2995|69.2401
+ألماتي|كازاخستان|KZ|43.222|76.8512
+كوالالمبور|ماليزيا|MY|3.139|101.6869
+سنغافورة|سنغافورة|SG|1.3521|103.8198
+جاكرتا|إندونيسيا|ID|-6.2088|106.8456
+سورابايا|إندونيسيا|ID|-7.2575|112.7521
+باندا آتشيه|إندونيسيا|ID|5.5483|95.3238
+بانكوك|تايلاند|TH|13.7563|100.5018
+مانيلا|الفلبين|PH|14.5995|120.9842
+بكين|الصين|CN|39.9042|116.4074
+طوكيو|اليابان|JP|35.6762|139.6503
+سيدني|أستراليا|AU|-33.8688|151.2093
+ملبورن|أستراليا|AU|-37.8136|144.9631
+موسكو|روسيا|RU|55.7558|37.6173
+قازان|روسيا|RU|55.7963|49.1088
+لندن|المملكة المتحدة|GB|51.5074|-0.1278
+برمنغهام|المملكة المتحدة|GB|52.4862|-1.8904
+باريس|فرنسا|FR|48.8566|2.3522
+مرسيليا|فرنسا|FR|43.2965|5.3698
+ليون|فرنسا|FR|45.764|4.8357
+بروكسل|بلجيكا|BE|50.8503|4.3517
+أمستردام|هولندا|NL|52.3676|4.9041
+برلين|ألمانيا|DE|52.52|13.405
+فرانكفورت|ألمانيا|DE|50.1109|8.6821
+ميونخ|ألمانيا|DE|48.1351|11.582
+فيينا|النمسا|AT|48.2082|16.3738
+زيورخ|سويسرا|CH|47.3769|8.5417
+جنيف|سويسرا|CH|46.2044|6.1432
+روما|إيطاليا|IT|41.9028|12.4964
+ميلانو|إيطاليا|IT|45.4642|9.19
+مدريد|إسبانيا|ES|40.4168|-3.7038
+برشلونة|إسبانيا|ES|41.3874|2.1686
+لشبونة|البرتغال|PT|38.7223|-9.1393
+ستوكهولم|السويد|SE|59.3293|18.0686
+أوسلو|النرويج|NO|59.9139|10.7522
+كوبنهاغن|الدنمارك|DK|55.6761|12.5683
+سراييفو|البوسنة والهرسك|BA|43.8563|18.4131
+تيرانا|ألبانيا|AL|41.3275|19.8187
+أثينا|اليونان|GR|37.9838|23.7275
+نيويورك|الولايات المتحدة|US|40.7128|-74.006
+ديترويت|الولايات المتحدة|US|42.3314|-83.0458
+شيكاغو|الولايات المتحدة|US|41.8781|-87.6298
+هيوستن|الولايات المتحدة|US|29.7604|-95.3698
+لوس أنجلوس|الولايات المتحدة|US|34.0522|-118.2437
+تورونتو|كندا|CA|43.6532|-79.3832
+مونتريال|كندا|CA|45.5017|-73.5673
+مكسيكو|المكسيك|MX|19.4326|-99.1332
+ساو باولو|البرازيل|BR|-23.5505|-46.6333
+بوينس آيرس|الأرجنتين|AR|-34.6037|-58.3816`.split("\n").map(l=>{const[ar,co,cc,la,ln]=l.split("|");return {ar,co,cc,lat:+la,lng:+ln,en:ar+", "+co}});
 const CCM={DZ:19,SA:4,EG:5,MA:21,TN:18,FR:12,TR:13,JO:23,KW:9,QA:10,AE:16,BH:8,OM:8,US:2,CA:2,PK:1,IN:1,BD:1,AF:1,SG:11,MY:17,ID:20,IR:7,RU:14,GB:15,LY:5,SD:5,SY:5,IQ:5,LB:5,PS:5,YE:4};
 const flag=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()].map(c=>127397+c.charCodeAt(0))):'';
 const METHODS=[
- {id:19,ar:'وزارة الشؤون الدينية — الجزائر',p:'الفجر 18° · العشاء 17°',cc:'DZ'},
  {id:3,ar:'رابطة العالم الإسلامي',p:'الفجر 18° · العشاء 17°'},
+ {id:19,ar:'وزارة الشؤون الدينية — الجزائر',p:'الفجر 18° · العشاء 17°',cc:'DZ'},
  {id:4,ar:'أم القرى — مكة المكرمة',p:'الفجر 18.5° · العشاء 90 د',cc:'SA'},
  {id:5,ar:'الهيئة المصرية العامة للمساحة',p:'الفجر 19.5° · العشاء 17.5°',cc:'EG'},
  {id:21,ar:'وزارة الأوقاف — المغرب',p:'الفجر 19° · العشاء 17°',cc:'MA'},
@@ -1048,7 +1146,7 @@ const PGRAD={Fajr:'linear-gradient(135deg,#2a3350,#5b5f86)',Dhuhr:'linear-gradie
 
 /* ============ storage ============ */
 const LS={get(k,d){try{const v=localStorage.getItem('miqat.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('miqat.'+k,JSON.stringify(v))}catch(e){}}};
-const DEF={appearance:'light',loc:null,method:19,school:0,tune:{Fajr:0,Dhuhr:0,Asr:0,Maghrib:0,Isha:0},hijriAdj:0,sound:'calm',remind:true,font:1,
+const DEF={appearance:'light',loc:null,method:3,school:0,tune:{Fajr:0,Dhuhr:0,Asr:0,Maghrib:0,Isha:0},hijriAdj:0,sound:'calm',remind:true,font:1,
   notif:{Fajr:{on:true,type:'fajr',before:10,after:25},Dhuhr:{on:true,type:'full',before:10,after:15},Asr:{on:true,type:'full',before:10,after:15},Maghrib:{on:true,type:'full',before:10,after:15},Isha:{on:true,type:'short',before:10,after:15}}};
 let S=Object.assign({},DEF,LS.get('settings',{}));delete S.theme;if(!S.appearance)S.appearance='light';
 const save=()=>LS.set('settings',S);
@@ -1083,7 +1181,7 @@ const pname=(p,k)=>p==='Dhuhr'&&isFriday(k)?'الجمعة':PAR[p];
 function locParams(){
   const l=S.loc;const q={method:S.method,school:S.school,adjustment:S.hijriAdj};
   const t=S.tune;q.tune=[0,t.Fajr,0,t.Dhuhr,t.Asr,t.Maghrib,0,t.Isha,0].join(',');
-  if(l&&l.type==='coords'){q.latitude=l.lat;q.longitude=l.lng}else q.address=l?l.address:'Algiers, Algeria';
+  if(l&&l.type==='coords'){q.latitude=l.lat;q.longitude=l.lng}else q.address=l?l.address:'Mecca, Saudi Arabia';
   return q;
 }
 const byAddr=()=>!(S.loc&&S.loc.type==='coords');
@@ -1218,8 +1316,23 @@ AFTER.splash=()=>{
 /* 02 onboarding */
 let OB={q:'',sel:null,method:S.method,school:S.school,busy:false};
 let GEO={q:'',res:null,busy:false,err:false},GEOT=0;
-function obSugg(){let cc='';try{cc=TZCC[Intl.DateTimeFormat().resolvedOptions().timeZone]||''}catch(e){}
-  const L=CITIES.slice();if(cc){const i=L.findIndex(c=>c.cc===cc);if(i>0)L.unshift(L.splice(i,1)[0])}return L.slice(0,6)}
+let IPG=null;
+const gkm=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+async function ipLocate(){if(IPG)return;IPG={busy:true};
+  try{const r=await fetch('https://get.geojs.io/v1/ip/geo.json');const j=await r.json();
+    const lat=+j.latitude,lng=+j.longitude,cc=(j.country_code||'').toUpperCase();if(!isFinite(lat)||!isFinite(lng))throw 0;
+    IPG={lat,lng,cc,city:j.city||''};
+    if(!OB.touched&&CCM[cc])OB.method=CCM[cc];else if(!OB.touched&&cc)OB.method=3;
+    if(j.city){try{const g=await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=5&format=json&language=ar&name='+encodeURIComponent(j.city))).json();
+      const m=(g.results||[]).filter(x=>(x.country_code||'').toUpperCase()===cc).sort((a,b)=>gkm(lat,lng,a.latitude,a.longitude)-gkm(lat,lng,b.latitude,b.longitude))[0];
+      if(m&&gkm(lat,lng,m.latitude,m.longitude)<80)IPG.here={ar:m.name,co:m.country||'',cc,lat:+m.latitude.toFixed(4),lng:+m.longitude.toFixed(4),en:m.name+', '+(m.country||''),ad:m.admin1&&m.admin1!==m.name?m.admin1:''}}catch(e){}}
+  }catch(e){IPG={fail:true}}
+  if(R.name==='onboard')rerenderOb()}
+function obSugg(){
+  if(IPG&&IPG.lat!=null){const L=CITIES.map(c=>({c,d:gkm(IPG.lat,IPG.lng,c.lat,c.lng)})).sort((a,b)=>a.d-b.d).map(x=>x.c);
+    if(IPG.here){const i=L.findIndex(c=>gkm(c.lat,c.lng,IPG.here.lat,IPG.here.lng)<25);if(i>=0)L.splice(i,1);L.unshift(IPG.here)}
+    return L.slice(0,6)}
+  return ['مكة المكرمة','المدينة المنورة','القاهرة','إسطنبول','جاكرتا','لندن'].map(n=>CITIES.find(c=>c.ar===n))}
 function cityRow(c,sel){const on=sel&&sel.lat===c.lat&&sel.lng===c.lng;
   return `<button class="li obc ${on?'on':''}" onclick='pickCity(${esc(JSON.stringify(c))})'><span class="fl">${flag(c.cc)||I('pin','18')}</span><span class="tx"><b>${esc(c.ar)}</b><small>${esc([c.ad,c.co].filter(Boolean).join('، '))}</small></span><span class="radio ${on?'on':''}">${on?I('check','14'):''}</span></button>`}
 const MOSQ=`<svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 104h100"/><path d="M22 104V72a16 16 0 0132 0v32"/><path d="M60 104V64a20 20 0 0140 0v40"/><path d="M33 104V90a5 5 0 0110 0v14M74 104V86a6 6 0 0112 0v18"/><path d="M38 56V48M80 44V36"/><path d="M78 6a24 24 0 1020 36A20 20 0 0178 6z"/></svg>`;
@@ -1232,7 +1345,7 @@ SCREENS.onboard=()=>{
   const q=OB.q.trim();const sel=OB.sel;const meth=METHODS.find(m=>m.id===OB.method)||METHODS[0];
   const inp=`<input id="q" placeholder="ابحث عن مدينة… (عربي أو إنجليزي)" autocomplete="off" value="${esc(OB.q)}" oninput="obInput(this.value)">${q?`<button onclick="obInput('');rerenderOb(true)" class="muted">${I('x','18')}</button>`:''}`;
   const gpsOn=sel&&sel.type==='coords';
-  const sugg=()=>{const L=obSugg();if(sel&&sel.type!=='coords'&&!L.some(c=>onSel(c,sel)))L.unshift(sel);return L.slice(0,6)};
+  const sugg=()=>{if(!IPG)ipLocate();const L=obSugg();if(sel&&sel.type!=='coords'&&!L.some(c=>onSel(c,sel)))L.unshift(sel);return L.slice(0,6)};
   const spin=GEO.busy?'<span class="spin"></span>':'';
   let top;
   {
@@ -1241,14 +1354,14 @@ SCREENS.onboard=()=>{
     top=`<div class="obhero"><span class="ill">${MOSQ}</span><h2>أين تصلّي؟</h2><p>اختر مدينتك من أي مكان في العالم</p></div>
      <div class="search obs">${I('search','20')}${inp}</div>
      <div class="obrow"><button class="obpill ${gpsOn?'on':''}" onclick="useGPS()">${I('loc','16')} ${OB.busy==='gps'?'جارٍ التحديد…':gpsOn?'موقعي الحالي ✓':'استخدم موقعي الحالي'}</button></div>
-     <div class="obh">${q?'نتائج البحث':'مدن مقترحة'} ${spin}</div>
+     <div class="obh">${q?'نتائج البحث':IPG&&IPG.lat!=null?'مدن قريبة منك':'مدن مقترحة'} ${spin||(!q&&IPG&&IPG.busy?'<span class="spin"></span>':'')}</div>
      <div class="obgrid">${L.filter(c=>c.type!=='coords').map(tile).join('')}</div>${q?obEmpty(L):''}`}
   return `<div class="pt light" style="flex:1;display:flex;flex-direction:column;min-height:0">
   <div class="prog"><i class="on"></i><i class="on"></i><i></i></div>
   <div class="scroll ob obv1">
    ${top}
    <div class="sec">طريقة الحساب</div>
-   <button class="card li obm" onclick="methodSheet(id=>{OB.method=id;rerenderOb()})">
+   <button class="card li obm" onclick="methodSheet(id=>{OB.method=id;OB.touched=1;rerenderOb()})">
     <span class="radio on">${I('check','14')}</span><span class="tx"><b>${meth.ar}</b><small>${meth.p}${sel&&CCM[sel.cc]===meth.id?' · اقترحناها حسب بلدك':''}</small></span>${I('chevD','20')}</button>
    <div class="sec">وقت العصر</div>
    <div class="seg"><button class="${OB.school==0?'on':''}" onclick="OB.school=0;rerenderOb()">الجمهور (المالكي والشافعي والحنبلي)</button><button class="${OB.school==1?'on':''}" onclick="OB.school=1;rerenderOb()">الحنفي</button></div>
@@ -1276,7 +1389,7 @@ function useGPS(){
 }
 async function finishOb(){
   let c=OB.sel;if(!c)return;
-  if(!c){c=CITIES[0]}
+  
   const old=JSON.stringify(S);
   S.loc=c.lat!=null?{type:'coords',lat:c.lat,lng:c.lng,label:c.ar,cc:c.cc||''}:{type:'address',address:c.en,label:c.ar};
   S.method=OB.method;S.school=OB.school;
@@ -1498,7 +1611,7 @@ SCREENS.home=()=>{
     ${dark?'<div class="stars"></div>':'<div class="deco"></div>'}
     <button class="calbtn" onclick="go('month')">${I('cal','20')}</button>
     <div style="padding-top:12px">
-     <button class="loc" onclick="OB={q:'',sel:S.loc&&S.loc.lat!=null?{type:S.loc.label==='موقعي الحالي'?'coords':'',ar:S.loc.label,lat:S.loc.lat,lng:S.loc.lng,cc:S.loc.cc||'',co:''}:null,method:S.method,school:S.school};go('onboard')">${I('pin','18','fill:#fff;stroke:#fff')}<span>${esc(L.label||'الجزائر العاصمة')}</span>${I('chevD','16','opacity:.7')}</button>
+     <button class="loc" onclick="OB={q:'',sel:S.loc&&S.loc.lat!=null?{type:S.loc.label==='موقعي الحالي'?'coords':'',ar:S.loc.label,lat:S.loc.lat,lng:S.loc.lng,cc:S.loc.cc||'',co:''}:null,method:S.method,school:S.school};go('onboard')">${I('pin','18','fill:#fff;stroke:#fff')}<span>${esc(L.label||'اختر مدينتك')}</span>${I('chevD','16','opacity:.7')}</button>
      <div class="date">${gDate(k)} · ${hDate(G.day)}</div>
     </div>
     <div class="lbl">${pname(nxt.p,nxt.tomorrow?addDays(k,1):k)} بعد</div>
