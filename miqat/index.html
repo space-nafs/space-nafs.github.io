@@ -145,15 +145,21 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 
 /* imsakiya */
 .mhead{display:flex;align-items:center;gap:8px;padding:0 16px;margin-top:4px}
-.mrow{display:grid;grid-template-columns:1.35fr repeat(5,1fr);align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13.5px}
-.mrow>span{text-align:center;font-family:var(--num);font-weight:500}
-.mrow>.d{text-align:right;font-family:var(--ui)}
-.mrow .d b{font-size:13.5px}.mrow .d small{display:block;font-size:10.5px;color:var(--muted)}
-.mrow.h{font-size:12px;color:var(--muted);border:0;padding-top:16px}
-.mrow.h>span{font-family:var(--ui);font-weight:500}
-.mrow.today{background:var(--navy);color:#fff;border-radius:12px;margin:0 6px;border:0}
-.mrow.today .d b{color:var(--gold2)}.mrow.today small{color:#b0b9cc}
-.mrow.alt{background:#f2f4f6}
+.mrow{display:grid;grid-template-columns:62px repeat(6,1fr);align-items:center;padding:8px 10px;margin:0 8px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);font-size:12.5px}
+.mrow>span{text-align:center;font-family:var(--num);font-weight:500;color:color-mix(in srgb,var(--ink) 82%,var(--card))}
+.mrow>.d{display:flex;align-items:center;gap:7px;text-align:right;font-family:var(--ui)}
+.mrow .d b{font:700 15px var(--num);color:var(--ink);min-width:20px;text-align:center}
+.mrow .d small{display:block;font-size:10.5px;font-weight:600;color:color-mix(in srgb,var(--ink) 62%,var(--card));line-height:1.25}
+.mrow .d small i{display:block;font:500 10px var(--num);font-style:normal;color:var(--muted)}
+.mrow.h{position:sticky;top:0;z-index:2;background:var(--cream);font-size:11px;color:var(--muted);border-bottom:1px solid var(--line);padding-top:12px;padding-bottom:8px}
+.mrow.h>span{font-family:var(--ui);font-weight:600;color:color-mix(in srgb,var(--ink) 55%,var(--card))}
+.mrow.ps{opacity:.5}
+.mrow.fr .d small{color:#455a75}
+.mrow.today{background:color-mix(in srgb,#526780 15%,#fff);border:1px solid color-mix(in srgb,#455a75 25%,transparent);border-radius:14px}
+.mrow.today>span{color:var(--ink);font-weight:700}.mrow.today .d b{color:#455a75}
+.mrow.today>span.nx{background:#455a75;color:#fff;border-radius:8px;padding:3px 0}
+.mhm{margin:12px 18px 2px;font-size:11.5px;font-weight:700;color:#455a75;display:flex;align-items:center;gap:8px}
+.mhm::after{content:"";flex:1;height:1px;background:color-mix(in srgb,#455a75 22%,transparent)}
 
 /* qibla */
 .qhead{text-align:center;padding:10px 20px 0}
@@ -409,7 +415,7 @@ button.ap{color:#fff;font-family:var(--ui)}
 .tdark .dark .trow .n{color:#9aa2ae}.tdark .dark .trow .t{color:#9aa2ae}.tdark .dark .trow.p .n,.tdark .dark .trow.p .t{color:#d5d9df}
 .tdark .dark .daybar{background:#222a36;color:#d5d9df}.tdark .dark .daybar small{color:#a3b0c2}
 .tdark .dark .info{color:#a8b0bc}
-.tdark .dark .mrow.alt{background:#191f28}.tdark .dark .mrow.today{background:#2a3a52}
+.tdark .dark .mrow.today{background:#2a3a52}.tdark .dark .mrow.h{background:var(--cream)}
 .tdark .dark .srow .ico{color:#8b95a4}
 .tdark .dark .tgl{background:#2f3846}.tdark .dark .tgl::after{background:#c9ced6}.tdark .dark .tgl.on{background:#4f7a6c}
 .tdark .dark .o1{background:#2a3a52;color:#dfe3e8}.tdark .dark .o2{background:#262e3a;color:#b9c0ca}.tdark .dark .o3{background:#263040;color:#a3b0c2}
@@ -766,6 +772,19 @@ button.ap{color:#fff;font-family:var(--ui)}
 .bt .dco.bl{top:auto;bottom:4px;left:8px;right:auto;width:110px;height:56px;opacity:.1}
 .wd span{display:flex;align-items:center;justify-content:center;gap:3px}
 .wd .mi{width:12px;height:12px;border-radius:4px;overflow:hidden;flex:none;display:block}.wd .mi svg{width:100%;height:100%;display:block}
+.wk2{display:grid;grid-template-columns:44px repeat(5,1fr);gap:3px;margin-top:12px}
+.wkc{display:flex;flex-direction:column;align-items:center;padding:7px 0 6px;border-radius:14px;font:inherit;color:inherit;background:none;transition:transform .15s,background .2s}
+.wkc:active{transform:scale(.94)}
+.wkc small{font-size:10.5px;font-weight:600;color:color-mix(in srgb,var(--ink) 58%,var(--card))}
+.wkc b{display:grid;place-items:center;width:30px;height:30px;margin:2px 0 6px;border-radius:50%;font:700 15px var(--num);color:var(--ink)}
+.wkc span{display:flex;align-items:center;justify-content:center;height:24px;font:600 11.5px var(--num);color:color-mix(in srgb,var(--ink) 80%,var(--card));width:100%}
+.wkc span+span{border-top:1px dashed color-mix(in srgb,var(--bc) 22%,transparent)}
+.wkc.lb{padding-right:2px}.wkc.lb span{justify-content:flex-start;font:600 10.5px var(--ui);color:var(--muted)}
+.wkc.ps{opacity:.5}
+.wkc.fr small{color:#455a75}
+.wkc.td{background:color-mix(in srgb,var(--bc) 11%,#fff)}
+.wkc.td b{background:#455a75;color:#fff}.wkc.td small{color:#455a75}.wkc.td span{color:var(--ink);font-weight:700}
+.tdark .dark .wkc.td{background:#2a3a52}
 
 /* quarter-circle corner shapes inside home widgets */
 .bt>*:not(.go){position:relative;z-index:1}.bt .go{z-index:1}
@@ -1079,7 +1098,7 @@ async function loadAll(){
   if(!OFFSET)getNextApi(now.key).then(n=>{G.next=n;refresh()}).catch(()=>{});
   // prefetch this + next month for offline
   let ny=now.y,nm=now.m+1;if(nm>12){nm=1;ny++}
-  getMonth(now.y,now.m).then(d=>{G.month[now.y+'-'+now.m]=d;if(R.name==='home'&&!document.getElementById('wdt')?.querySelector('span:nth-of-type(2)'))refresh()}).catch(()=>{}).finally(()=>getMonth(ny,nm).catch(()=>{}).finally(()=>{G.cachedUntil=cachedUntil()}));
+  getMonth(now.y,now.m).then(d=>{G.month[now.y+'-'+now.m]=d;if(R.name==='home'&&!document.getElementById('wdt')?.dataset.ok)refresh()}).catch(()=>{}).finally(()=>getMonth(ny,nm).catch(()=>{}).finally(()=>{G.cachedUntil=cachedUntil()}));
 }
 
 /* ============ prayer state ============ */
@@ -1381,11 +1400,11 @@ function homeBento(st){
       <text x="50" y="57" text-anchor="middle">${dn.length}/5</text></svg>
      <div class="dts">${pend?`<span style="color:var(--ink);font-weight:600">أذكار ${PAR[pend]}</span><span>بانتظارك · اضغط</span>`:dn.length===5?'<span style="color:#4f8a75;font-weight:600">أتممتها كلها</span><span>بارك الله فيك</span>':'<span>أذكار بعد</span><span>كل صلاة</span>'}</div></div></button>`;
   const D=G.month[now.y+'-'+now.m]||[];const days=[];
-  for(let o=-2;o<=4;o++){const dk=addDays(k,o);const[y,m,d]=dk.split('-').map(Number);const row=(G.month[y+'-'+m]||[]).find(x=>+x.date.gregorian.day===d);days.push({dk,d,row,o})}
-  const wk=`<div class="bt w" onclick="go('month')" style="animation-delay:.15s;cursor:pointer;--bc:#526780">
-    <h4><span class="hi">${ILL('cal')}</span>الإمساكية <span class="s" style="margin:0;font-weight:500">· ${GM[now.m-1]}</span></h4><span class="go">${I('chevL','16')}</span>
-    <div class="wk" id="wk">${days.map(x=>`<button class="wd ${x.o===0?'td':''} ${x.o<0?'ps':''} ${wdOf(x.dk)===5?'fr':''}" onclick="event.stopPropagation();go('timings',{k:'${x.dk}'})" ${x.o===0?'id="wdt"':''}><small>${x.o===0?'اليوم':WDS[wdOf(x.dk)]}</small><b>${x.d}</b>${x.row?`<span><i class="mi">${PSc('Fajr')}</i>${hm(x.row.timings.Fajr)}</span><span><i class="mi">${PSc('Maghrib')}</i>${hm(x.row.timings.Maghrib)}</span>`:'<span>—</span>'}</button>`).join('')}</div>
-    <div class="s" style="margin-top:6px;display:flex;justify-content:space-between"><span>الفجر / المغرب</span><span>اضغط يوما لرؤية مواقيته</span></div></div>`;
+  for(let o=-1;o<=3;o++){const dk=addDays(k,o);const[y,m,d]=dk.split('-').map(Number);const row=(G.month[y+'-'+m]||[]).find(x=>+x.date.gregorian.day===d);days.push({dk,d,row,o})}
+  const hj=days[1].row?days[1].row.date.hijri:null;
+  const wk=`<div class="bt w noq" onclick="go('month')" style="animation-delay:.15s;cursor:pointer;--bc:#526780">
+    <h4><span class="hi">${ILL('cal')}</span>الإمساكية <span class="s" style="margin:0;font-weight:500">· ${GM[now.m-1]}${hj?' · '+HM[hj.month.number-1]:''}</span></h4><span class="go">${I('chevL','16')}</span>
+    <div class="wk2" id="wk"><div class="wkc lb"><small>&nbsp;</small><b>&nbsp;</b><span>الفجر</span><span>المغرب</span></div>${days.map(x=>`<button class="wkc ${x.o===0?'td':''} ${x.o<0?'ps':''} ${wdOf(x.dk)===5?'fr':''}" onclick="event.stopPropagation();go('timings',{k:'${x.dk}'})" ${x.o===0?'id="wdt"':''} ${x.row?'data-ok="1"':''}><small>${x.o===0?'اليوم':WDS[wdOf(x.dk)]}</small><b>${x.d}</b>${x.row?`<span>${hm(x.row.timings.Fajr)}</span><span>${hm(x.row.timings.Maghrib)}</span>`:'<span>—</span><span>—</span>'}</button>`).join('')}</div></div>`;
   const all=nightCard(st);
   return `<div class="bn">${qib}${adk}${wk}${all}</div>`;
 }
@@ -1492,11 +1511,12 @@ SCREENS.month=(p)=>{
   <div class="hdr"><button class="ib" onclick="back()">${I('arrowR')}</button><h1>إمساكية ${GM[m-1]} <span class="num" style="font-family:var(--disp)">${y}</span></h1><button class="ib" onclick="dlMonth(${y},${m})">${I('dl')}</button></div>
   <div class="mhead"><span class="chip" style="background:var(--navy);color:#fff">${I('pin','15')} ${esc((S.loc||{}).label||'')}</span><span class="chip" style="background:var(--goldsoft);color:var(--goldink)">${hr||'…'}</span><span style="flex:1"></span>
    <button class="ib" style="width:32px;height:32px" onclick="mNav(${y},${m},-1)">${I('chevR','18')}</button><button class="ib" style="width:32px;height:32px" onclick="mNav(${y},${m},1)">${I('chevL','18')}</button></div>
-  <div class="mrow h"><span class="d">اليوم</span><span>الفجر</span><span>الظهر</span><span>العصر</span><span>المغرب</span><span>العشاء</span></div>
   <div class="scroll" id="mscroll">
-  ${D?D.map((d,i)=>{const g=d.date.gregorian;const k=`${g.year}-${pad(g.month.number)}-${pad(g.day)}`;const td=k===now.key;
-   return `<div class="mrow ${td?'today':i%2?'':'alt'}" ${td?'id="mtoday"':''}><span class="d"><b>${WD[wdOf(k)]} ${+g.day}</b><small>${HM[d.date.hijri.month.number-1]} ${+d.date.hijri.day}</small></span>${PR.map(p=>`<span>${hm(d.timings[p])}</span>`).join('')}</div>`}).join(''):
-   Array.from({length:10}).map(()=>`<div class="mrow"><span class="d"><div class="sk" style="width:60px;height:14px"></div></span>${'<span><div class="sk" style="width:36px;height:12px;margin:auto"></div></span>'.repeat(5)}</div>`).join('')}
+  <div class="mrow h"><span class="d">اليوم</span><span>الفجر</span><span>الشروق</span><span>الظهر</span><span>العصر</span><span>المغرب</span><span>العشاء</span></div>
+  ${D?(()=>{let lh=0;const st=state();const nx=st&&st.nxt&&!st.nxt.tomorrow?st.nxt.p:null;return D.map((d,i)=>{const g=d.date.gregorian;const k=`${g.year}-${pad(g.month.number)}-${pad(g.day)}`;const td=k===now.key;const h=d.date.hijri;const w=wdOf(k);
+   const sep=h.month.number!==lh?`<div class="mhm">${HM[h.month.number-1]} ${h.year}</div>`:'';lh=h.month.number;
+   return sep+`<div class="mrow ${td?'today':k<now.key?'ps':''} ${w===5?'fr':''}" ${td?'id="mtoday"':''}><span class="d"><b>${+g.day}</b><small>${WDS[w]}<i>${+h.day}</i></small></span>${['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].map(p=>`<span class="${td&&p===nx?'nx':''}">${hm(d.timings[p])}</span>`).join('')}</div>`}).join('')})():
+   Array.from({length:10}).map(()=>`<div class="mrow"><span class="d"><div class="sk" style="width:44px;height:14px"></div></span>${'<span><div class="sk" style="width:32px;height:12px;margin:auto"></div></span>'.repeat(6)}</div>`).join('')}
   <div style="height:16px"></div></div>${nav('home')}</div>`;
 };
 AFTER.month=()=>{const t=document.getElementById('mtoday');if(t)t.scrollIntoView({block:'center'})};
