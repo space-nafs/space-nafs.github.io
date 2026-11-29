@@ -946,13 +946,17 @@ button.ap{color:#fff;font-family:var(--ui)}
 .sep span{font-size:11px;font-weight:600;letter-spacing:.3px}
 .tdark .sep{color:#5b6576}
 
-/* compact countdown + hourglass (2026-11-29) */
-.hero .cdw{display:flex;align-items:center;gap:12px;margin-top:22px}
+/* compact hero (2026-11-29 v2) */
+.hero{padding-bottom:10px}
+.hero .cdw{display:flex;align-items:center;gap:14px;margin-top:14px}
 .hero .cdt{min-width:0}
 .hero .cdw .lbl{margin-top:0;font-size:12.5px}
-.hero .cd{font-size:38px;letter-spacing:0;line-height:1.1}
-.hero .cd small{font-size:24px;opacity:.7;font-weight:600;margin-left:1px}
-.hero .hgl{width:30px;height:36px;flex:none;opacity:0;transition:opacity .8s}.hero .hgl.on{opacity:.85}.hero .hgl svg{display:block}
+.hero .cd{font-size:44px;letter-spacing:0;line-height:1.08}
+.hero .cd small{font-size:26px;opacity:.7;font-weight:600;margin-left:1px}
+.hero .hgl{width:40px;height:48px;flex:none;opacity:0;transition:opacity .8s}.hero .hgl.on{opacity:.85}.hero .hgl svg{display:block}
+.hero .cdw .apw{margin-right:auto;align-self:flex-end;margin-bottom:8px}
+.hero .ap{font-size:12.5px;padding:5px 10px;margin-top:0;border-radius:14px}
+.arcw{margin:2px -10px -2px}
 </style>
 </head>
 <body>
@@ -1491,7 +1495,7 @@ let OPEN=null,ARCSEL=null;
 const ORD6=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
 function rel(sec){const a=Math.abs(sec),h=Math.floor(a/3600),m=Math.floor(a%3600/60);const t=h?`${h} س ${m} د`:`${m||1} د`;return sec>=0?`بعد ${t}`:`منذ ${t}`}
 function sunArc(st){
-  const {now,T,nxt}=st;const W=346,X0=14,X1=332,BY=74,H=58;
+  const {now,T,nxt}=st;const W=346,X0=14,X1=332,BY=52,H=36;
   const a=toSec(T.Fajr),b=toSec(T.Isha);
   const u=s=>Math.max(0,Math.min(1,(s-a)/(b-a)));
   const pt=v=>[X1-(X1-X0)*v,BY-H*Math.sin(Math.PI*v)];
@@ -1504,7 +1508,7 @@ function sunArc(st){
   let bubble='';
   if(ARCSEL){const p=ARCSEL;const[x,y]=pt(u(toSec(T[p])));const d=toSec(T[p])-now.secs;const bx=Math.max(62,Math.min(W-62,x));
     bubble=`<g class="bub"><rect x="${bx-58}" y="${y-44}" width="116" height="32" rx="10" fill="#0d1628dd"/><text x="${bx}" y="${y-31}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" font-family="IBM Plex Sans Arabic">${pname(p,now.key)} · ${hm(T[p])}</text><text x="${bx}" y="${y-18}" text-anchor="middle" font-size="10" fill="#c9d6ea" font-family="IBM Plex Sans Arabic">${rel(d)}</text></g>`}
-  return `<svg class="arc" viewBox="0 0 ${W} 96" onclick="if(event.target===this){ARCSEL=null;render()}">
+  return `<svg class="arc" viewBox="0 0 ${W} 72" onclick="if(event.target===this){ARCSEL=null;render()}">
    <defs><radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="arcg" x1="1" x2="0" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient></defs>
    <line x1="${hx0}" y1="${BY}" x2="${hx1}" y2="${BY}" stroke="#ffffff40" stroke-width="1" stroke-dasharray="2 4"/>
    <path d="${full}" fill="none" stroke="#ffffff33" stroke-width="1.4" stroke-dasharray="3 5"/>
@@ -1702,8 +1706,7 @@ SCREENS.home=()=>{
      <div class="date">${gDate(k)} · ${hDate(G.day)}</div>
     </div>
     <div class="cdw"><div class="cdt"><div class="lbl">${pname(nxt.p,nxt.tomorrow?addDays(k,1):k)} بعد</div>
-    <div class="cd" id="cd" onclick="CDMODE=!CDMODE;tick()">${cdH(fmtCd(nxt.secs))}</div></div><span class="hgl" id="hgl" aria-hidden="true"></span></div>
-    <div class="apw">${off?`<span class="ap">${I('wifioff','18')} من المواقيت المحفوظة</span>`:`<button class="ap" onclick="rowTap('${nxt.p}')">${I('bellf','17')} الأذان <span class="num">${nxt.t}</span></button>`}</div>
+    <div class="cd" id="cd" onclick="CDMODE=!CDMODE;tick()">${cdH(fmtCd(nxt.secs))}</div></div><span class="hgl" id="hgl" aria-hidden="true"></span><div class="apw">${off?`<span class="ap">${I('wifioff','18')} من المواقيت المحفوظة</span>`:`<button class="ap" onclick="rowTap('${nxt.p}')">${I('bellf','17')} الأذان <span class="num">${nxt.t}</span></button>`}</div></div>
     <div class="arcw">${sunArc(st)}</div>
    </div>
    ${off?`<div class="offbar" style="margin-top:14px">${I('wifioff','22')}<div>لا يوجد اتصال. نعرض مواقيت محفوظة${G.cachedUntil?` حتى <b>${G.cachedUntil}</b>`:''}، والقبلة والأذكار تعمل بلا إنترنت.</div></div>`:''}
