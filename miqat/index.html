@@ -1537,7 +1537,7 @@ function pdLot(pos){const el=document.getElementById('pdtrk');if(!el||el.dataset
 function lotBg(el,key){if(!el||el.dataset.on)return;el.dataset.on=1;
   const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   lotLib().then(L=>{if(!el.isConnected)return;const a=L.loadAnimation({container:el,renderer:'svg',loop:true,autoplay:!rm,animationData:JSON.parse(JSON.stringify(LOT[key])),rendererSettings:{preserveAspectRatio:'xMidYMid meet'}});
-    if(rm)a.goToAndStop(60,true);el.classList.add('on');
+    a.setSpeed(.4);if(rm)a.goToAndStop(60,true);el.classList.add('on');
     const io=new IntersectionObserver(e=>{if(!el.isConnected){io.disconnect();return}if(rm)return;e[0].isIntersecting?a.play():a.pause()});io.observe(el)}).catch(()=>{})}
 function pdBg(){const el=document.getElementById('pdbg');if(el)lotBg(el,el.dataset.n==='1'?'cardnight':'cardday')}
 function bnBg(){document.querySelectorAll('.blot[data-l]').forEach(el=>lotBg(el,el.dataset.l))}
