@@ -989,6 +989,18 @@ button.ap{color:#fff;font-family:var(--ui)}
 .bn .qv small{font-size:11px;white-space:nowrap}
 .bn .rg text{font-size:24px}
 .bn .rgw .dts{font-size:11px;gap:2px}
+
+/* glass night mode (2026-11-29) */
+#phone.tglass{background:#0d1424}
+.tglass .dark{--cream:transparent;--card:rgba(255,255,255,.065);--line:rgba(255,255,255,.11);--navy2:rgba(255,255,255,.06);--navy3:rgba(255,255,255,.09);--navyline:rgba(255,255,255,.12);
+  background:radial-gradient(circle at 18% 8%,#2b3f6655 0,transparent 42%),radial-gradient(circle at 90% 55%,#33406a44 0,transparent 46%),radial-gradient(circle at 10% 92%,#1f4a5a40 0,transparent 40%),linear-gradient(180deg,#0e1628 0%,#111b2f 60%,#0c1322 100%)!important}
+.tglass .card,.tglass .bt,.tglass .grp,.tglass .nav{background:rgba(255,255,255,.065)!important;border:1px solid rgba(255,255,255,.11)!important;-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 8px 24px #0004,inset 0 1px 0 rgba(255,255,255,.08)!important}
+.tglass .card.tl{border-left:0!important;border-right:0!important;border-top:0!important}
+.tglass .pc{background:color-mix(in srgb,var(--pc) 14%,rgba(255,255,255,.05))!important}
+.tglass .pdd{background:color-mix(in srgb,var(--pc) 16%,rgba(255,255,255,.04))!important}
+.tglass .ngi,.tglass .wkc.td{background:rgba(255,255,255,.07)}
+.tglass .sep{color:#6f7f9a}
+.tglass .aseg{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.1)!important}.tglass .aseg button{color:#aab4c4}.tglass .aseg button.on{color:#fff}.tglass .aseg .sgi{background:rgba(255,255,255,.14)!important}
 </style>
 </head>
 <body>
@@ -1363,8 +1375,8 @@ let cleanups=[];function cleanup(){cleanups.forEach(f=>f());cleanups=[]}
 function render(){
   const f=SCREENS[R.name];if(!f)return;
   let html=f(R.params);
-  if(S.appearance==='dark')html=html.replace(/class="pt light"/g,'class="pt dark"').replace(/class="light"/g,'class="dark"');
-  $s.innerHTML=html;document.getElementById('phone').classList.toggle('tdark',S.appearance==='dark');
+  const DK=S.appearance==='dark'||S.appearance==='glass';if(DK)html=html.replace(/class="pt light"/g,'class="pt dark"').replace(/class="light"/g,'class="dark"');
+  $s.innerHTML=html;const ph=document.getElementById('phone');ph.classList.toggle('tdark',DK);ph.classList.toggle('tglass',S.appearance==='glass');
   const sbar=document.getElementById('sbar');
   sbar.style.color=['splash','home','qibla','adhan','lock','counter','done'].includes(R.name)&&(R.name!=='home'||true)?'#fff':'#112d4e';
   if(['onboard','timings','month','adhkar','nawafil','settings','notifs'].includes(R.name))sbar.style.color='#112d4e';
@@ -2214,7 +2226,8 @@ SCREENS.settings=()=>{
   <div class="sec">أذكار ما بعد الصلاة</div>
   <div class="card grp">
    <button class="srow" onclick="S.remind=!S.remind;save();askNotif();render()"><span class="ico">${I('tap')}</span><span class="tx"><b>تذكير بالأذكار بعد كل صلاة</b><small>بعد 15–25 د من الأذان حسب الصلاة</small></span><span class="tgl ${S.remind?'on':''}"></span></button>
-   ${row('moon','المظهر',S.appearance==='dark'?'داكن مطفي':'فاتح',"S.appearance=S.appearance==='dark'?'light':'dark';save();render()",'')}
+   ${row('moon','المظهر',S.appearance==='dark'?'داكن مطفي':S.appearance==='glass'?'ليلي زجاجي':'فاتح',"S.appearance=S.appearance==='light'?'dark':'light';save();render()",'')}
+   <button class="srow" onclick="S.appearance=S.appearance==='glass'?'light':'glass';save();render()"><span class="ico">${I('moon')}</span><span class="tx"><b>الوضع الليلي الزجاجي</b><small>خلفية ليلية هادئة وبطاقات زجاجية شفافة</small></span><span class="tgl ${S.appearance==='glass'?'on':''}"></span></button>
    ${row('font','حجم خط الأذكار',['صغير','متوسط','كبير'][S.font-1],"S.font=S.font%3+1;save();render()",'')}
   </div>
   <div class="sec">${I('flask','15')} وضع الاختبار</div>
