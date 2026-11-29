@@ -1345,6 +1345,60 @@ button.ap{color:#fff;font-family:var(--ui)}
 .dark .nc.on{background:var(--navy);color:#fff}
 #phone.tplay .dark .nc{background:#333537;border-color:#424446}#phone.tplay .dark .nc.on{background:#e3e3e3;color:#1e1f20}
 .dark .ntg:not(.on){background:var(--navy3);border-color:var(--line)}
+/* nawafil v2: one coherent day timeline */
+.nfx .nfs{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.nfx .nfs small{font-size:11.5px;opacity:.85}.nfx .nfs h2{font:700 24px var(--disp);margin:2px 0 0;color:#fff;line-height:1.3}
+.nfx .nfs .ahc{margin:0;flex-wrap:nowrap}
+.nfx .ahr b.bump{animation:nbump .7s ease}
+@keyframes nbump{40%{transform:scale(1.25)}}
+.nfx .bds{position:relative;display:flex;gap:10px;margin-top:12px}
+.nfx .bg{display:flex;flex-direction:column;gap:5px}.nfx .bg:nth-child(2){flex:3}.nfx .bg{flex:1}
+.nfx .bg small{font-size:10.5px;opacity:.75;text-align:center}
+.nfx .bs{display:flex;gap:3px}
+.nfx .bk{display:flex;gap:3px}
+.nfx .bk i{flex:1;height:7px;border-radius:4px;background:#ffffff26;position:relative;overflow:hidden}
+.nfx .bk i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .8s cubic-bezier(.3,.8,.3,1)}
+.nfx .bk.on i::after{transform:scaleX(1)}
+.nfx .bk.on i:nth-child(2)::after{transition-delay:.12s}.nfx .bk.on i:nth-child(3)::after{transition-delay:.24s}.nfx .bk.on i:nth-child(4)::after{transition-delay:.36s}
+.tll{margin:16px 10px 0;display:flex;flex-direction:column}
+.tli{display:flex;gap:10px;animation:fade2 .5s both;animation-delay:var(--d)}
+.tlr{position:relative;width:22px;flex:none;display:flex;justify-content:center}
+.tlr::before{content:"";position:absolute;top:0;bottom:0;width:2px;border-radius:2px;background:color-mix(in srgb,var(--ink) 12%,var(--card))}
+.tli:first-child .tlr::before{top:22px}.tli:last-child .tlr::before{bottom:calc(100% - 22px)}
+.tli.past .tlr::before,.tli.dn .tlr::before{background:color-mix(in srgb,var(--pc) 45%,var(--card))}
+.tln{position:relative;z-index:1;margin-top:13px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid color-mix(in srgb,var(--ink) 22%,var(--card));color:transparent;transition:all .5s}
+.tli.dn .tln{background:#6f9a8a;border-color:#6f9a8a;color:#fff}
+.tli.cur .tln{border-color:var(--pc);background:var(--pc);box-shadow:0 0 0 0 color-mix(in srgb,var(--pc) 40%,transparent);animation:npl2 2.4s ease-in-out infinite}
+.tli.cur.dn .tln{background:#6f9a8a;border-color:#6f9a8a}
+@keyframes npl2{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--pc) 0%,transparent)}}
+.tlc{flex:1;min-width:0;margin-bottom:10px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 10px #2a31400a;overflow:hidden;transition:border-color .4s,box-shadow .4s}
+.tli.cur .tlc{border-color:color-mix(in srgb,var(--pc) 45%,var(--line));box-shadow:0 6px 18px color-mix(in srgb,var(--pc) 16%,transparent)}
+.tli.past:not(.dn) .tlc{opacity:.78}
+.tlh{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer}
+.tlh .sci{width:36px;height:36px;border-radius:12px;overflow:hidden;flex:none}.tlh .sci svg{width:100%;height:100%;display:block}
+.tlt{flex:1;min-width:0}.tlt b{display:flex;align-items:center;gap:6px;font-size:14.5px}
+.tlt b em{font-style:normal;font-size:10px;font-weight:600;padding:2px 7px;border-radius:8px;color:color-mix(in srgb,var(--ink) 60%,var(--card));background:color-mix(in srgb,var(--ink) 7%,var(--card))}
+.tlt small{display:block;font:600 11.5px var(--num);color:color-mix(in srgb,var(--ink) 55%,var(--card));margin-top:1px}
+.tg{font:700 10.5px var(--num);padding:4px 8px;border-radius:9px;color:color-mix(in srgb,var(--ink) 65%,var(--card));background:color-mix(in srgb,var(--ink) 6%,var(--card));white-space:nowrap}
+.tg.now{display:flex;align-items:center;gap:5px;color:#fff;background:color-mix(in srgb,var(--pc) 70%,#2e4868)}
+.tg.now i{width:6px;height:6px;border-radius:50%;background:#fff;animation:nblink 2.4s ease-in-out infinite}
+@keyframes nblink{50%{opacity:.35}}
+.cv{color:color-mix(in srgb,var(--ink) 40%,var(--card));transition:transform .45s}.tli.op .cv{transform:rotate(180deg)}
+.tlx{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px 12px;margin-right:46px}
+.nc2{display:flex;align-items:center;gap:6px;padding:7px 12px 7px 11px;border-radius:12px;font:700 12.5px var(--ui,inherit);color:var(--ink);background:color-mix(in srgb,var(--pc) 9%,var(--card));border:1px solid color-mix(in srgb,var(--pc) 22%,transparent);transition:background .45s,color .45s,transform .15s}
+.nc2:active{transform:scale(.94)}
+.nc2 .ck{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;border:1.6px solid color-mix(in srgb,var(--pc) 45%,#8aa0bb);color:#fff;transition:all .45s}
+.nc2 .ck svg{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.nc2.on{background:#2a4f7d;color:#fff;border-color:transparent}.nc2.on .ck{background:#6f9a8a;border-color:#6f9a8a}.nc2.on .ck svg{transform:scale(1)}
+.tlf{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease}.tlf>div{overflow:hidden}
+.tli.op .tlf{grid-template-rows:1fr}
+.tlf p{margin:0 12px 12px;padding:9px 11px;border-radius:12px;font-size:12px;line-height:1.7;color:color-mix(in srgb,var(--ink) 75%,var(--card));background:color-mix(in srgb,var(--pc) 7%,var(--card))}
+.tlf p small{font-size:10px;opacity:.75}
+.tlcd{display:flex;align-items:center;gap:6px;margin:0 12px 8px;font-size:12px;color:color-mix(in srgb,var(--ink) 70%,var(--card))}.tlcd b{color:var(--ink)}
+.dark .nc2.on{background:var(--navy)}
+#phone.tplay .dark .nc2{background:#333537;border-color:#424446}#phone.tplay .dark .nc2.on{background:#e3e3e3;color:#1e1f20}
+#phone.tplay .tg.now{background:#4a4c4f}#phone.tplay .tli.cur .tln{background:#c4c7c5;border-color:#c4c7c5}#phone.tplay .tli.cur .tlc{border-color:#4a4c4f;box-shadow:none}
+@media (prefers-reduced-motion:reduce){.tli,.tln,.tg.now i{animation:none}}
 </style>
 </head>
 <body>
@@ -1728,7 +1782,7 @@ function render(){
   const h=AFTER[R.name];if(h)h(R.params);
   navLot();
 }
-function refresh(){if(['home','timings','month','settings','notifs','adhkar','nawafil'].includes(R.name)){const sc=$s.querySelector('.scroll');const st=sc?sc.scrollTop:0;render();const sc2=$s.querySelector('.scroll');if(sc2)sc2.scrollTop=st}}
+function refresh(){if(['home','timings','month','settings','notifs','adhkar'].includes(R.name)){const sc=$s.querySelector('.scroll');const st=sc?sc.scrollTop:0;render();const sc2=$s.querySelector('.scroll');if(sc2)sc2.scrollTop=st}}
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.getElementById('phone').appendChild(e);setTimeout(()=>e.remove(),2600)}
 const NAVSET={"1": {"home": "<path d=\"M6.5 21v-7.2C6.5 10.4 9.6 9 12 6.6c2.4 2.4 5.5 3.8 5.5 7.2V21z\" fill=\"currentColor\" fill-opacity=\".28\"/><path d=\"M12 6.6V4.2\"/><circle cx=\"12\" cy=\"3.4\" r=\".7\" fill=\"currentColor\"/><path d=\"M10.4 21v-2.6a1.6 1.6 0 013.2 0V21M3.6 21v-8.2M20.4 21v-8.2M3.6 12.8l0-1.6M20.4 12.8l0-1.6M2 21h20\"/>", "qibla": "<path d=\"M12 3.6l8 3.4-8 3.4-8-3.4z\" fill=\"currentColor\" fill-opacity=\".14\"/><path d=\"M4 7v9.6l8 3.8V10.4z\" fill=\"currentColor\" fill-opacity=\".32\"/><path d=\"M20 7v9.6l-8 3.8\"/><path d=\"M4 10.2l8 3.6 8-3.6\"/>", "adhkar": "<circle cx=\"7.55\" cy=\"14.65\" r=\"1.55\" fill=\"currentColor\" fill-opacity=\".3\"/><circle cx=\"5.70\" cy=\"10.20\" r=\"1.55\" fill=\"currentColor\" fill-opacity=\".3\"/><circle cx=\"7.55\" cy=\"5.75\" r=\"1.55\" fill=\"currentColor\" fill-opacity=\".3\"/><circle cx=\"12.00\" cy=\"3.90\" r=\"1.55\" fill=\"currentColor\" fill-opacity=\".3\"/><circle cx=\"16.45\" cy=\"5.75\" r=\"1.55\" fill=\"currentColor\" fill-opacity=\".3\"/><circle cx=\"18.30\" cy=\"10.20\" r=\"1.55\" fill=\"currentColor\" fill-opacity=\".3\"/><circle cx=\"16.45\" cy=\"14.65\" r=\"1.55\" fill=\"currentColor\" fill-opacity=\".3\"/><path d=\"M12 16.5v2.2M10.6 21.6l1.4-2.4 1.4 2.4\"/><circle cx=\"12\" cy=\"16.5\" r=\"1.3\" fill=\"currentColor\"/>", "nawafil": "<path d=\"M13.5 3.2a8.8 8.8 0 108.3 11.6A7.2 7.2 0 0113.5 3.2z\" fill=\"currentColor\" fill-opacity=\".28\"/><path d=\"M13.5 3.2a8.8 8.8 0 108.3 11.6A7.2 7.2 0 0113.5 3.2z\"/><path d=\"M18.2 4.2l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z\" fill=\"currentColor\" stroke=\"none\"/>", "settings": "<path d=\"M19.06 10.57 L21.12 10.81 L21.12 13.19 L19.06 13.43 L18.00 15.98 L19.29 17.61 L17.61 19.29 L15.98 18.00 L13.43 19.06 L13.19 21.12 L10.81 21.12 L10.57 19.06 L8.02 18.00 L6.39 19.29 L4.71 17.61 L6.00 15.98 L4.94 13.43 L2.88 13.19 L2.88 10.81 L4.94 10.57 L6.00 8.02 L4.71 6.39 L6.39 4.71 L8.02 6.00 L10.57 4.94 L10.81 2.88 L13.19 2.88 L13.43 4.94 L15.98 6.00 L17.61 4.71 L19.29 6.39 L18.00 8.02z\" fill=\"currentColor\" fill-opacity=\".22\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>"}, "2": {"home": "<circle cx=\"12\" cy=\"12.5\" r=\"8.5\" fill=\"currentColor\" fill-opacity=\".16\"/><circle cx=\"12\" cy=\"12.5\" r=\"8.5\"/><path d=\"M12 8v4.5l3 2\"/><path d=\"M18.6 2.6a3.2 3.2 0 103.3 4.4 2.6 2.6 0 01-3.3-4.4z\" fill=\"currentColor\" stroke-width=\"1.2\"/>", "qibla": "<circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"currentColor\" fill-opacity=\".14\"/><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 4.8l2.4 7.2H9.6z\" fill=\"currentColor\" fill-opacity=\".55\"/><path d=\"M9.6 12h4.8L12 19.2z\"/><rect x=\"10.6\" y=\"10.6\" width=\"2.8\" height=\"2.8\" rx=\".5\" fill=\"currentColor\"/>", "adhkar": "<path d=\"M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z\" fill=\"currentColor\" fill-opacity=\".2\"/><path d=\"M12 6.5v13M7 9.2c1 0 2 .2 2.8.6M7 12.4c1 0 2 .2 2.8.6M17 9.2c-1 0-2 .2-2.8.6\"/>", "nawafil": "<path d=\"M13.5 3.2a8.8 8.8 0 108.3 11.6A7.2 7.2 0 0113.5 3.2z\" fill=\"currentColor\" fill-opacity=\".28\"/><path d=\"M13.5 3.2a8.8 8.8 0 108.3 11.6A7.2 7.2 0 0113.5 3.2z\"/><path d=\"M18.2 4.2l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z\" fill=\"currentColor\" stroke=\"none\"/>", "settings": "<path d=\"M4 7h16M4 12h16M4 17h16\"/><circle cx=\"15\" cy=\"7\" r=\"2.3\" fill=\"currentColor\" fill-opacity=\".35\"/><circle cx=\"8.5\" cy=\"12\" r=\"2.3\" fill=\"currentColor\" fill-opacity=\".35\"/><circle cx=\"13\" cy=\"17\" r=\"2.3\" fill=\"currentColor\" fill-opacity=\".35\"/>"}};let NAVS=2;
 let NAVI=0,NAVPLAY=null,NAVSTY=1;
@@ -2426,44 +2480,58 @@ function nafNow(st){const {now,T}=st;const s=now.secs,ts=x=>toSec(T[x]);
   if(s>=ts('Isha')||s<ts('Fajr')){const lt=ts('Lastthird');const inL=s>=lt&&s<ts('Fajr');return {k:'Witr',l:inL?'أنت في الثلث الأخير من الليل':'وقت قيام الليل والوتر',e:inL?ts('Fajr')-s:((lt-s)%86400+86400)%86400,el:inL?'يطلع الفجر بعد':'الثلث الأخير بعد'}}
   if(s<dS&&s>=ts('Sunrise'))return {k:'Duha',l:'يبدأ وقت الضحى قريباً',e:dS-s,el:'يبدأ بعد'};
   return null}
+function nafItems(T){const ts=x=>toSec(T[x]);const dS=ts('Sunrise')+900,dE=ts('Dhuhr')-600;const f=x=>pad(Math.floor(x/3600)%24)+':'+pad(Math.floor(x%3600/60));
+  return [
+  {id:'Fajr',ks:['Fajr-b'],sc:PSc('Fajr'),pc:PCOL.Fajr,h:'سنة الفجر',tm:hm(T.Fajr),w:[ts('Fajr'),ts('Sunrise')],q:'«ركعتا الفجر خير من الدنيا وما فيها»',src:'مسلم'},
+  {id:'Duha',ks:['Duha'],sc:PSc('Sunrise'),pc:PCOL.Sunrise,h:'صلاة الضحى',tm:`⁦${f(dS)} – ${f(dE)}⁩`,w:[dS,dE],q:'تجزئ ركعتا الضحى عن الصدقة عن كل مفصل',src:'مسلم',x:1},
+  {id:'Dhuhr',ks:['Dhuhr-b','Dhuhr-a'],sc:PSc('Dhuhr'),pc:PCOL.Dhuhr,h:'سنة الظهر',tm:hm(T.Dhuhr),w:[ts('Dhuhr'),ts('Asr')],q:'«من حافظ على أربع ركعات قبل الظهر وأربع بعدها حرّمه الله على النار»',src:'أبو داود والترمذي'},
+  {id:'Asr',ks:['Asr-b'],sc:PSc('Asr'),pc:PCOL.Asr,h:'أربع قبل العصر',tm:hm(T.Asr),w:[ts('Asr'),ts('Asr')+1500],q:'«رحم الله امرأً صلى قبل العصر أربعاً»',src:'أبو داود والترمذي',x:1},
+  {id:'Maghrib',ks:['Maghrib-a'],sc:PSc('Maghrib'),pc:PCOL.Maghrib,h:'سنة المغرب',tm:hm(T.Maghrib),w:[ts('Maghrib'),ts('Isha')],q:'ركعتان بعد المغرب في البيت',src:'متفق عليه'},
+  {id:'Isha',ks:['Isha-a'],sc:PSc('Isha'),pc:PCOL.Isha,h:'سنة العشاء',tm:hm(T.Isha),w:[ts('Isha'),ts('Lastthird')],q:'ركعتان بعد العشاء من الرواتب',src:'متفق عليه'},
+  {id:'Witr',ks:['Witr'],sc:ILL('night'),pc:PCOL.Isha,h:'قيام الليل والوتر',tm:'أفضله '+hm(T.Lastthird),w:[ts('Isha'),ts('Fajr')],q:'«أفضل الصلاة بعد الفريضة صلاة الليل»',src:'مسلم',x:1}]}
+const NAFL={'Duha':'ركعتان أو أكثر','Asr-b':'4 ركعات','Witr':'الوتر'};
+function nafLbl(k){const r=RAW.find(x=>x.k===k);return r?(r.n===2?'ركعتان':r.n+' ركعات')+' '+r.w+'ها':NAFL[k]}
+function nafState(it,s,dn){const [a,b]=it.w;const inW=a<=b?s>=a&&s<b:s>=a||s<b;const done=it.ks.every(k=>dn.includes(k));const past=a<=b&&s>=b;return {inW,done,past}}
+function nafTap(x,el){const k=tzNow().key;const a=new Set(NAF[k]||[]);const on=!a.has(x);on?(a.add(x),lotPop()):a.delete(x);NAF[k]=[...a];LS.set('naf',NAF);if(navigator.vibrate)navigator.vibrate(on?[8,40,8]:6);
+  const dn=NAF[k];document.querySelectorAll(`[data-nk="${x}"]`).forEach(e=>e.classList.toggle('on',on));
+  document.querySelectorAll('.tli').forEach(c=>{const ks=c.dataset.ks.split(',');const d=ks.every(q=>dn.includes(q));c.classList.toggle('dn',d)});
+  const rk=RAW.filter(r=>dn.includes(r.k)).reduce((s,r)=>s+r.n,0);const ring=document.getElementById('nfr');if(ring){ring.style.setProperty('--v',rk/12);const rb=ring.querySelector('b');rb.innerHTML=`${rk}<small>/12</small>`;rb.classList.remove('bump');void rb.offsetWidth;rb.classList.add('bump')}
+  const c=document.getElementById('nfc');if(c){c.textContent=rk;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
+  const xd=document.getElementById('nfx');if(xd){const n=['Duha','Asr-b','Witr'].filter(q=>dn.includes(q)).length;xd.textContent=n}}
+function nafOpen(id){const c=document.getElementById('nx-'+id);if(!c)return;const o=c.classList.toggle('op');if(navigator.vibrate)navigator.vibrate(4)}
 SCREENS.nawafil=()=>{const st=state();const k=tzNow().key;const dn=NAF[k]||[];
   if(!st)return `<div class="pt light" style="flex:1;display:flex;flex-direction:column;min-height:0"><div class="hdr"><h1>النوافل</h1></div><div class="scroll"></div>${nav('nawafil')}</div>`;
-  const {T,now}=st;const rk=RAW.filter(r=>dn.includes(r.k)).reduce((a,r)=>a+r.n,0);const sk=nafStreak();const nn=nafNow(st);
-  const grp=['Fajr','Dhuhr','Maghrib','Isha'].map((p,i)=>{const rs=RAW.filter(r=>r.p===p);
-    return `<div class="nr" id="nx-${p}" style="--pc:${PCOL[p]};animation-delay:${i*50}ms"><span class="sci">${PSc(p)}</span>
-      <div class="nb"><div class="nt"><b>${PAR[p]}</b><span>${hm(T[p])}</span></div>
-       <div class="nch">${rs.map(r=>{const on=dn.includes(r.k);return `<button class="nc ${on?'on':''}" onclick="nafToggle('${r.k}')"><span class="ck">${on?I('check','12','stroke-width:3.4'):''}</span>${r.n===2?'ركعتان':r.n+' ركعات'} ${r.w}ها</button>`}).join('')}</div>
-       ${rs[0].t?`<div class="nq">«${rs[0].t}» <small>${rs[0].src}</small></div>`:''}</div></div>`}).join('');
-  const dS=toSec(T.Sunrise)+900,dE=toSec(T.Dhuhr)-600;const f=x=>pad(Math.floor(x/3600))+':'+pad(Math.floor(x%3600/60));
-  const ex=[{k:'Duha',sc:PSc('Sunrise'),h:'صلاة الضحى',d:`من ${f(dS)} إلى ${f(dE)}`,m:'ركعتان على الأقل، وتجزئ عن الصدقة عن كل مفصل'},
-    {k:'Witr',sc:ILL('night'),h:'قيام الليل والوتر',d:`بعد العشاء حتى الفجر · أفضله من ${hm(T.Lastthird)}`,m:'الوتر ركعة على الأقل، ويُختم به قيام الليل'},
-    {k:'Asr-b',sc:PSc('Asr'),h:'أربع قبل العصر',d:`قبل ${hm(T.Asr)}`,m:'«رحم الله امرأً صلى قبل العصر أربعاً» رواه أبو داود والترمذي'}];
-  const lp=lastPrayer();const SKY={Fajr:'fajr',Dhuhr:'dhuhr',Asr:'asr',Maghrib:'maghrib',Isha:'isha'};const night=nn&&nn.k==='Witr'||lp==='Isha';const sky=night?'isha':nn&&nn.k==='Duha'?'fajr':SKY[lp];
-  const so=[['Fajr',PSc('Fajr'),PAR.Fajr,'2'],['Duha',PSc('Sunrise'),'الضحى','2+'],['Dhuhr',PSc('Dhuhr'),PAR.Dhuhr,'4+2'],['Maghrib',PSc('Maghrib'),PAR.Maghrib,'2'],['Isha',PSc('Isha'),PAR.Isha,'2'],['Witr',ILL('night'),'الوتر','1+']].map(([x,sc,l,n])=>{
-    const rs=RAW.filter(r=>r.p===x);const d=rs.length?rs.every(r=>dn.includes(r.k)):dn.includes(x);const on=nn&&nn.k===x;const pc=PCOL[x]||(x==='Duha'?PCOL.Sunrise||PCOL.Dhuhr:PCOL.Isha);
-    return `<button class="sto ${on?'on':''} ${d?'dn':''}" style="--pc:${pc}" onclick="if(navigator.vibrate)navigator.vibrate(5);const e=document.getElementById('nx-${x}');e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.remove('fl');void e.offsetWidth;e.classList.add('fl')">
-     <span class="sr"><span class="sa">${sc}</span>${d?`<span class="sb">${I('check','10','stroke-width:3.4')}</span>`:''}</span><span class="sn">${l}</span><span class="st num">${n}</span></button>`}).join('');
+  const {T,now}=st;const s=now.secs;const rk=RAW.filter(r=>dn.includes(r.k)).reduce((a,r)=>a+r.n,0);const sk=nafStreak();
+  const its=nafItems(T);const S2=its.map(it=>nafState(it,s,dn));let ci=S2.findIndex(x=>x.inW&&!x.done);if(ci<0)ci=S2.findIndex(x=>x.inW);
+  let ni=-1;if(ci<0){ni=its.findIndex((it,i)=>it.w[0]>s&&!S2[i].done)}
+  const xn=['Duha','Asr-b','Witr'].filter(q=>dn.includes(q)).length;
+  const night=s>=toSec(T.Isha)||s<toSec(T.Fajr);const sky=night?'isha':ci>=0?({Fajr:'fajr',Duha:'fajr',Dhuhr:'dhuhr',Asr:'asr',Maghrib:'maghrib'}[its[ci].id]||'dhuhr'):({Fajr:'fajr',Dhuhr:'dhuhr',Asr:'asr',Maghrib:'maghrib',Isha:'isha'}[lastPrayer()]);
+  const beads=[['Fajr',['Fajr-b']],['Dhuhr',['Dhuhr-b','Dhuhr-a']],['Maghrib',['Maghrib-a']],['Isha',['Isha-a']]].map(([p,ks])=>`<div class="bg" style="--pc:${PCOL[p]}"><div class="bs">${ks.map(q=>{const r=RAW.find(z=>z.k===q);return `<span class="bk ${dn.includes(q)?'on':''}" data-nk="${q}" style="flex:${r.n}">${'<i></i>'.repeat(r.n)}</span>`}).join('')}</div><small>${PAR[p]}</small></div>`).join('');
+  const rows=its.map((it,i)=>{const z=S2[i];const cur=i===ci,nx=i===ni;const cls=[cur?'cur op':'',z.done?'dn':'',z.past&&!cur?'past':'',nx?'nxt':'',it.x?'xt':''].join(' ');
+    const end=it.w[1];const left=cur?((end-s)%86400+86400)%86400:nx?it.w[0]-s:0;
+    const tag=cur?`<span class="tg now"><i></i>الآن</span>`:nx?`<span class="tg">بعد ⁦${fmtShort(left)}⁩</span>`:'';
+    return `<div class="tli ${cls}" id="nx-${it.id}" data-ks="${it.ks.join(',')}" style="--pc:${it.pc};--d:${i*60}ms">
+     <div class="tlr"><span class="tln">${I('check','11','stroke-width:3.6')}</span></div>
+     <div class="tlc"><div class="tlh" onclick="nafOpen('${it.id}')"><span class="sci">${it.sc}</span><div class="tlt"><b>${it.h}${it.x?'<em>مستحبة</em>':''}</b><small class="num">${it.tm}</small></div>${tag}<span class="cv">${I('chevD','16')}</span></div>
+      <div class="tlx">${it.ks.map(q=>`<button class="nc2 ${dn.includes(q)?'on':''}" data-nk="${q}" onclick="nafTap('${q}',this)"><span class="ck">${I('check','12','stroke-width:3.4')}</span>${nafLbl(q)}</button>`).join('')}</div>
+      <div class="tlf"><div>${cur?`<div class="tlcd">${I('clock','13')} ينتهي وقتها بعد <b class="num" id="nncd" data-e="${left}" data-t="${Date.now()}">⁦${fmtShort(left)}⁩</b></div>`:''}<p>${it.q} <small>${it.src}</small></p></div></div>
+     </div></div>`}).join('');
   return `<div class="pt light" style="flex:1;display:flex;flex-direction:column;min-height:0">
-  <div class="scroll">
+  <div class="scroll" id="nsc">
    <div class="hero pt ahh ahx nfx sky-${sky} ${night?'night':'day'}">
     ${night?'<div class="stars"></div>':'<div class="deco"></div>'}
     <div class="ahd"><h1>النوافل</h1>
-     <div class="pdr ahr" style="--v:${rk/12}"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15" pathLength="100"/></svg><b class="num">${rk}<small>/12</small></b></div></div>
-    <div class="apc">${so}</div>
-    <div class="ahb"><div class="ahm"><small>السنن الرواتب اليوم</small><h2>${rk} من 12 ركعة</h2></div>
-     <div class="ahc">${sk?`<span>${I('check','13')} ${sk} ${sk===1?'يوم':'أيام'}</span>`:''}<span>${I('moon','13')} الثلث الأخير ${hm(T.Lastthird)}</span></div></div>
+     <div class="pdr ahr" id="nfr" style="--v:${rk/12}"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15" pathLength="100"/></svg><b class="num">${rk}<small>/12</small></b></div></div>
+    <div class="nfs"><small>السنن الرواتب اليوم</small>
+     <div class="ahc">${sk?`<span>${I('check','13')} ${sk} ${sk===1?'يوم':'أيام'}</span>`:''}<span>${I('spark','13')} نوافل أخرى <bdi dir="ltr" class="num"><b id="nfx">${xn}</b>/3</bdi></span></div></div>
+    <div class="bds">${beads}</div>
     <div class="ahn">${I('spark','13')}<span>«من صلى اثنتي عشرة ركعة في يوم وليلة بُني له بهن بيت في الجنة» رواه مسلم</span></div>
    </div>
-   ${nn?`<div class="nnow" onclick="document.getElementById('nx-${nn.k}').scrollIntoView({behavior:'smooth',block:'center'})"><span class="dot"></span><b>${nn.l}</b><span class="nne">${nn.el} <span id="nncd" data-e="${nn.e}" data-t="${Date.now()}">⁦${fmtShort(nn.e)}⁩</span></span></div>`:''}
-   <div class="nsec">السنن الرواتب</div>
-   <div class="nlist">${grp}</div>
-   <div class="nsec">نوافل أخرى</div>
-   <div class="nlist">${ex.map((x,i)=>{const on=dn.includes(x.k);return `<div class="nr nx2 ${nn&&nn.k===x.k?'cur':''}" id="nx-${x.k}" style="animation-delay:${(i+4)*50}ms"><span class="sci">${x.sc}</span>
-      <div class="nb"><div class="nt"><b>${x.h}</b></div><div class="nd">${x.d}</div><div class="nq">${x.m}</div></div>
-      <button class="ntg ${on?'on':''}" onclick="nafToggle('${x.k}')" aria-label="صلّيت">${I('check','16','stroke-width:3')}</button></div>`}).join('')}</div>
-   <div class="swh">اضغط على الركعات بعد أدائها لتسجيلها</div>
+   <div class="tll">${rows}</div>
+   <div class="swh">اضغط على الركعات بعد أدائها، وعلى البطاقة لعرض فضلها</div>
   </div>${nav('nawafil')}</div>`};
-AFTER.nawafil=()=>{};
+AFTER.nawafil=()=>{if(R.params._sc)return;R.params._sc=1;const c=document.querySelector('.tli.cur')||document.querySelector('.tli.nxt');const sc=document.getElementById('nsc');if(!c||!sc)return;
+  setTimeout(()=>{const y=c.offsetTop-sc.clientHeight*.35;if(y>40)sc.scrollTo({top:y,behavior:'smooth'})},700)};
 function nafTick(){const c=document.getElementById('nncd');if(!c)return;const e=Math.max(0,+c.dataset.e-Math.floor((Date.now()-+c.dataset.t)/1000));c.textContent='⁦'+fmtShort(e)+'⁩';if(e<=0)render()}
 
 
