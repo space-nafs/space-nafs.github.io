@@ -1254,6 +1254,30 @@ button.ap{color:#fff;font-family:var(--ui)}
 #phone.tplay #screen .dark .nav button.on{color:#fff}
 #phone.tplay #screen .dark .nav.nv1 button.on{color:#1e1f20}
 @media (max-height:680px){#screen .nav.nv1 button,#screen .nav.nv2 button,#screen .nav.nv3 button{height:44px;font-size:10px}#screen .nav .nl{width:21px;height:21px}}
+
+/* adhkar v3: home-like */
+.ahh{padding:0 18px 22px;border-radius:0 0 26px 26px}
+.ahh .ahd{position:relative;display:flex;align-items:center;justify-content:space-between;padding-top:14px}
+.ahh .ahd h1{font:700 26px var(--disp);color:#fff;margin:0}
+.ahh .ahd .ib{font:700 16px var(--num);color:#fff;background:#ffffff1f;border-radius:14px;width:44px;height:36px}
+.ahh .ahs{position:relative;margin:12px 0 0;background:#ffffff1a!important;border-color:#ffffff26!important}
+.ahh .ahs .sgi{background:#ffffffe6!important}
+.ahh .ahs button{color:#ffffffd0!important}.ahh .ahs button.on{color:#1f3550!important}
+.ahh .ahm{position:relative;margin-top:16px}
+.ahh .ahm small{font-size:12.5px;opacity:.85}.ahh .ahm h2{font:700 30px var(--disp);margin:2px 0 0;line-height:1.3;color:#fff}
+.ahh .ahc{position:relative;display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ahh .ahc span{display:flex;align-items:center;gap:5px;background:#ffffff1f;border-radius:12px;padding:5px 10px;font-size:12px}
+.apd{margin:12px 10px 0!important;padding:14px 10px 12px!important}
+.apd .pdh{padding:0 6px 10px}
+.apc{display:flex;gap:6px}
+.apc .pk{flex:1;width:auto;padding:10px 2px 9px;border-radius:18px;gap:2px}
+.apc .pk .ki{width:40px;height:40px;border-radius:13px;margin-bottom:3px}
+.apc .pk .kn{font-size:12.5px}
+.apc .pk .ks{height:19px;padding:0 6px;font-size:10px;margin-top:2px}
+.apc .pk.sel{transform:scale(1.04);box-shadow:0 8px 18px color-mix(in srgb,var(--pc) 32%,transparent)}
+.afp{display:flex;gap:8px;align-items:flex-start;margin:12px 14px 0;padding:10px 14px;border-radius:16px;font-size:12.5px;line-height:1.7;color:color-mix(in srgb,var(--pc) 55%,var(--ink));background:color-mix(in srgb,var(--pc) 10%,var(--card));border:1px solid color-mix(in srgb,var(--pc) 25%,var(--card))}
+.afp svg{flex:none;margin-top:3px}
+#phone.tplay .ahh .ahs{background:#ffffff1a!important;border-color:#ffffff26!important}#phone.tplay .ahh .ahs .sgi{background:#e3e3e3!important}#phone.tplay .ahh .ahs button{color:#ffffffd0!important}#phone.tplay .ahh .ahs button.on{color:#1e1f20!important}
 </style>
 </head>
 <body>
@@ -1631,8 +1655,8 @@ function render(){
   const DK=S.appearance==='dark'||S.appearance==='glass'||S.appearance==='play';if(DK)html=html.replace(/class="pt light"/g,'class="pt dark"').replace(/class="light"/g,'class="dark"');
   $s.innerHTML=html;const ph=document.getElementById('phone');ph.classList.toggle('tdark',DK);ph.classList.toggle('tglass',S.appearance==='glass');ph.classList.toggle('tplay',S.appearance==='play');
   const sbar=document.getElementById('sbar');
-  sbar.style.color=['splash','home','qibla','adhan','lock','counter','done'].includes(R.name)&&(R.name!=='home'||true)?'#fff':'#112d4e';
-  if(['onboard','timings','month','adhkar','nawafil','settings','notifs'].includes(R.name))sbar.style.color='#112d4e';
+  sbar.style.color=['splash','home','qibla','adhan','lock','counter','done','adhkar'].includes(R.name)&&(R.name!=='home'||true)?'#fff':'#112d4e';
+  if(['onboard','timings','month','nawafil','settings','notifs'].includes(R.name))sbar.style.color='#112d4e';
   if(R.name==='home'&&G.day===null)sbar.style.color='#112d4e';
   const h=AFTER[R.name];if(h)h(R.params);
   navLot();
@@ -2291,17 +2315,25 @@ SCREENS.adhkar=(p)=>{
     return `<button class="ai" style="--pc:${PCOL[cur]};animation-delay:${i*45}ms" onclick="startAdhkar('${cur}',${i})">
       <span class="rl"><span class="n">${i+1}</span></span>
       <span class="bx"><span class="tt"><b>${a.title}</b>${ct}</span>${pv?`<div class="pv">${pv}</div>`:''}<div class="mt"><span>${a.sub}</span>${a.special?`<span class="sp">${a.special}</span>`:''}</div></span></button>`}).join('');
+  const SKY={Fajr:'fajr',Dhuhr:'dhuhr',Asr:'asr',Maghrib:'maghrib',Isha:'isha'};const nt=cur==='Isha'||cur==='Fajr';const T=(state()||{}).T;
+  const cards=PR.map(x=>{const d=dn.includes(x);return `<button class="pk ${x===cur?'sel ctr':''}" style="--pc:${PCOL[x]};--d:${x===cur?0:1}" onclick="if(navigator.vibrate)navigator.vibrate(5);R.params.p='${x}';render()">
+     <span class="ki sc">${PSc(x,x===cur)}</span><span class="kn">${pname(x,k)}</span>${d?`<span class="ks ok">${I('check','10','stroke-width:3')} تمّ</span>`:`<span class="ks num">${T?hm(T[x]):'—'}</span>`}</button>`}).join('');
   return `<div class="pt light" style="flex:1;display:flex;flex-direction:column;min-height:0">
-  <div class="hdr"><h1>أذكار ما بعد الصلاة</h1><button class="ib" style="font:700 16px var(--num)" onclick="S.font=S.font%3+1;save();toast('حجم الخط: '+['صغير','متوسط','كبير'][S.font-1])">A+</button></div>
-  <div class="aseg"><span class="sgi" style="--i:0"></span><button class="on" onclick="if(navigator.vibrate)navigator.vibrate(5);STACK=[];go('adhkar',{},false)">أذكار الصلاة</button><button class="" onclick="if(navigator.vibrate)navigator.vibrate(5);STACK=[];go('nawafil',{},false)">النوافل</button></div>
   <div class="scroll" id="asc">
-   <div class="apk">${pk}</div>
-   <div class="ah2" style="background:${PGRAD[cur]}"><div class="orb"></div>
-    <div class="row"><div><small>${isDone?'أتممت أذكار هذه الصلاة ✓':cur===lastPrayer()?'آخر صلاة أدّيتها':'أذكار صلاة'}</small><h2>بعد صلاة ${pname(cur,k)}</h2></div>
-     <svg class="rg2" viewBox="0 0 76 76"><circle cx="38" cy="38" r="32" fill="none" stroke="#ffffff26" stroke-width="7"/><circle class="pg" id="adr2" cx="38" cy="38" r="32" fill="none" stroke="#ffffffd0" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C2.toFixed(1)}" stroke-dashoffset="${C2.toFixed(1)}" data-off="${(C2*(1-dn.length/5)).toFixed(1)}" transform="rotate(-90 38 38)"/><text x="38" y="38" text-anchor="middle">${dn.length}/5</text><text x="38" y="53" text-anchor="middle" style="font-size:9px;font-weight:500;opacity:.8">اليوم</text></svg></div>
-    <div class="chips"><span>${I('list','14')} ${list.length} أذكار</span><span>${I('tap','14')} ${total} عدّة</span><span>${I('clock','14')} ≈ ${mins} د</span>${st?`<span>${I('check','14')} ${st} ${st===1?'يوم':'أيام'} متتالية</span>`:''}</div>
-    <div class="fp">${I('spark','15')}<span>${fm?`يُضاف بعد ${PAR[cur]}: التهليل عشراً${cur==='Fajr'?'، وسؤال العلم النافع':''}، والمعوّذات ثلاثاً`:'المعوّذات مرة واحدة بعد الظهر والعصر والعشاء'}</span></div>
+   <div class="hero pt ahh sky-${SKY[cur]} ${nt?'night':'day'}" style="--pc:${PCOL[cur]}">
+    ${nt?'<div class="stars"></div>':'<div class="deco"></div>'}
+    <div class="ahd"><h1>أذكار ما بعد الصلاة</h1><button class="ib" onclick="S.font=S.font%3+1;save();toast('حجم الخط: '+['صغير','متوسط','كبير'][S.font-1])">A+</button></div>
+    <div class="aseg ahs"><span class="sgi" style="--i:0"></span><button class="on" onclick="if(navigator.vibrate)navigator.vibrate(5);STACK=[];go('adhkar',{},false)">أذكار الصلاة</button><button class="" onclick="if(navigator.vibrate)navigator.vibrate(5);STACK=[];go('nawafil',{},false)">النوافل</button></div>
+    <div class="ahm"><small>${isDone?'أتممت أذكار هذه الصلاة ✓':cur===lastPrayer()?'آخر صلاة أدّيتها':'أذكار صلاة'}</small><h2>بعد صلاة ${pname(cur,k)}</h2></div>
+    <div class="ahc"><span>${I('list','14')} ${list.length} أذكار</span><span>${I('tap','14')} ${total} عدّة</span><span>${I('clock','14')} ≈ ${mins} د</span>${st?`<span>${I('check','14')} ${st} ${st===1?'يوم':'أيام'} متتالية</span>`:''}</div>
    </div>
+   <div class="card pd apd">
+    <div class="pdh"><div><h3>أذكار الصلوات</h3><small>${dn.length===5?'أتممت أذكار اليوم، تقبّل الله':'اختر الصلاة لعرض أذكارها'}</small></div>
+     <div class="pdr" style="--v:${dn.length/5}"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15" pathLength="100"/></svg><b class="num">${dn.length}<small>/5</small></b></div></div>
+    <div class="apc">${cards}</div>
+   </div>
+   <div class="afp" style="--pc:${PCOL[cur]}">${I('spark','15')}<span>${fm?`يُضاف بعد ${PAR[cur]}: التهليل عشراً${cur==='Fajr'?'، وسؤال العلم النافع':''}، والمعوّذات ثلاثاً`:'المعوّذات مرة واحدة بعد الظهر والعصر والعشاء'}</span></div>
+   ${SEP()}
    <div class="apath">${items}</div>
    <div class="swh">اسحب يميناً أو يساراً للتنقل بين الصلوات</div>
    <div class="sb2"><button style="background:linear-gradient(135deg,color-mix(in srgb,${PCOL[cur]} 40%,#335074),color-mix(in srgb,${PCOL[cur]} 50%,#45658b))" onclick="startAdhkar('${cur}')"><span class="pi">${I(isDone?'refresh':'play','17')}</span>${isDone?'أعد':'ابدأ'} أذكار ${pname(cur,k)}</button></div>
