@@ -1217,6 +1217,43 @@ button.ap{color:#fff;font-family:var(--ui)}
 .nav .nl.lt svg{width:100%!important;height:100%!important}
 .nav .nl.lt svg [fill]:not([fill="none"]){fill:currentColor}
 .nav .nl.lt svg [stroke]:not([stroke="none"]){stroke:currentColor}
+
+/* nav v3: prominent styles */
+#screen .nav.nv1,#screen .nav.nv2,#screen .nav.nv3{margin:0 10px calc(8px + env(safe-area-inset-bottom));padding:6px;border-radius:24px;background:#fff;border:1px solid #dfe5ee;box-shadow:0 10px 28px #1b2f4a24,0 2px 6px #1b2f4a12}
+#screen .nav.nv1 button,#screen .nav.nv2 button,#screen .nav.nv3 button{height:52px;font-size:11px;gap:2px;color:#6f7f96}
+#screen .nav .nl{width:24px;height:24px}
+/* 1: solid blue pill */
+#screen .nav.nv1 .ind{top:6px;bottom:6px;width:calc((100% - 12px)/4);right:calc(6px + var(--i)*(100% - 12px)/4);border-radius:18px;background:#2a4f7d;box-shadow:0 4px 12px #2a4f7d40}
+#screen .nav.nv1 button.on{color:#fff;font-weight:700}
+#screen .nav.nv1 button.on:after{display:none}
+/* 2: soft tint + outline */
+#screen .nav.nv2 .ind{top:6px;bottom:6px;width:calc((100% - 12px)/4);right:calc(6px + var(--i)*(100% - 12px)/4);border-radius:18px;background:#e4ebf5;border:1.5px solid #b9c9de}
+#screen .nav.nv2 button.on{color:#1f3f66;font-weight:700}
+#screen .nav.nv2 button.on:after{display:block;bottom:4px;background:#2a4f7d;opacity:1;width:14px;height:3px}
+/* 3: floating bubble */
+#screen .nav.nv3{overflow:visible;margin-top:14px}
+#screen .nav.nv3 .ind{top:-16px;bottom:auto;height:48px;width:48px;right:calc(6px + (var(--i) + .5)*(100% - 12px)/4 - 24px);border-radius:50%;background:#2a4f7d;border:4px solid #eef1f5;box-shadow:0 6px 14px #2a4f7d40}
+#screen .nav.nv3 button.on{color:#1f3f66;font-weight:700}
+#screen .nav.nv3 button.on .pill{transform:translateY(-15px)!important;color:#fff!important}
+#screen .nav.nv3 button.on:after{display:none}
+/* dark modes */
+#screen .dark .nav.nv1,#screen .dark .nav.nv2,#screen .dark .nav.nv3{background:#152840;border-color:#22395a;box-shadow:0 10px 28px #0006}
+#screen .dark .nav.nv1 button,#screen .dark .nav.nv2 button,#screen .dark .nav.nv3 button{color:#93a8c6}
+#screen .dark .nav.nv1 .ind{background:#3f6ea6;box-shadow:none}
+#screen .dark .nav.nv2 .ind{background:#20385a;border-color:#3a5880}
+#screen .dark .nav.nv2 button.on,#screen .dark .nav.nv3 button.on{color:#e6ecf5}
+#screen .dark .nav.nv3 .ind{background:#3f6ea6;border-color:#0f2643}
+#phone.tplay #screen .dark .nav.nv1,#phone.tplay #screen .dark .nav.nv2,#phone.tplay #screen .dark .nav.nv3{background:#292a2c;border-color:#36373a;box-shadow:0 10px 28px #0007}
+#phone.tplay #screen .dark .nav button{color:#c4c7c5}
+#phone.tplay #screen .dark .nav.nv1 .ind{background:#e3e3e3}
+#phone.tplay #screen .dark .nav.nv1 button.on{color:#1e1f20}
+#phone.tplay #screen .dark .nav.nv2 .ind{background:#3c3d40;border-color:#5a5c60}
+#phone.tplay #screen .dark .nav.nv2 button.on:after{background:#e3e3e3}
+#phone.tplay #screen .dark .nav.nv3 .ind{background:#e3e3e3;border-color:#131313}
+#phone.tplay #screen .dark .nav.nv3 button.on .pill{color:#1e1f20!important}
+#phone.tplay #screen .dark .nav button.on{color:#fff}
+#phone.tplay #screen .dark .nav.nv1 button.on{color:#1e1f20}
+@media (max-height:680px){#screen .nav.nv1 button,#screen .nav.nv2 button,#screen .nav.nv3 button{height:44px;font-size:10px}#screen .nav .nl{width:21px;height:21px}}
 </style>
 </head>
 <body>
@@ -1603,7 +1640,7 @@ function render(){
 function refresh(){if(['home','timings','month','settings','notifs','adhkar','nawafil'].includes(R.name)){const sc=$s.querySelector('.scroll');const st=sc?sc.scrollTop:0;render();const sc2=$s.querySelector('.scroll');if(sc2)sc2.scrollTop=st}}
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.getElementById('phone').appendChild(e);setTimeout(()=>e.remove(),2600)}
 const NAVSET={"1": {"home": "<path d=\"M6.5 21v-7.2C6.5 10.4 9.6 9 12 6.6c2.4 2.4 5.5 3.8 5.5 7.2V21z\" fill=\"currentColor\" fill-opacity=\".28\"/><path d=\"M12 6.6V4.2\"/><circle cx=\"12\" cy=\"3.4\" r=\".7\" fill=\"currentColor\"/><path d=\"M10.4 21v-2.6a1.6 1.6 0 013.2 0V21M3.6 21v-8.2M20.4 21v-8.2M3.6 12.8l0-1.6M20.4 12.8l0-1.6M2 21h20\"/>", "qibla": "<path d=\"M12 3.6l8 3.4-8 3.4-8-3.4z\" fill=\"currentColor\" fill-opacity=\".14\"/><path d=\"M4 7v9.6l8 3.8V10.4z\" fill=\"currentColor\" fill-opacity=\".32\"/><path d=\"M20 7v9.6l-8 3.8\"/><path d=\"M4 10.2l8 3.6 8-3.6\"/>", "adhkar": "<circle cx=\"7.55\" cy=\"14.65\" r=\"1.55\" fill=\"currentColor\" fill-opacity=\".3\"/><circle cx=\"5.70\" cy=\"10.20\" r=\"1.55\" fill=\"currentColor\" fill-opacity=\".3\"/><circle cx=\"7.55\" cy=\"5.75\" r=\"1.55\" fill=\"currentColor\" fill-opacity=\".3\"/><circle cx=\"12.00\" cy=\"3.90\" r=\"1.55\" fill=\"currentColor\" fill-opacity=\".3\"/><circle cx=\"16.45\" cy=\"5.75\" r=\"1.55\" fill=\"currentColor\" fill-opacity=\".3\"/><circle cx=\"18.30\" cy=\"10.20\" r=\"1.55\" fill=\"currentColor\" fill-opacity=\".3\"/><circle cx=\"16.45\" cy=\"14.65\" r=\"1.55\" fill=\"currentColor\" fill-opacity=\".3\"/><path d=\"M12 16.5v2.2M10.6 21.6l1.4-2.4 1.4 2.4\"/><circle cx=\"12\" cy=\"16.5\" r=\"1.3\" fill=\"currentColor\"/>", "settings": "<path d=\"M19.06 10.57 L21.12 10.81 L21.12 13.19 L19.06 13.43 L18.00 15.98 L19.29 17.61 L17.61 19.29 L15.98 18.00 L13.43 19.06 L13.19 21.12 L10.81 21.12 L10.57 19.06 L8.02 18.00 L6.39 19.29 L4.71 17.61 L6.00 15.98 L4.94 13.43 L2.88 13.19 L2.88 10.81 L4.94 10.57 L6.00 8.02 L4.71 6.39 L6.39 4.71 L8.02 6.00 L10.57 4.94 L10.81 2.88 L13.19 2.88 L13.43 4.94 L15.98 6.00 L17.61 4.71 L19.29 6.39 L18.00 8.02z\" fill=\"currentColor\" fill-opacity=\".22\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>"}, "2": {"home": "<circle cx=\"12\" cy=\"12.5\" r=\"8.5\" fill=\"currentColor\" fill-opacity=\".16\"/><circle cx=\"12\" cy=\"12.5\" r=\"8.5\"/><path d=\"M12 8v4.5l3 2\"/><path d=\"M18.6 2.6a3.2 3.2 0 103.3 4.4 2.6 2.6 0 01-3.3-4.4z\" fill=\"currentColor\" stroke-width=\"1.2\"/>", "qibla": "<circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"currentColor\" fill-opacity=\".14\"/><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 4.8l2.4 7.2H9.6z\" fill=\"currentColor\" fill-opacity=\".55\"/><path d=\"M9.6 12h4.8L12 19.2z\"/><rect x=\"10.6\" y=\"10.6\" width=\"2.8\" height=\"2.8\" rx=\".5\" fill=\"currentColor\"/>", "adhkar": "<path d=\"M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z\" fill=\"currentColor\" fill-opacity=\".2\"/><path d=\"M12 6.5v13M7 9.2c1 0 2 .2 2.8.6M7 12.4c1 0 2 .2 2.8.6M17 9.2c-1 0-2 .2-2.8.6\"/>", "settings": "<path d=\"M4 7h16M4 12h16M4 17h16\"/><circle cx=\"15\" cy=\"7\" r=\"2.3\" fill=\"currentColor\" fill-opacity=\".35\"/><circle cx=\"8.5\" cy=\"12\" r=\"2.3\" fill=\"currentColor\" fill-opacity=\".35\"/><circle cx=\"13\" cy=\"17\" r=\"2.3\" fill=\"currentColor\" fill-opacity=\".35\"/>"}};let NAVS=2;
-let NAVI=0,NAVPLAY=null;
+let NAVI=0,NAVPLAY=null,NAVSTY=1;
 function navLot(){const els=[...document.querySelectorAll('#screen .nav .nl')];if(!els.length||!LOT.navhome)return;
   lotLib().then(L=>{els.forEach(el=>{if(el.dataset.ok)return;const k=el.dataset.k,d=LOT['nav'+k];if(!d)return;el.dataset.ok=1;
     const on=el.closest('button').classList.contains('on');const fb=el.innerHTML;el.innerHTML='';
@@ -1617,7 +1654,7 @@ function nav(cur){
   NAVPLAY=from!==i?cur:null;
   if(from!==i)requestAnimationFrame(()=>requestAnimationFrame(()=>{const d=document.querySelector('#screen .nav .ind');if(d)d.style.setProperty('--i',i)}));
   const NS=NAVSET[NAVS];const ic={};for(const k in NS)ic[k]=`<svg class="i" viewBox="0 0 24 24">${NS[k]}</svg>`;
-  return `<div class="nav"><span class="ind" style="--i:${from}"></span>${it.map(([k,l])=>`<button class="${k===cur?'on':''}" onclick="if(navigator.vibrate)navigator.vibrate(5);STACK=[];go('${k}',{},false)"><span class="pill"><span class="nl" data-k="${k}">${ic[k]}</span></span>${l}</button>`).join('')}</div>`;
+  return `<div class="nav nv${NAVSTY}"><span class="ind" style="--i:${from}"></span>${it.map(([k,l])=>`<button class="${k===cur?'on':''}" onclick="if(navigator.vibrate)navigator.vibrate(5);STACK=[];go('${k}',{},false)"><span class="pill"><span class="nl" data-k="${k}">${ic[k]}</span></span>${l}</button>`).join('')}</div>`;
 }
 function sheet(title,body){
   const el=document.createElement('div');el.className='shade';
