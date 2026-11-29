@@ -1309,6 +1309,29 @@ button.ap{color:#fff;font-family:var(--ui)}
 .apd{margin:0!important;border-radius:0 0 26px 26px!important;border-width:0 0 1px!important;padding:16px 14px 14px!important;box-shadow:0 6px 18px #1b2f4a10}
 .ahh.hero{border-radius:0!important;padding-bottom:18px}
 .dark .apd{box-shadow:none}
+
+/* adhkar: hero + stories merged */
+.ahx.hero{border-radius:0 0 26px 26px!important;padding:0 16px 14px}
+.ahx .ahd{gap:10px}.ahx .ahd h1{flex:1;font-size:24px}
+.ahx .ahr{width:40px;height:40px;flex:none}
+.ahx .ahr circle{stroke:#ffffff2e!important}.ahx .ahr circle.v{stroke:#fff!important}
+.ahx .ahr b{color:#fff!important;font-size:13px}.ahx .ahr b small{color:#ffffffb0!important}
+.ahx .ahd .ib{width:40px;height:34px;font-size:14px}
+.ahx .ahs{margin-top:10px;height:40px}
+.ahx .apc{position:relative;margin-top:14px;padding:0}
+.ahx .sto .sr{width:54px;height:54px;padding:2.5px;background:conic-gradient(from 200deg,color-mix(in srgb,var(--pc) 40%,#fff),color-mix(in srgb,var(--pc) 60%,#fff),#fff,color-mix(in srgb,var(--pc) 40%,#fff))}
+.ahx .sto .sa{border-color:#0000003d;background:#0000003d}
+.ahx .sto.dn .sr{background:#ffffff4d}
+.ahx .sto .sb{border-color:#00000040}
+.ahx .sto.on .sr{box-shadow:0 0 0 3px #ffffff26,0 6px 16px #0000004d}
+.ahx .sto .sn{color:#ffffffc8;font-size:12px}.ahx .sto.on .sn{color:#fff}
+.ahx .sto .st{color:#ffffff99;font-size:10px}
+.ahx .ahb{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #ffffff24}
+.ahx .ahm{margin:0}.ahx .ahm small{font-size:11.5px}.ahx .ahm h2{font-size:24px}
+.ahx .ahc{margin:0;flex-wrap:nowrap;gap:4px}.ahx .ahc span{padding:4px 7px;font-size:11px;border-radius:10px;white-space:nowrap}
+.ahx .ahn{position:relative;display:flex;gap:6px;align-items:flex-start;margin-top:8px;font-size:11.5px;line-height:1.6;opacity:.85}
+.ahx .ahn svg{flex:none;margin-top:3px}
+#phone.tplay .ahx .sto .sr{background:conic-gradient(#c4c7c5,#fff,#c4c7c5)}
 </style>
 </head>
 <body>
@@ -2351,18 +2374,16 @@ SCREENS.adhkar=(p)=>{
      <span class="sr"><span class="sa">${PSc(x,on)}</span>${d?`<span class="sb">${I('check','10','stroke-width:3.4')}</span>`:''}</span><span class="sn">${pname(x,k)}</span><span class="st num">${T?hm(T[x]):''}</span></button>`}).join('');
   return `<div class="pt light" style="flex:1;display:flex;flex-direction:column;min-height:0">
   <div class="scroll" id="asc">
-   <div class="hero pt ahh sky-${SKY[cur]} ${nt?'night':'day'}" style="--pc:${PCOL[cur]}">
+   <div class="hero pt ahh ahx sky-${SKY[cur]} ${nt?'night':'day'}" style="--pc:${PCOL[cur]}">
     ${nt?'<div class="stars"></div>':'<div class="deco"></div>'}
-    <div class="ahd"><h1>أذكار ما بعد الصلاة</h1><button class="ib" onclick="S.font=S.font%3+1;save();toast('حجم الخط: '+['صغير','متوسط','كبير'][S.font-1])">A+</button></div>
+    <div class="ahd"><h1>أذكار ما بعد الصلاة</h1>
+     <div class="pdr ahr" style="--v:${dn.length/5}"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15" pathLength="100"/></svg><b class="num">${dn.length}<small>/5</small></b></div>
+     <button class="ib" onclick="S.font=S.font%3+1;save();toast('حجم الخط: '+['صغير','متوسط','كبير'][S.font-1])">A+</button></div>
     <div class="aseg ahs"><span class="sgi" style="--i:0"></span><button class="on" onclick="if(navigator.vibrate)navigator.vibrate(5);STACK=[];go('adhkar',{},false)">أذكار الصلاة</button><button class="" onclick="if(navigator.vibrate)navigator.vibrate(5);STACK=[];go('nawafil',{},false)">النوافل</button></div>
-    <div class="ahm"><small>${isDone?'أتممت أذكار هذه الصلاة ✓':cur===lastPrayer()?'آخر صلاة أدّيتها':'أذكار صلاة'}</small><h2>بعد صلاة ${pname(cur,k)}</h2></div>
-    <div class="ahc"><span>${I('list','14')} ${list.length} أذكار</span><span>${I('tap','14')} ${total} عدّة</span><span>${I('clock','14')} ≈ ${mins} د</span>${st?`<span>${I('check','14')} ${st} ${st===1?'يوم':'أيام'} متتالية</span>`:''}</div>
-   </div>
-   <div class="card pd apd">
-    <div class="pdh"><div><h3>أذكار الصلوات</h3><small>${dn.length===5?'أتممت أذكار اليوم، تقبّل الله':'اختر الصلاة لعرض أذكارها'}</small></div>
-     <div class="pdr" style="--v:${dn.length/5}"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15" pathLength="100"/></svg><b class="num">${dn.length}<small>/5</small></b></div></div>
     <div class="apc">${cards}</div>
-   <div class="afp" style="--pc:${PCOL[cur]}">${I('spark','15')}<span>${fm?`يُضاف بعد ${PAR[cur]}: التهليل عشراً${cur==='Fajr'?'، وسؤال العلم النافع':''}، والمعوّذات ثلاثاً`:'المعوّذات مرة واحدة بعد الظهر والعصر والعشاء'}</span></div>
+    <div class="ahb"><div class="ahm"><small>${isDone?'أتممت أذكار هذه الصلاة ✓':cur===lastPrayer()?'آخر صلاة أدّيتها':'أذكار صلاة'}</small><h2>بعد صلاة ${pname(cur,k)}</h2></div>
+     <div class="ahc"><span>${I('list','13')} ${list.length}</span><span>${I('tap','13')} ${total}</span><span>${I('clock','13')} ≈ ${mins} د</span></div></div>
+    <div class="ahn">${I('spark','13')}<span>${fm?`يُضاف بعد ${PAR[cur]}: التهليل عشراً${cur==='Fajr'?'، وسؤال العلم النافع':''}، والمعوّذات ثلاثاً`:'المعوّذات مرة واحدة بعد الظهر والعصر والعشاء'}</span></div>
    </div>
    ${SEP()}
    <div class="apath">${items}</div>
