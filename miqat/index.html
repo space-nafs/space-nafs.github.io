@@ -929,7 +929,7 @@ button.ap{color:#fff;font-family:var(--ui)}
 /* calm home layout v1 (2026-11-29): even spacing, no overlap, fewer borders/blobs */
 .card.tl{margin:14px 12px 0;box-shadow:none;border:1px solid var(--line)}
 .bn{gap:10px;margin:4px 12px 28px}
-.bn .qd{width:66px;height:66px}.bn .qbw{gap:8px}.bn .qv small{white-space:nowrap}
+
 .bt{box-shadow:none!important}
 .bt::before{display:none}
 .pc{border-color:transparent}
@@ -976,6 +976,19 @@ button.ap{color:#fff;font-family:var(--ui)}
 
 /* prayers card full width (2026-11-29) */
 .card.tl{margin:0;border-radius:0;border:0;border-bottom:1px solid var(--line);padding-left:12px;padding-right:12px}
+
+/* compact qibla + adhkar cards (2026-11-29) */
+.bn .bt:not(.w){padding:11px 12px 12px}
+.bn .bt:not(.w) h4{font-size:13.5px;gap:7px}
+.bn .bt:not(.w) h4 .hi{width:26px;height:26px;border-radius:9px}
+.bn .bt:not(.w) .go{top:12px}
+.bn .qbw,.bn .rgw{margin-top:10px;gap:10px;align-items:center}
+.bn .qd,.bn .rg{width:50px;height:50px}
+.bn .qow .blot{inset:-7px}
+.bn .qv b{font-size:20px;line-height:1.1}
+.bn .qv small{font-size:11px;white-space:nowrap}
+.bn .rg text{font-size:24px}
+.bn .rgw .dts{font-size:11px;gap:2px}
 </style>
 </head>
 <body>
@@ -1679,7 +1692,7 @@ function homeBento(st){
       <text x="50" y="26" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">N</text>
       <g class="nd"><g class="sw"><path d="M50 18 L56 50 L50 56 L44 50Z" fill="#3f7d68"/><path d="M50 82 L56 50 L50 44 L44 50Z" fill="currentColor" fill-opacity=".35"/><rect x="45.5" y="10" width="9" height="9" rx="1.5" fill="#223751"/><rect x="45.5" y="12.6" width="9" height="1.6" fill="#c9b98a" fill-opacity=".7"/></g></g>
       <circle cx="50" cy="50" r="3.4" fill="var(--card)" stroke="#3f7d68" stroke-width="2"/></svg></span>
-     <div class="qv"><b>${q!=null?q.toFixed(0)+'°':'—'}</b><small>من الشمال<br>اضغط للبوصلة</small></div></div></button>`;
+     <div class="qv"><b>${q!=null?q.toFixed(0)+'°':'—'}</b><small>من الشمال</small></div></div></button>`;
   const adk=`<button class="bt noq" style="--bc:#386aa8" onclick="${pend?`startAdhkar('${pend}')`:`STACK=[];go('adhkar',{},false)`}" style="animation-delay:.1s">
     <h4><span class="hi">${ILL('beads')}</span>الأذكار</h4><span class="go">${I('chevL','16')}</span>
     <div class="rgw"><span class="qow"><span class="blot" data-l="rise" aria-hidden="true"></span><svg class="rg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="color-mix(in srgb,#4f8a75 16%,#fff)" stroke-width="9"/>
