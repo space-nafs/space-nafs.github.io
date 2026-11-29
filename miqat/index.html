@@ -928,7 +928,7 @@ button.ap{color:#fff;font-family:var(--ui)}
 
 /* calm home layout v1 (2026-11-29): even spacing, no overlap, fewer borders/blobs */
 .card.tl{margin:14px 12px 0;box-shadow:none;border:1px solid var(--line)}
-.bn{gap:10px;margin:12px 12px 28px}
+.bn{gap:10px;margin:4px 12px 28px}
 .bn .qd{width:66px;height:66px}.bn .qbw{gap:8px}.bn .qv small{white-space:nowrap}
 .bt{box-shadow:none!important}
 .bt::before{display:none}
@@ -937,6 +937,14 @@ button.ap{color:#fff;font-family:var(--ui)}
 .pc.nx{transform:none}
 .pdd .cd{font-size:16px;font-weight:600;color:color-mix(in srgb,var(--pc) 55%,#3a4252)}
 .ngi{border-color:transparent}
+.sep{display:flex;align-items:center;gap:7px;margin:16px 18px 4px;color:color-mix(in srgb,#526780 70%,var(--cream))}
+.bn>.sep{grid-column:1/-1;margin:6px 6px}
+.sep i{flex:1;height:1px;background:linear-gradient(270deg,transparent,currentColor 70%);opacity:.6}
+.sep i:last-child{background:linear-gradient(90deg,transparent,currentColor 70%)}
+.sep b{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.55;flex:none}
+.sep svg{width:22px;height:22px;flex:none}.sep rect{fill:color-mix(in srgb,currentColor 8%,var(--cream));stroke:currentColor;stroke-width:1}.sep circle{fill:none;stroke:currentColor;stroke-width:1}
+.sep span{font-size:11px;font-weight:600;letter-spacing:.3px}
+.tdark .sep{color:#5b6576}
 </style>
 </head>
 <body>
@@ -1627,6 +1635,8 @@ function fmtShort(s){const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h
 function ngSel(x){NSEL=x;if(navigator.vibrate)navigator.vibrate(6);document.querySelectorAll('.ngi').forEach(b=>b.classList.toggle('on',b.dataset.k===x));const h=document.getElementById('ngh');if(h){h.classList.remove('fl');void h.offsetWidth;h.textContent=NHINT[x];h.classList.add('fl')}}
 function ngTick(st){const f=document.getElementById('nrf');if(!f)return;const D=nightData(st);f.style.width=(D.pos*100).toFixed(2)+'%';const d=document.getElementById('nrd');if(d){d.style.right=(D.pos*100).toFixed(2)+'%';d.classList.toggle('off',!D.inN)}
   const c=document.getElementById('ngcd');if(c){if(c.closest('.ngi').dataset.k!==D.nx.k){render();return}c.textContent='بعد ⁦'+fmtShort(D.nx.left)+'⁩'}}
+function SEP(){const st='<svg viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="1"/><rect x="5.5" y="5.5" width="13" height="13" rx="1" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="2.2"/></svg>';
+  return `<div class="sep" aria-hidden="true"><i></i><b></b>${st}<b></b><i></i></div>`}
 function homeBento(st){
   const {now,T}=st;const k=now.key;const dn=DONE[k]||[];const q=qiblaDeg();
   const passed=PR.filter(p=>toSec(T[p])<=now.secs);const pend=passed.filter(p=>!dn.includes(p)).pop();
@@ -1654,7 +1664,7 @@ function homeBento(st){
     <div class="wk2" id="wk"><div class="wkc lb"><small>&nbsp;</small><b>&nbsp;</b><span>الفجر</span><span>المغرب</span></div>${days.map(x=>`<button class="wkc ${x.o===0?'td':''} ${x.o<0?'ps':''} ${wdOf(x.dk)===5?'fr':''}" onclick="event.stopPropagation();go('timings',{k:'${x.dk}'})" ${x.o===0?'id="wdt"':''} ${x.row?'data-ok="1"':''}><small>${x.o===0?'اليوم':WDS[wdOf(x.dk)]}</small><b>${x.d}</b>${x.row?`<span>${hm(x.row.timings.Fajr)}</span><span>${hm(x.row.timings.Maghrib)}</span>`:'<span>—</span><span>—</span>'}</button>`).join('')}</div></div>`;
   const all=nightCard(st);
   setTimeout(bnBg,60);
-  return `<div class="bn">${qib}${adk}${wk}${all}</div>`;
+  return `${SEP()}<div class="bn">${qib}${adk}${SEP()}${wk}${SEP()}${all}</div>`;
 }
 function rowTap(p){OPEN=OPEN===p?null:p;if(navigator.vibrate)navigator.vibrate(6);render()}
 SCREENS.home=()=>{
