@@ -1203,6 +1203,9 @@ button.ap{color:#fff;font-family:var(--ui)}
 .wxt b{font:700 19px var(--num);color:var(--ink)}
 .wxt small{font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* onboarding: full-width hero, no step bars */
+.obv1 .obhero{margin:0;border-radius:0 0 26px 26px;padding-top:30px}
 </style>
 </head>
 <body>
@@ -1672,7 +1675,6 @@ SCREENS.onboard=()=>{
 
      ${obCities(q?obResults(q):sugg(),q,sel,spin)}${q?obEmpty(q?obResults(q):[]):''}`}
   return `<div class="pt light" style="flex:1;display:flex;flex-direction:column;min-height:0">
-  <div class="prog"><i class="on"></i><i class="on"></i><i></i></div>
   <div class="scroll ob obv1">
    ${top}
    <div class="sec">طريقة الحساب</div>
