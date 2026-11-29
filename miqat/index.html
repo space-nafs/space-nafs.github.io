@@ -1647,8 +1647,8 @@ async function ipLocate(){if(IPG)return;IPG={busy:true};
 function obSugg(){
   if(IPG&&IPG.lat!=null){const L=CITIES.map(c=>({c,d:gkm(IPG.lat,IPG.lng,c.lat,c.lng)})).sort((a,b)=>a.d-b.d).map(x=>x.c);
     if(IPG.here){const i=L.findIndex(c=>gkm(c.lat,c.lng,IPG.here.lat,IPG.here.lng)<25);if(i>=0)L.splice(i,1);L.unshift(IPG.here)}
-    return L.slice(0,6)}
-  return ['مكة المكرمة','المدينة المنورة','القاهرة','إسطنبول','جاكرتا','لندن'].map(n=>CITIES.find(c=>c.ar===n))}
+    return L.slice(0,4)}
+  return ['مكة المكرمة','المدينة المنورة','القاهرة','إسطنبول'].map(n=>CITIES.find(c=>c.ar===n))}
 function cityRow(c,sel){const on=sel&&sel.lat===c.lat&&sel.lng===c.lng;
   return `<button class="li obc ${on?'on':''}" onclick='pickCity(${esc(JSON.stringify(c))})'><span class="fl">${flag(c.cc)||I('pin','18')}</span><span class="tx"><b>${esc(c.ar)}</b><small>${esc([c.ad,c.co].filter(Boolean).join('، '))}</small></span><span class="radio ${on?'on':''}">${on?I('check','14'):''}</span></button>`}
 const MOSQ=`<svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 104h100"/><path d="M22 104V72a16 16 0 0132 0v32"/><path d="M60 104V64a20 20 0 0140 0v40"/><path d="M33 104V90a5 5 0 0110 0v14M74 104V86a6 6 0 0112 0v18"/><path d="M38 56V48M80 44V36"/><path d="M78 6a24 24 0 1020 36A20 20 0 0178 6z"/></svg>`;
@@ -1670,7 +1670,7 @@ SCREENS.onboard=()=>{
   const q=OB.q.trim();const sel=OB.sel;const meth=METHODS.find(m=>m.id===OB.method)||METHODS[0];
   const inp=`<input id="q" placeholder="ابحث عن مدينة… (عربي أو إنجليزي)" autocomplete="off" value="${esc(OB.q)}" oninput="obInput(this.value)">${q?`<button onclick="obInput('');rerenderOb(true)" class="muted">${I('x','18')}</button>`:''}`;
   const gpsOn=sel&&sel.type==='coords';
-  const sugg=()=>{if(!IPG)ipLocate();const L=obSugg();if(sel&&sel.type!=='coords'&&!L.some(c=>onSel(c,sel)))L.unshift(sel);return L.slice(0,6)};
+  const sugg=()=>{if(!IPG)ipLocate();const L=obSugg();if(sel&&sel.type!=='coords'&&!L.some(c=>onSel(c,sel)))L.unshift(sel);return L.slice(0,4)};
   const spin=GEO.busy?'<span class="spin"></span>':'';
   let top;
   {
