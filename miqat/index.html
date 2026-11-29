@@ -1166,6 +1166,22 @@ button.ap{color:#fff;font-family:var(--ui)}
 .pkd i.ok{background:color-mix(in srgb,var(--pc) 70%,var(--card))}
 .pkd i.on{width:22px;background:var(--pc)}
 @media (prefers-reduced-motion:reduce){.pk,.pk .ki{transition:none}.pk .ks.kx i{animation:none}}
+
+/* night card v2 (clean) */
+.bt.ng>.ngl{background:none!important;padding:0;top:17px;font:600 11px var(--ui);color:var(--muted)}
+.bt.ng>.ngl .num{font-weight:700;color:var(--ink)}
+.ngs2{display:grid;grid-template-columns:repeat(4,1fr);margin-top:10px;padding-top:6px;border-top:1px solid var(--line)}
+.ngc{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px 5px;border-radius:12px;font:inherit;color:var(--ink);transition:background .25s}
+.ngc+.ngc::before{content:'';position:absolute;right:0;top:22%;bottom:22%;width:1px;background:var(--line)}
+.ngc small{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
+.ngc b{font:700 15.5px var(--num);color:var(--ink)}
+.ngc em{font:600 10px var(--num);font-style:normal;color:#3f72af;min-height:13px;white-space:nowrap}
+.ngc.nx small{color:#3f72af;font-weight:700}
+.ngc.on{background:color-mix(in srgb,var(--bc) 9%,var(--card))}
+.ngc:active{transform:scale(.95)}
+.nghb.hid{display:none}
+.tdark .ngc.on{background:rgba(255,255,255,.07)}
+.tdark .ngc em,.tdark .ngc.nx small{color:#d6dce6}
 </style>
 </head>
 <body>
@@ -1851,18 +1867,19 @@ function nightData(st){const {now,T}=st;const tm=G.tomorrow?G.tomorrow.timings:T
   let s0,e0;if(now.secs<toSec(T.Fajr)){s0=toSec(T.Maghrib)-86400;e0=toSec(T.Fajr)}else{s0=toSec(T.Maghrib);e0=86400+toSec(tm.Fajr)}
   const P=v=>{let x=v;if(x<s0)x+=86400;if(x>e0)x-=86400;return Math.max(0,Math.min(1,(x-s0)/(e0-s0)))};
   return {it,nx,len:e0-s0,pos:P(now.secs),pf:P(toSec(T.Firstthird)),pm:P(toSec(T.Midnight)),pl:P(toSec(T.Lastthird)),inN:now.secs>=s0&&now.secs<=e0&&(now.secs>=toSec(T.Maghrib)||now.secs<toSec(T.Fajr))}}
-function nightCard(st){const k=st.now.key;const D=nightData(st);const sel=NSEL||D.nx.k;
+function nightCard(st){const k=st.now.key;const D=nightData(st);const sel=NSEL;
   const t=x=>`${pad(Math.floor(x.t/3600)%24)}:${pad(Math.floor(x.t%3600/60))}`;
   return `<div class="bt w ng" style="animation-delay:.2s;--bc:#336098">
-    <span class="blot top ns" data-l="nsky" aria-hidden="true"></span><h4 onclick="go('timings',{k:'${k}'})" style="cursor:pointer"><span class="hi">${ILL('night')}</span>مواقيت الليل</h4><span class="ngl">طول الليل ⁦${fmtShort(D.len)}⁩</span><span class="go" onclick="go('timings',{k:'${k}'})">${I('chevL','16')}</span>
+    <span class="blot top ns" data-l="nsky" aria-hidden="true"></span><h4 onclick="go('timings',{k:'${k}'})" style="cursor:pointer"><span class="hi">${ILL('night')}</span>مواقيت الليل</h4><span class="ngl">طول الليل <span class="num">⁦${fmtShort(D.len)}⁩</span></span><span class="go" onclick="go('timings',{k:'${k}'})">${I('chevL','16')}</span>
     <div class="nrl"><div class="nrt"><i id="nrf" style="width:${(D.pos*100).toFixed(2)}%"></i>${[D.pf,D.pm,D.pl].map(v=>`<b class="nm" style="right:${(v*100).toFixed(1)}%"></b>`).join('')}<span id="nrd" class="nrd ${D.inN?'':'off'}" style="right:${(D.pos*100).toFixed(2)}%"></span></div>
       <div class="nrlb"><span>المغرب ${hm(st.T.Maghrib)}</span><span>الفجر ${hm(st.T.Fajr)}</span></div></div>
-    <div class="ngs">${D.it.map(x=>`<button class="ngi ${x.k===D.nx.k?'nx':''} ${x.k===sel?'on':''}" data-k="${x.k}" onclick="event.stopPropagation();ngSel('${x.k}')"><small>${PAR[x.k]}<em ${x.k===D.nx.k?'id="ngcd"':''}>${x.k===D.nx.k?'بعد ⁦'+fmtShort(x.left)+'⁩':''}</em></small><b>${t(x)}</b></button>`).join('')}</div>
-    <div class="nghb"><span class="ngh" id="ngh">${NHINT[sel]}</span><button class="ngsh" onclick="event.stopPropagation();shareDay('${k}')" aria-label="مشاركة">${QAi('share','15')}</button></div></div>`}
+    <div class="ngs2">${D.it.map(x=>`<button class="ngc ${x.k===D.nx.k?'nx':''} ${x.k===sel?'on':''}" data-k="${x.k}" onclick="event.stopPropagation();ngSel('${x.k}')"><small>${PAR[x.k]}</small><b>${t(x)}</b><em ${x.k===D.nx.k?'id="ngcd"':''}>${x.k===D.nx.k?ngL(x.left):''}</em></button>`).join('')}</div>
+    <div class="nghb ${sel?'':'hid'}" id="nghb"><span class="ngh" id="ngh">${sel?NHINT[sel]:''}</span></div></div>`}
+function ngL(x){const h=Math.floor(x/3600),m=Math.floor(x%3600/60);return h?`بعد ⁦${h}:${pad(m)}⁩`:`بعد ${m} د`}
 function fmtShort(s){const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}:${pad(m)}`:`${m} د`}
-function ngSel(x){NSEL=x;if(navigator.vibrate)navigator.vibrate(6);document.querySelectorAll('.ngi').forEach(b=>b.classList.toggle('on',b.dataset.k===x));const h=document.getElementById('ngh');if(h){h.classList.remove('fl');void h.offsetWidth;h.textContent=NHINT[x];h.classList.add('fl')}}
+function ngSel(x){NSEL=NSEL===x?null:x;if(navigator.vibrate)navigator.vibrate(6);document.querySelectorAll('.ngc').forEach(b=>b.classList.toggle('on',b.dataset.k===NSEL));const w=document.getElementById('nghb'),h=document.getElementById('ngh');if(w&&h){w.classList.toggle('hid',!NSEL);if(NSEL){h.classList.remove('fl');void h.offsetWidth;h.textContent=NHINT[NSEL];h.classList.add('fl')}}}
 function ngTick(st){const f=document.getElementById('nrf');if(!f)return;const D=nightData(st);f.style.width=(D.pos*100).toFixed(2)+'%';const d=document.getElementById('nrd');if(d){d.style.right=(D.pos*100).toFixed(2)+'%';d.classList.toggle('off',!D.inN)}
-  const c=document.getElementById('ngcd');if(c){if(c.closest('.ngi').dataset.k!==D.nx.k){render();return}c.textContent='بعد ⁦'+fmtShort(D.nx.left)+'⁩'}}
+  const c=document.getElementById('ngcd');if(c){if(c.closest('.ngc').dataset.k!==D.nx.k){render();return}c.textContent=ngL(D.nx.left)}}
 function SEP(){const st='<svg viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="1"/><rect x="5.5" y="5.5" width="13" height="13" rx="1" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="2.2"/></svg>';
   return `<div class="sep" aria-hidden="true"><i></i><b></b>${st}<b></b><i></i></div>`}
 function homeBento(st){
