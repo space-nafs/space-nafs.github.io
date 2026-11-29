@@ -1290,6 +1290,25 @@ button.ap{color:#fff;font-family:var(--ui)}
 /* nav full width, attached to bottom */
 #screen .nav.nv1,#screen .nav.nv2,#screen .nav.nv3{margin:0;padding:5px 8px calc(5px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;border-width:1px 0 0;box-shadow:0 -4px 16px #1b2f4a14}
 #screen .nav.nv1 .ind,#screen .nav.nv2 .ind{top:5px;bottom:calc(5px + env(safe-area-inset-bottom));width:calc((100% - 16px)/4);right:calc(8px + var(--i)*(100% - 16px)/4)}
+
+/* adhkar: instagram-story prayer circles */
+.apc{justify-content:space-between;padding:2px 2px 0}
+.sto{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;font:inherit;color:var(--ink)}
+.sto .sr{position:relative;width:60px;height:60px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,color-mix(in srgb,var(--pc) 55%,#c9d3e0),var(--pc),color-mix(in srgb,var(--pc) 70%,#2e4868),color-mix(in srgb,var(--pc) 55%,#c9d3e0));transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.sto .sa{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;border:2.5px solid var(--card);background:var(--card)}
+.sto .sa svg{width:100%;height:100%;display:block}
+.sto.dn .sr{background:color-mix(in srgb,var(--ink) 18%,var(--card))}
+.sto .sb{position:absolute;bottom:-1px;left:-1px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#6f9a8a;color:#fff;border:2px solid var(--card)}
+.sto.on .sr{transform:scale(1.1);box-shadow:0 6px 16px color-mix(in srgb,var(--pc) 35%,transparent)}
+.sto .sn{font-size:12.5px;font-weight:600;margin-top:4px;color:color-mix(in srgb,var(--ink) 75%,var(--card))}
+.sto.on .sn{font-weight:800;color:var(--ink)}
+.sto .st{font:600 10.5px var(--num);color:color-mix(in srgb,var(--ink) 55%,var(--card))}
+.apd .afp{margin:14px 4px 0;padding:10px 12px;border-radius:14px;border:none}
+
+/* stories card full width at top, under hero */
+.apd{margin:0!important;border-radius:0 0 26px 26px!important;border-width:0 0 1px!important;padding:16px 14px 14px!important;box-shadow:0 6px 18px #1b2f4a10}
+.ahh.hero{border-radius:0!important;padding-bottom:18px}
+.dark .apd{box-shadow:none}
 </style>
 </head>
 <body>
@@ -2328,8 +2347,8 @@ SCREENS.adhkar=(p)=>{
       <span class="rl"><span class="n">${i+1}</span></span>
       <span class="bx"><span class="tt"><b>${a.title}</b>${ct}</span>${pv?`<div class="pv">${pv}</div>`:''}<div class="mt"><span>${a.sub}</span>${a.special?`<span class="sp">${a.special}</span>`:''}</div></span></button>`}).join('');
   const SKY={Fajr:'fajr',Dhuhr:'dhuhr',Asr:'asr',Maghrib:'maghrib',Isha:'isha'};const nt=cur==='Isha'||cur==='Fajr';const T=(state()||{}).T;
-  const cards=PR.map(x=>{const d=dn.includes(x);return `<button class="pk ${x===cur?'sel ctr':''}" style="--pc:${PCOL[x]};--d:${x===cur?0:1}" onclick="if(navigator.vibrate)navigator.vibrate(5);R.params.p='${x}';render()">
-     <span class="ki sc">${PSc(x,x===cur)}</span><span class="kn">${pname(x,k)}</span>${d?`<span class="ks ok">${I('check','10','stroke-width:3')} تمّ</span>`:`<span class="ks num">${T?hm(T[x]):'—'}</span>`}</button>`}).join('');
+  const cards=PR.map(x=>{const d=dn.includes(x);const on=x===cur;return `<button class="sto ${on?'on':''} ${d?'dn':''}" style="--pc:${PCOL[x]}" onclick="if(navigator.vibrate)navigator.vibrate(5);R.params.p='${x}';render()">
+     <span class="sr"><span class="sa">${PSc(x,on)}</span>${d?`<span class="sb">${I('check','10','stroke-width:3.4')}</span>`:''}</span><span class="sn">${pname(x,k)}</span><span class="st num">${T?hm(T[x]):''}</span></button>`}).join('');
   return `<div class="pt light" style="flex:1;display:flex;flex-direction:column;min-height:0">
   <div class="scroll" id="asc">
    <div class="hero pt ahh sky-${SKY[cur]} ${nt?'night':'day'}" style="--pc:${PCOL[cur]}">
@@ -2343,8 +2362,8 @@ SCREENS.adhkar=(p)=>{
     <div class="pdh"><div><h3>أذكار الصلوات</h3><small>${dn.length===5?'أتممت أذكار اليوم، تقبّل الله':'اختر الصلاة لعرض أذكارها'}</small></div>
      <div class="pdr" style="--v:${dn.length/5}"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15" pathLength="100"/></svg><b class="num">${dn.length}<small>/5</small></b></div></div>
     <div class="apc">${cards}</div>
-   </div>
    <div class="afp" style="--pc:${PCOL[cur]}">${I('spark','15')}<span>${fm?`يُضاف بعد ${PAR[cur]}: التهليل عشراً${cur==='Fajr'?'، وسؤال العلم النافع':''}، والمعوّذات ثلاثاً`:'المعوّذات مرة واحدة بعد الظهر والعصر والعشاء'}</span></div>
+   </div>
    ${SEP()}
    <div class="apath">${items}</div>
    <div class="swh">اسحب يميناً أو يساراً للتنقل بين الصلوات</div>
