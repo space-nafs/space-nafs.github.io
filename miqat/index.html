@@ -1401,7 +1401,7 @@ button.ap{color:#fff;font-family:var(--ui)}
 @media (prefers-reduced-motion:reduce){.tli,.tln,.tg.now i{animation:none}}
 /* splash v2: day of prayers */
 .spx{background:#141c2c}
-.spx .sky{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.spx .sky{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
 .spx .sky.l0{background:linear-gradient(180deg,#232c46 0%,#3c4568 55%,#6a6f93 100%)}
 .spx .sky.l1{background:linear-gradient(180deg,#2c4a63 0%,#46687f 55%,#7593a6 100%)}
 .spx .sky.l2{background:linear-gradient(180deg,#2c4645 0%,#4a6764 55%,#7d938e 100%)}
@@ -1417,9 +1417,9 @@ button.ap{color:#fff;font-family:var(--ui)}
 .spx .tk{fill:#ffffff30;transition:fill .8s,r .8s}
 .spx[data-ph="0"] .t0,.spx[data-ph="1"] .t0,.spx[data-ph="1"] .t1,.spx[data-ph="2"] .t0,.spx[data-ph="2"] .t1,.spx[data-ph="2"] .t2,.spx[data-ph="3"] .tk,.spx[data-ph="4"] .tk{fill:#e8edf5}
 .spx .halo{fill:#ffffff14;transition:opacity 1s}.spx .sun{fill:#eef2f8;transition:opacity 1s}
-.spx .moon{fill:#eef2f8}.spx .mn2{opacity:0;transform:translateY(14px);transition:opacity 1.2s .3s,transform 1.4s .3s cubic-bezier(.3,.8,.3,1)}.spx #spb{transition:opacity .9s}
+.spx .moon{fill:#eef2f8}.spx .mn2{opacity:0;transform:translateY(14px);transition:opacity 1.2s .3s,transform 1.4s .3s cubic-bezier(.3,.8,.3,1)}.spx #spb{transition:opacity .35s}
 .spx[data-ph="4"] #spb{opacity:0}.spx[data-ph="4"] .mn2{opacity:1;transform:none}
-.spx .mq .dr,.spx .mq .dome{stroke-dasharray:1;stroke-dashoffset:1;animation:spdr 1.5s cubic-bezier(.5,.1,.3,1) forwards}
+.spx .mq .dr,.spx .mq .dome{stroke-dasharray:1;stroke-dashoffset:1;animation:spdr 1.1s cubic-bezier(.5,.1,.3,1) forwards}
 .spx .mq .dr:nth-child(2),.spx .mq .dr:nth-child(3){animation-delay:.25s}.spx .mq .dr:nth-child(4){animation-delay:.45s}.spx .mq .dome{animation-delay:.6s;fill:#ffffff00;transition:fill 1.2s}.spx .mq .dr:nth-child(6){animation-delay:.9s}
 @keyframes spdr{to{stroke-dashoffset:0}}
 .spx .mq .win{fill:#ffffff00;stroke:#e8edf5;stroke-width:2.4;opacity:0;animation:spu .8s 1.1s ease forwards;transition:fill 1.2s}
@@ -1885,13 +1885,14 @@ AFTER.splash=()=>{
   const pos=f=>{const t=Math.PI*Math.min(f,1.12);return [170+150*Math.cos(t),262-150*Math.sin(t)]};
   const tween=(fa,fb,ms)=>new Promise(ok=>{const s0=performance.now();const k=()=>{if(!b.isConnected)return ok();let u=Math.min(1,(performance.now()-s0)/ms);if(skip)u=1;const e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;const [x,y]=pos(fa+(fb-fa)*e);b.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);u<1?requestAnimationFrame(k):ok()};k()});
   const setPh=i=>{cur=i;el.dataset.ph=i;const x=SPH[i];ph.classList.remove('in');void ph.offsetWidth;ph.innerHTML=`<span style="--pc:${PCOL[x.p]}"></span><b>${PAR[x.p]}</b>`;ph.classList.add('in')};
-  const run=async()=>{await new Promise(r=>setTimeout(r,rm?0:700));
-    for(let i=0;i<=tgt;i++){setPh(i);if(!rm)await tween(i?SPH[i-1].f:f0,SPH[i].f,i?660:800);else{const [x,y]=pos(SPH[i].f);b.setAttribute('transform',`translate(${x} ${y})`)}
-      if(!skip&&!rm)await new Promise(r=>setTimeout(r,170))}
+  const per=Math.min(900,1750/(tgt+1)),tw=per*.82,pz=per-tw;
+  const run=async()=>{await new Promise(r=>setTimeout(r,rm?0:350));
+    for(let i=0;i<=tgt;i++){setPh(i);if(!rm)await tween(i?SPH[i-1].f:f0,SPH[i].f,tw);else{const [x,y]=pos(SPH[i].f);b.setAttribute('transform',`translate(${x} ${y})`)}
+      if(!skip&&!rm)await new Promise(r=>setTimeout(r,pz))}
     el.classList.add('end')};
   const done=run();
-  const go2=()=>{if(left||!ready)return;left=true;el.classList.add('out');setTimeout(()=>{STACK=[];go(S.loc?'home':'onboard',{},false)},rm?0:450)};
-  const fin=()=>done.then(()=>setTimeout(()=>{ready=true;go2()},Math.max(skip?0:500,(rm?900:2400)-(Date.now()-t0))));
+  const go2=()=>{if(left||!ready)return;left=true;el.classList.add('out');setTimeout(()=>{STACK=[];go(S.loc?'home':'onboard',{},false)},rm?0:400)};
+  const fin=()=>done.then(()=>setTimeout(()=>{ready=true;go2()},Math.max(skip?0:350,(rm?900:2100)-(Date.now()-t0))));
   el.addEventListener('pointerdown',e=>{const r=el.getBoundingClientRect();const w=document.createElement('span');w.className='rip';w.style.left=(e.clientX-r.left)+'px';w.style.top=(e.clientY-r.top)+'px';el.appendChild(w);setTimeout(()=>w.remove(),1400);
     skip=true;if(navigator.vibrate)navigator.vibrate(5);setTimeout(()=>{ready=ready||Date.now()-t0>900;go2()},500)});
   if(S.loc)loadAll().then(fin).catch(()=>{G.online=false;fin()});else fin();
