@@ -1439,8 +1439,8 @@ button.ap{color:#fff;font-family:var(--ui)}
 @keyframes sprp{to{transform:scale(14);opacity:0}}
 .spx.out .spc,.spx.out .foot{transition:opacity .45s,transform .45s;opacity:0;transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){.spx .mq .dr,.spx .mq .dome{animation:none;stroke-dashoffset:0}.spx .stars2 i,.spx .dots i{animation:none}}
-.spx .tip{display:flex;flex-direction:column;align-items:center;gap:3px;max-width:280px;margin-top:20px;padding:10px 16px;border-radius:16px;background:#ffffff12;border:1px solid #ffffff1a;font-size:13px;line-height:1.7;color:#e3e9f2;opacity:0;animation:spu 1s 1.6s ease forwards}
-.spx .tip small{font-size:10.5px;color:#c3cede}
+.spx .tip{display:flex;flex-direction:column;align-items:center;gap:3px;max-width:300px;margin-top:20px;padding:10px 16px;border-radius:16px;background:#ffffff12;border:1px solid #ffffff1a;font-size:13px;line-height:1.7;color:#e3e9f2;opacity:0;animation:spu 1s 1.6s ease forwards}
+.spx .tip small{font-size:10.5px;color:#c3cede}.spx .tip span{font-size:14.5px;line-height:1.9}
 .spx .dots{margin-top:20px}
 </style>
 </head>
@@ -1860,7 +1860,7 @@ const SPH=[{p:'Fajr',f:.07},{p:'Dhuhr',f:.5},{p:'Asr',f:.7},{p:'Maghrib',f:.93},
 const SPTIP=[['«ركعتا الفجر خير من الدنيا وما فيها»','رواه مسلم'],['«أحبّ الأعمال إلى الله أدومها وإن قلّ»','متفق عليه'],['«أحبّ الأعمال إلى الله: الصلاة على وقتها»','متفق عليه'],['«من صلّى البردين دخل الجنة»','متفق عليه'],['«من صلّى العشاء في جماعة فكأنما قام نصف الليل»','رواه مسلم'],['«أقرب ما يكون العبد من ربه وهو ساجد»','رواه مسلم'],['«الدعاء لا يُردّ بين الأذان والإقامة»','رواه أبو داود والترمذي']];
 function spNext(){try{const st=state();if(st)return st.nxt.p}catch(e){}const h=new Date().getHours();return h<5||h>=19?'Fajr':h<12?'Dhuhr':h<15?'Asr':h<17?'Maghrib':'Isha'}
 function spNight(){return spNext()==='Isha'}
-SCREENS.splash=()=>{const nt=spNight();const tp=SPTIP[Math.floor(Date.now()/864e5)%SPTIP.length];return `<div class="pt splash spx" id="spx" data-ph="${nt?0:4}" style="flex:1;display:flex;flex-direction:column">
+SCREENS.splash=()=>{const nt=spNight();const tp=['﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا﴾','سورة النساء: 103'];return `<div class="pt splash spx" id="spx" data-ph="${nt?0:4}" style="flex:1;display:flex;flex-direction:column">
  ${SPH.map((x,i)=>`<div class="sky l${i}"></div>`).join('')}
  <div class="stars2">${Array.from({length:22},(_,i)=>{const x=(i*47)%100,y=(i*29)%46+4,r=i%3?1.4:2.2;return `<i style="left:${x}%;top:${y}%;width:${r}px;height:${r}px;animation-delay:${(i%5)*.6}s"></i>`}).join('')}</div>
  <div class="spc">
