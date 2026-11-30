@@ -1451,6 +1451,13 @@ button.ap{color:#fff;font-family:var(--ui)}
 .spx .tip{display:flex;flex-direction:column;align-items:center;gap:3px;max-width:300px;margin-top:20px;padding:10px 16px;border-radius:16px;background:#ffffff12;border:1px solid #ffffff1a;font-size:13px;line-height:1.7;color:#e3e9f2;opacity:0;animation:spu 1s 1.6s ease forwards}
 .spx .tip small{font-size:10.5px;color:#c3cede}.spx .tip span{font-size:14.5px;line-height:1.9}
 .spx .dots{margin-top:20px}
+/* nav: balanced height (La-Zi: 42px too small) */
+#screen .nav.nv1,#screen .nav.nv2,#screen .nav.nv3{padding:7px 10px calc(7px + env(safe-area-inset-bottom))}
+#screen .nav.nv1 button,#screen .nav.nv2 button,#screen .nav.nv3 button{height:54px;font-size:11.5px;gap:3px}
+#screen .nav.nv1 .ind,#screen .nav.nv2 .ind{top:7px;bottom:calc(7px + env(safe-area-inset-bottom));width:calc((100% - 20px)/4);right:calc(10px + var(--i)*(100% - 20px)/4);border-radius:18px}
+#screen .nav .nl{width:23px;height:23px}
+#screen .nav button .pill{height:25px}
+@media (max-height:680px){#screen .nav.nv1 button,#screen .nav.nv2 button,#screen .nav.nv3 button{height:48px;font-size:10.5px}#screen .nav .nl{width:21px;height:21px}}
 </style>
 </head>
 <body>
