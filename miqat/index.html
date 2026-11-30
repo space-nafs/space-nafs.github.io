@@ -1420,16 +1420,25 @@ button.ap{color:#fff;font-family:var(--ui)}
 .spx .moon{fill:#eef2f8}.spx .mn2{opacity:0;transform:translateY(14px);transition:opacity 1.2s .3s,transform 1.4s .3s cubic-bezier(.3,.8,.3,1)}.spx #spb{transition:opacity .9s}
 .spx[data-ph="4"] #spb{opacity:0}.spx[data-ph="4"] .mn2{opacity:1;transform:none}
 .spx .mq .dr,.spx .mq .dome{stroke-dasharray:1;stroke-dashoffset:1;animation:spdr 1.6s cubic-bezier(.5,.1,.3,1) forwards}
-.spx .mq .dr:nth-child(2),.spx .mq .dr:nth-child(3){animation-delay:.25s}.spx .mq .dr:nth-child(4){animation-delay:.45s}.spx .mq .dome{animation-delay:.6s;fill:#ffffff00;transition:fill 1.2s}.spx .mq .dr:nth-child(6){animation-delay:.9s}
+.spx .mq .dr{animation-delay:1.1s}.spx .mq .dr:nth-child(2),.spx .mq .dr:nth-child(3){animation-delay:1.3s}.spx .mq .dr:nth-child(4){animation-delay:1.45s}.spx .mq .dome{animation-delay:1.55s;fill:#ffffff00;transition:fill 1.2s}.spx .mq .dr:nth-child(6){animation-delay:1.8s}
 @keyframes spdr{to{stroke-dashoffset:0}}
-.spx .mq .win{fill:#ffffff00;stroke:#e8edf5;stroke-width:2.4;opacity:0;animation:spu .8s 1.1s ease forwards;transition:fill 1.2s}
+.spx .mq .win{fill:#ffffff00;stroke:#e8edf5;stroke-width:2.4;opacity:0;animation:spu .8s 2s ease forwards;transition:fill 1.2s}
 .spx[data-ph="3"] .mq .win,.spx[data-ph="4"] .mq .win{fill:#e8edf566}
 .spx[data-ph="4"] .mq .dome{fill:#ffffff14}
 .spx .phn{display:flex;align-items:center;gap:7px;height:22px;margin-top:4px;font-size:13px;color:#dfe6f1;opacity:0}
 .spx .phn span{width:7px;height:7px;border-radius:50%;background:#e8edf5;box-shadow:0 0 0 3px #ffffff1f}
 .spx .phn.in{animation:spph .6s ease forwards}
 @keyframes spph{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-.spx .t{margin-top:6px}
+.spx .t{margin-top:6px;animation:sptx .9s .1s cubic-bezier(.3,.8,.3,1) forwards}
+@keyframes sptx{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.spx .s{animation:spu .7s .45s ease forwards}
+.spx .tip{animation-delay:.75s!important}
+.spx .dots{animation-delay:1s!important}
+.spx .arc,.spx .tk,.spx .mn2>.moon{opacity:0;animation:spfi .9s 1.1s ease forwards}
+.spx .phn{visibility:hidden;animation:spvis 0s 1.1s forwards}
+@keyframes spfi{to{opacity:1}}@keyframes spfo{from{fill-opacity:0}to{fill-opacity:1}}
+.spx .mq .dome{animation:spdr 1.6s 1.55s cubic-bezier(.5,.1,.3,1) forwards,spfo .8s 2.7s both}@keyframes spvis{to{visibility:visible}}
+.spx .stars2 i{opacity:0;animation:spfi 1.2s 1s forwards,sptw 3.6s 2.2s ease-in-out infinite}
 .spx .dots{display:flex;gap:7px;margin-top:26px;opacity:0;animation:spu .5s 1.4s ease forwards}
 .spx .dots i{width:6px;height:6px;border-radius:50%;background:#ffffff40;animation:spdt 2.5s ease-in-out infinite}
 .spx .dots .d1{animation-delay:.25s}.spx .dots .d2{animation-delay:.5s}.spx .dots .d3{animation-delay:.75s}.spx .dots .d4{animation-delay:1s}
@@ -1900,7 +1909,7 @@ AFTER.splash=()=>{
   const sweep=(fa,fb,ms,marks)=>{marks.forEach(([f,i])=>setTimeout(()=>{if(!skip)setPh(i)},Math.max(0,(f-fa)/(fb-fa))*ms*SPK*.8));return tween(fa,fb,ms)};
   const run=async()=>{
     if(nx==='Isha'){put(-.12);await wait(300);setPh(0);await sweep(-.12,1.16,3400,[[SPH[1].f,1],[SPH[2].f,2],[SPH[3].f,3],[1.03,4]]);if(skip)setPh(4)}
-    else{put(-.14);setPh(4);await wait(1900);
+    else{put(-.14);setPh(4);await wait(4200);
       if(ni<=0){setPh(0);await tween(-.14,SPH[0].f,2000)}
       else{const tf=SPH[ni].f;setPh(0);await sweep(-.14,tf,2600+ni*300,SPH.slice(1,ni+1).map((x,j)=>[x.f-(j+1===ni?.08:0),j+1]));if(skip)setPh(ni)}}
     el.classList.add('end')};
