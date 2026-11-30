@@ -229,7 +229,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .adhan .pl{display:inline-flex;align-items:center;gap:6px;background:#ffffff26;border-radius:18px;padding:7px 14px;font-size:13px;font-weight:600;margin-top:22px}
 .adhan .big{font:700 70px var(--disp);line-height:1.2;margin-top:6px}
 .wave{display:flex;gap:4px;align-items:center;height:60px;justify-content:center;margin-top:34px}
-.wave i{width:4px;border-radius:2px;background:#fff;opacity:.85;animation:wv 1s ease-in-out infinite}
+.wave i{width:4px;border-radius:2px;background:#fff;opacity:.85;animation:wv 1.6s ease-in-out infinite}.wave.idle i{animation-play-state:paused;opacity:.45}
 @keyframes wv{50%{transform:scaleY(.35)}}
 .adhan .bar{margin:0 18px;padding:14px 16px;border-radius:16px;background:#ffffff22;display:flex;align-items:center;gap:10px;font-size:13px;text-align:right}
 
@@ -1676,7 +1676,26 @@ const METHODS=[
  {id:14,ar:'الإدارة الدينية — روسيا',p:'الفجر 16° · العشاء 15°'},
  {id:15,ar:'لجنة رؤية الهلال',p:'حسب خط العرض'},
 ];
-const SOUNDS={calm:'هادئ',classic:'كلاسيكي',short:'تنبيه قصير'};
+const ADH_BASE='https://raw.githubusercontent.com/Kiwifu/adhan-mp3/b9180a2bb769f74cff8e378ef2cc7aaf8db5cd5b/';
+const ADHANS={
+ makkah:{n:'الحرم المكي',m:'علي بن أحمد ملا',f:'Ali_Ibn_Ahmad_Mala_1_-_Al_Haram_Al_Maki_(علي_بن_أحمد_ملا_-_الحرم_المكي).mp3'},
+ madinah:{n:'الحرم المدني',m:'المسجد النبوي',f:'Adhan_Al_Haram_Al_Madani_-_Al_Madinah_1_(أذان_الحرم_المدني_-_المدينة_المنورة).mp3'},
+ alafasy:{n:'مشاري العفاسي',m:'الكويت',f:'Mishary_Rashid_Alafasy_1_-_Kuwait_(مشاري_راشد_العفاسي_-_الكويت).mp3'},
+ aqsa:{n:'المسجد الأقصى',m:'ناجي قزاز',f:'Najee_Qazaz_-_Al_Aqsa_Jerusalem_(ناجي_قزاز_-_المسجد_الأقصى_القدس).mp3'},
+ algeria:{n:'رياض الجزائري',m:'الجزائر',f:'Riad_Al_Djazairi_-_Algeria_(رياض_الجزائري_-_الجزائر).mp3'},
+ hussary:{n:'محمود خليل الحصري',m:'القاهرة',f:'Mahmoud_Khalil_Al_Hussary_-_Cairo_(محمود_خليل_الحصري_-_القاهرة).mp3'},
+ minshawi:{n:'محمد صديق المنشاوي',m:'مصر',f:'Mohamed_Siddiq_El-Minshawi_-_Egypt_1_(محمد_صديق_المنشاوي_-_مصر).mp3'},
+ short:{n:'تنبيه قصير',m:'نغمة بدون أذان'}
+};
+const FAJR_ADHANS={
+ f_makkah:{n:'فجر الحرم المكي',m:'بالتثويب: الصلاة خير من النوم',f:'Adhan_Fajr_Al_Haram_Al_Maki_(أذان_الفجر_الحرم_المكي).mp3'},
+ f_alafasy:{n:'فجر العفاسي',m:'الكويت',f:'Mishary_Rashid_Alafasy_3_-_Fajr_Kuwait_(مشاري_راشد_العفاسي_-_فجر_الكويت).mp3'},
+ f_algeria:{n:'فجر الجزائر',m:'الجزائر',f:'Adhan_Fajr_Algeria_(أذان_الفجر_الجزائر).mp3'}
+};
+const ADH_ALL=Object.assign({},ADHANS,FAJR_ADHANS);
+const SOUNDS=new Proxy({},{get:(o,k)=>(ADH_ALL[k]||ADHANS.makkah).n});
+const adhUrl=k=>ADH_ALL[k]&&ADH_ALL[k].f?ADH_BASE+encodeURIComponent(ADH_ALL[k].f):null;
+function adhKeyFor(p){const t=(S.notif[p]||{}).type;if(t==='short')return 'short';if(p==='Fajr'&&t!=='full')return FAJR_ADHANS[S.fajrSound]?S.fajrSound:'f_makkah';return ADHANS[S.sound]?S.sound:'makkah'}
 
 /* ============ adhkar ============ */
 const KURSI='اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴿٢٥٥﴾';
@@ -1708,9 +1727,9 @@ const PGRAD={Fajr:'linear-gradient(135deg,#2a3350,#5b5f86)',Dhuhr:'linear-gradie
 
 /* ============ storage ============ */
 const LS={get(k,d){try{const v=localStorage.getItem('miqat.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('miqat.'+k,JSON.stringify(v))}catch(e){}}};
-const DEF={appearance:'light',loc:null,method:3,school:0,tune:{Fajr:0,Dhuhr:0,Asr:0,Maghrib:0,Isha:0},hijriAdj:0,sound:'calm',remind:true,font:1,
+const DEF={appearance:'light',loc:null,method:3,school:0,tune:{Fajr:0,Dhuhr:0,Asr:0,Maghrib:0,Isha:0},hijriAdj:0,sound:'makkah',fajrSound:'f_makkah',remind:true,font:1,
   notif:{Fajr:{on:true,type:'fajr',before:10,after:25},Dhuhr:{on:true,type:'full',before:10,after:15},Asr:{on:true,type:'full',before:10,after:15},Maghrib:{on:true,type:'full',before:10,after:15},Isha:{on:true,type:'short',before:10,after:15}}};
-let S=Object.assign({},DEF,LS.get('settings',{}));delete S.theme;if(!S.appearance)S.appearance='light';
+let S=Object.assign({},DEF,LS.get('settings',{}));delete S.theme;if(!S.appearance)S.appearance='light';if(!ADHANS[S.sound])S.sound='makkah';if(!FAJR_ADHANS[S.fajrSound])S.fajrSound='f_makkah';
 const save=()=>LS.set('settings',S);
 let DONE=LS.get('done',{});      // {'YYYY-MM-DD':['Fajr',...]}
 let OFFSET=0;                    // test clock offset ms
@@ -2460,32 +2479,47 @@ SCREENS.adhan=({p})=>{
   <div style="margin-top:56px;font-size:16px;opacity:.9">حان الآن موعد أذان</div>
   <div class="big">${pname(p,tzNow().key)}</div>
   <div class="num" style="font-size:28px;font-weight:700">${hm(T[p])}</div>
-  <div class="wave">${Array.from({length:21}).map((_,i)=>`<i style="height:${14+Math.abs(Math.sin(i*1.3))*44}px;animation-delay:${(i%7)*.12}s"></i>`).join('')}</div>
-  <div style="font-size:12.5px;opacity:.85;margin-top:14px">يُرفع الأذان الآن · صوت: ${SOUNDS[S.sound]}</div>
+  <div class="wave" id="adwave">${Array.from({length:21}).map((_,i)=>`<i style="height:${14+Math.abs(Math.sin(i*1.3))*44}px;animation-delay:${(i%7)*.12}s"></i>`).join('')}</div>
+  <div style="font-size:12.5px;opacity:.85;margin-top:14px">يُرفع الأذان الآن · ${esc(ADH_ALL[adhKeyFor(p)].n)}</div>
+  <div id="adst" style="font-size:12px;opacity:.75;margin-top:6px;min-height:18px"></div>
+  <button id="adtap" class="btn white" style="display:none;margin:12px auto 0;width:auto;padding:10px 22px" onclick="playAdhan('${p}')">${I('play','18')} تشغيل الأذان</button>
   <div style="flex:1"></div>
   ${S.remind&&nb.after?`<div class="bar">${I('tap','20')}<span>سنذكّرك بأذكار ما بعد صلاة ${PAR[p]} بعد <b class="num">${nb.after}</b> دقيقة</span></div>`:''}
   <div style="padding:12px 18px 30px;width:100%"><button class="btn white" onclick="stopAdhan('${p}')">${I('mute','20')} إيقاف الأذان</button></div></div>`;
 };
 AFTER.adhan=({p})=>{
-  playAdhan();
+  playAdhan(p);
   const nb=S.notif[p];
   if(S.remind&&nb&&nb.after){const id=setTimeout(()=>{STACK=[];go('lock',{p},false)},TEST_FAST?8000:nb.after*60000);REM.push(id)}
 };
 let REM=[],TEST_FAST=false;
 function stopAdhan(){stopSound();STACK=[];go('home',{},false)}
-function playAdhan(){
-  stopSound();
+function adhUI(st){const w=document.getElementById('adwave'),t=document.getElementById('adst'),b=document.getElementById('adtap');
+  if(w)w.classList.toggle('idle',st!=='play');if(t)t.textContent=st==='load'?'جارٍ تحميل الأذان…':st==='err'?'تعذّر تحميل الأذان، شُغّلت نغمة بديلة':st==='blocked'?'اضغط لتشغيل الأذان':'';if(b)b.style.display=st==='blocked'?'':'none'}
+function playTone(k){
   try{
     const ctx=new (window.AudioContext||window.webkitAudioContext)();AUD={ctx,stop:false};
-    const notes=S.sound==='short'?[[659,0],[880,.35]]:S.sound==='classic'?[[392,0],[440,.5],[494,1],[440,1.6],[392,2.2],[349,2.8],[392,3.4]]:[[523,0],[587,.7],[659,1.4],[587,2.2],[523,3]];
-    const len=S.sound==='short'?1.2:4.4;
+    const notes=k==='short'?[[659,0],[880,.35]]:[[523,0],[587,.7],[659,1.4],[587,2.2],[523,3]];
+    const len=k==='short'?1.2:4.4;
     const loop=(t0)=>{if(!AUD||AUD.stop)return;notes.forEach(([f,t])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t0+t);g.gain.linearRampToValueAtTime(.18,t0+t+.05);g.gain.exponentialRampToValueAtTime(.001,t0+t+1.4);o.connect(g);g.connect(ctx.destination);o.start(t0+t);o.stop(t0+t+1.5)});
-      if(S.sound!=='short')AUD.tm=setTimeout(()=>loop(ctx.currentTime+.05),len*1000)};
+      if(k!=='short')AUD.tm=setTimeout(()=>loop(ctx.currentTime+.05),len*1000)};
     loop(ctx.currentTime+.05);
-    if(navigator.vibrate)navigator.vibrate([200,100,200]);
   }catch(e){}
 }
-function stopSound(){if(AUD){AUD.stop=true;clearTimeout(AUD.tm);try{AUD.ctx.close()}catch(e){}AUD=null}}
+/* plays a recorded adhan streamed from the Adhan MP3 collection; falls back to a soft tone if offline */
+function playAdhan(p,key){
+  stopSound();
+  const k=key||adhKeyFor(p||'Dhuhr');const url=adhUrl(k);
+  if(navigator.vibrate&&!key)navigator.vibrate([200,100,200]);
+  if(!url){playTone('short');adhUI('play');return}
+  const a=new Audio();a.preload='auto';a.src=url;AUD={a,stop:false};adhUI('load');
+  a.addEventListener('playing',()=>{if(AUD&&AUD.a===a)adhUI('play')});
+  a.addEventListener('ended',()=>{if(AUD&&AUD.a===a){AUD=null;adhUI('end')}});
+  a.addEventListener('error',()=>{if(AUD&&AUD.a===a&&!AUD.stop){AUD=null;playTone(k);adhUI('err')}});
+  const pr=a.play();if(pr&&pr.catch)pr.catch(e=>{if(AUD&&AUD.a===a&&e&&e.name==='NotAllowedError')adhUI('blocked')});
+  try{if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'الأذان · '+ADH_ALL[k].n,artist:'ميقات'})}catch(e){}
+}
+function stopSound(){if(AUD){AUD.stop=true;clearTimeout(AUD.tm);if(AUD.a){try{AUD.a.pause();AUD.a.removeAttribute('src');AUD.a.load()}catch(e){}}if(AUD.ctx){try{AUD.ctx.close()}catch(e){}}AUD=null}}
 function sysNotify(t,b){try{if('Notification'in window&&Notification.permission==='granted'&&document.hidden)new Notification(t,{body:b})}catch(e){}}
 
 /* 09 lock reminder */
@@ -2778,7 +2812,7 @@ SCREENS.settings=()=>{
   <div class="sec">الأذان والتنبيهات</div>
   <div class="card grp">
    ${row('bell','تنبيهات كل صلاة',`${PR.filter(p=>S.notif[p].on).length} صلوات مفعّلة`,"go('notifs')")}
-   ${row('music','صوت الأذان',`${SOUNDS[S.sound]} · الفجر بصوت مختلف`,"soundSheet()")}
+   ${row('music','صوت الأذان',`${ADHANS[S.sound].n} · الفجر: ${FAJR_ADHANS[S.fajrSound].n}`,"soundSheet()")}
   </div>
   <div class="sec">أذكار ما بعد الصلاة</div>
   <div class="card grp">
@@ -2817,9 +2851,16 @@ function tuneSheet(){
 }
 function hijriSheet(){const el=sheet('تعديل التاريخ الهجري',`<div class="card" style="overflow:hidden">${[-2,-1,0,1,2].map(v=>`<button class="li" data-v="${v}"><span class="tx"><b class="num">${v>0?'+':''}${v} يوم</b></span><span class="radio ${S.hijriAdj==v?'on':''}">${S.hijriAdj==v?I('check','14'):''}</span></button>`).join('')}</div>`);
   el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.hijriAdj=+b.dataset.v;el.remove();applyChange()})}
-function soundSheet(){const el=sheet('صوت الأذان',`<div class="card" style="overflow:hidden">${Object.entries(SOUNDS).map(([k,v])=>`<div class="li"><button class="ib" data-play="${k}" style="background:var(--goldsoft);color:var(--goldink)">${I('play','16')}</button><span class="tx"><b>${v}</b></span><button data-v="${k}" class="radio ${S.sound===k?'on':''}" style="border:1px solid var(--line)">${S.sound===k?I('check','14'):''}</button></div>`).join('')}</div><p class="muted" style="font-size:11.5px;padding:10px 4px">في هذا النموذج الأصوات نغمات مولّدة؛ في التطبيق تُستبدل بتسجيلات الأذان.</p>`);
-  el.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{const o=S.sound;S.sound=b.dataset.play;playAdhan();S.sound=o;setTimeout(stopSound,4000)});
-  el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.sound=b.dataset.v;save();stopSound();el.remove();render()})}
+function soundSheet(){
+  const grp=(title,list,cur,field)=>`<div class="muted" style="font-size:12px;font-weight:700;padding:12px 6px 6px">${title}</div><div class="card" style="overflow:hidden">${Object.entries(list).map(([k,v])=>`<div class="li"><button class="ib sdp" data-play="${k}" aria-label="استماع" style="background:var(--goldsoft);color:var(--goldink)">${I('play','16')}</button><span class="tx"><b>${v.n}</b><small class="muted" style="display:block;font-size:11.5px">${v.m}</small></span><button data-v="${k}" data-f="${field}" class="radio ${cur===k?'on':''}" style="border:1px solid var(--line)">${cur===k?I('check','14'):''}</button></div>`).join('')}</div>`;
+  const el=sheet('صوت الأذان',grp('أذان الصلوات',ADHANS,S.sound,'sound')+grp('أذان الفجر',FAJR_ADHANS,S.fajrSound,'fajrSound')+`<p class="muted" style="font-size:11.5px;padding:10px 4px">تسجيلات أذان حقيقية تُشغَّل من الإنترنت (مجموعة Adhan MP3). عند انقطاع الاتصال تُشغَّل نغمة هادئة بديلة. اضغط ▶ للاستماع 20 ثانية.</p>`);
+  let tm=null,cur=null;
+  el.onclick=e=>{if(e.target===el){clearTimeout(tm);stopSound();el.remove()}};
+  const reset=()=>{el.querySelectorAll('.sdp').forEach(x=>x.innerHTML=I('play','16'))};
+  el.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{clearTimeout(tm);reset();
+    if(cur===b.dataset.play&&AUD){stopSound();cur=null;return}
+    cur=b.dataset.play;b.innerHTML=I('mute','16');playAdhan(null,cur);tm=setTimeout(()=>{stopSound();reset();cur=null},20000)});
+  el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{clearTimeout(tm);S[b.dataset.f]=b.dataset.v;save();stopSound();el.remove();render()})}
 function logSheet(){sheet('سجل طلبات AlAdhan',`<div class="card loglist">${LOG.length?LOG.map(l=>`<div class="${l.ok?'ok':'er'}">${l.ok?'✓ 200':'✗'} ${l.p} ${l.ok?l.ms+'ms':l.err}</div><div style="color:#999;margin-bottom:6px">${esc(l.u.replace(API,'/v1/'))}</div>`).join(''):'لا طلبات بعد'}</div>`)}
 function jumpToAdhan(){
   const st=state();if(!st){toast('لا توجد مواقيت');return}
