@@ -1401,15 +1401,15 @@ button.ap{color:#fff;font-family:var(--ui)}
 @media (prefers-reduced-motion:reduce){.tli,.tln,.tg.now i{animation:none}}
 /* splash v2: day of prayers */
 .spx{background:#141c2c}
-.spx .sky{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
+.spx .sky{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
 .spx .sky.l0{background:linear-gradient(180deg,#232c46 0%,#3c4568 55%,#6a6f93 100%)}
 .spx .sky.l1{background:linear-gradient(180deg,#2c4a63 0%,#46687f 55%,#7593a6 100%)}
 .spx .sky.l2{background:linear-gradient(180deg,#2c4645 0%,#4a6764 55%,#7d938e 100%)}
 .spx .sky.l3{background:linear-gradient(180deg,#232a37 0%,#3d4656 55%,#69768a 100%)}
 .spx .sky.l4{background:linear-gradient(180deg,#0e1524 0%,#18223a 55%,#2b3854 100%)}
 .spx[data-ph="0"] .sky.l0,.spx[data-ph="1"] .sky.l1,.spx[data-ph="2"] .sky.l2,.spx[data-ph="3"] .sky.l3,.spx[data-ph="4"] .sky.l4{opacity:1}
-.spx .stars2{position:absolute;inset:0;opacity:0;transition:opacity 1.4s}
-.spx[data-ph="0"] .stars2{opacity:.45}.spx[data-ph="4"] .stars2{opacity:1}
+.spx .stars2{position:absolute;inset:0;opacity:0;transition:opacity 1.8s}
+.spx[data-ph="0"] .stars2{opacity:.3}.spx[data-ph="4"] .stars2{opacity:1}
 .spx .stars2 i{position:absolute;border-radius:50%;background:#e8edf5;animation:sptw 3.6s ease-in-out infinite}
 @keyframes sptw{50%{opacity:.35}}
 .spx .spc{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:-30px}
@@ -1417,9 +1417,9 @@ button.ap{color:#fff;font-family:var(--ui)}
 .spx .tk{fill:#ffffff30;transition:fill .8s,r .8s}
 .spx[data-ph="0"] .t0,.spx[data-ph="1"] .t0,.spx[data-ph="1"] .t1,.spx[data-ph="2"] .t0,.spx[data-ph="2"] .t1,.spx[data-ph="2"] .t2,.spx[data-ph="3"] .tk,.spx[data-ph="4"] .tk{fill:#e8edf5}
 .spx .halo{fill:#ffffff14;transition:opacity 1s}.spx .sun{fill:#eef2f8;transition:opacity 1s}
-.spx .moon{fill:#eef2f8}.spx .mn2{opacity:0;transform:translateY(14px);transition:opacity 1.2s .3s,transform 1.4s .3s cubic-bezier(.3,.8,.3,1)}.spx #spb{transition:opacity .35s}
+.spx .moon{fill:#eef2f8}.spx .mn2{opacity:0;transform:translateY(14px);transition:opacity 1.2s .3s,transform 1.4s .3s cubic-bezier(.3,.8,.3,1)}.spx #spb{transition:opacity .9s}
 .spx[data-ph="4"] #spb{opacity:0}.spx[data-ph="4"] .mn2{opacity:1;transform:none}
-.spx .mq .dr,.spx .mq .dome{stroke-dasharray:1;stroke-dashoffset:1;animation:spdr 1.1s cubic-bezier(.5,.1,.3,1) forwards}
+.spx .mq .dr,.spx .mq .dome{stroke-dasharray:1;stroke-dashoffset:1;animation:spdr 1.6s cubic-bezier(.5,.1,.3,1) forwards}
 .spx .mq .dr:nth-child(2),.spx .mq .dr:nth-child(3){animation-delay:.25s}.spx .mq .dr:nth-child(4){animation-delay:.45s}.spx .mq .dome{animation-delay:.6s;fill:#ffffff00;transition:fill 1.2s}.spx .mq .dr:nth-child(6){animation-delay:.9s}
 @keyframes spdr{to{stroke-dashoffset:0}}
 .spx .mq .win{fill:#ffffff00;stroke:#e8edf5;stroke-width:2.4;opacity:0;animation:spu .8s 1.1s ease forwards;transition:fill 1.2s}
@@ -1439,6 +1439,9 @@ button.ap{color:#fff;font-family:var(--ui)}
 @keyframes sprp{to{transform:scale(14);opacity:0}}
 .spx.out .spc,.spx.out .foot{transition:opacity .45s,transform .45s;opacity:0;transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){.spx .mq .dr,.spx .mq .dome{animation:none;stroke-dashoffset:0}.spx .stars2 i,.spx .dots i{animation:none}}
+.spx .tip{display:flex;flex-direction:column;align-items:center;gap:3px;max-width:280px;margin-top:20px;padding:10px 16px;border-radius:16px;background:#ffffff12;border:1px solid #ffffff1a;font-size:13px;line-height:1.7;color:#e3e9f2;opacity:0;animation:spu 1s 1.6s ease forwards}
+.spx .tip small{font-size:10.5px;color:#c3cede}
+.spx .dots{margin-top:20px}
 </style>
 </head>
 <body>
@@ -1854,7 +1857,9 @@ const SCREENS={},AFTER={};
 
 /* 01 splash: a day of prayer times passes over the mosque */
 const SPH=[{p:'Fajr',f:.07},{p:'Dhuhr',f:.5},{p:'Asr',f:.7},{p:'Maghrib',f:.93},{p:'Isha',f:1.16}];
-SCREENS.splash=()=>`<div class="pt splash spx" id="spx" data-ph="0" style="flex:1;display:flex;flex-direction:column">
+const SPTIP=[['«ركعتا الفجر خير من الدنيا وما فيها»','رواه مسلم'],['«أحبّ الأعمال إلى الله أدومها وإن قلّ»','متفق عليه'],['«أحبّ الأعمال إلى الله: الصلاة على وقتها»','متفق عليه'],['«من صلّى البردين دخل الجنة»','متفق عليه'],['«من صلّى العشاء في جماعة فكأنما قام نصف الليل»','رواه مسلم'],['«أقرب ما يكون العبد من ربه وهو ساجد»','رواه مسلم'],['«الدعاء لا يُردّ بين الأذان والإقامة»','رواه أبو داود والترمذي']];
+function spNight(){try{const st=state();if(st){const s=st.now.secs,T=st.T;return s>=toSec(T.Isha)||s<toSec(T.Fajr)}}catch(e){}const h=new Date().getHours();return h>=19||h<5}
+SCREENS.splash=()=>{const nt=spNight();const tp=SPTIP[Math.floor(Date.now()/864e5)%SPTIP.length];return `<div class="pt splash spx" id="spx" data-ph="${nt?0:4}" style="flex:1;display:flex;flex-direction:column">
  ${SPH.map((x,i)=>`<div class="sky l${i}"></div>`).join('')}
  <div class="stars2">${Array.from({length:22},(_,i)=>{const x=(i*47)%100,y=(i*29)%46+4,r=i%3?1.4:2.2;return `<i style="left:${x}%;top:${y}%;width:${r}px;height:${r}px;animation-delay:${(i%5)*.6}s"></i>`}).join('')}</div>
  <div class="spc">
@@ -1872,27 +1877,30 @@ SCREENS.splash=()=>`<div class="pt splash spx" id="spx" data-ph="0" style="flex:
    <path class="win" d="M128 226v-22a12 12 0 0124 0v22zM100 196v-10a6 6 0 0112 0v10zM168 196v-10a6 6 0 0112 0v10z"/>
   </g>
  </svg>
- <div class="phn" id="phn"><span style="--pc:${PCOL.Fajr}"></span><b>الفجر</b></div>
+ <div class="phn" id="phn"></div>
  <div class="t">ميقات</div><div class="s">مواقيت الصلاة · القبلة · النوافل</div>
+ <div class="tip"><span>${tp[0]}</span><small>${tp[1]}</small></div>
  <div class="dots">${SPH.map((x,i)=>`<i class="d${i}" style="--pc:${PCOL[x.p]}"></i>`).join('')}</div>
  </div>
- <div class="foot">المواقيت من AlAdhan API</div></div>`;
+ <div class="foot">المواقيت من AlAdhan API</div></div>`};
 let SPT=null;
 AFTER.splash=()=>{
   const t0=Date.now();const el=document.getElementById('spx');if(!el)return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let tgt=4;try{const st=state();if(st){const lp=lastPrayer();tgt=Math.max(0,PR.indexOf(lp))}}catch(e){}
-  const b=document.getElementById('spb'),ph=document.getElementById('phn');let cur=-1,f0=-.05,skip=false,ready=false,left=false;
+  const nt=spNight();
+  const b=document.getElementById('spb'),ph=document.getElementById('phn');let skip=false,ready=false,left=false;
   const pos=f=>{const t=Math.PI*Math.min(f,1.12);return [170+150*Math.cos(t),262-150*Math.sin(t)]};
-  const tween=(fa,fb,ms)=>new Promise(ok=>{const s0=performance.now();const k=()=>{if(!b.isConnected)return ok();let u=Math.min(1,(performance.now()-s0)/ms);if(skip)u=1;const e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;const [x,y]=pos(fa+(fb-fa)*e);b.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);u<1?requestAnimationFrame(k):ok()};k()});
-  const setPh=i=>{cur=i;el.dataset.ph=i;const x=SPH[i];ph.classList.remove('in');void ph.offsetWidth;ph.innerHTML=`<span style="--pc:${PCOL[x.p]}"></span><b>${PAR[x.p]}</b>`;ph.classList.add('in')};
-  const per=Math.min(900,1750/(tgt+1)),tw=per*.82,pz=per-tw;
-  const run=async()=>{await new Promise(r=>setTimeout(r,rm?0:350));
-    for(let i=0;i<=tgt;i++){setPh(i);if(!rm)await tween(i?SPH[i-1].f:f0,SPH[i].f,tw);else{const [x,y]=pos(SPH[i].f);b.setAttribute('transform',`translate(${x} ${y})`)}
-      if(!skip&&!rm)await new Promise(r=>setTimeout(r,pz))}
+  const put=f=>{const [x,y]=pos(f);b.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`)};
+  const tween=(fa,fb,ms)=>new Promise(ok=>{const s0=performance.now();const k=()=>{if(!b.isConnected)return ok();let u=Math.min(1,(performance.now()-s0)/ms);if(skip||rm)u=1;const e=1-Math.pow(1-u,3);put(fa+(fb-fa)*e);u<1?requestAnimationFrame(k):ok()};k()});
+  const wait=ms=>new Promise(r=>setTimeout(r,skip||rm?0:ms));
+  const setPh=i=>{el.dataset.ph=i;const x=SPH[i];ph.classList.remove('in');void ph.offsetWidth;ph.innerHTML=`<span style="--pc:${PCOL[x.p]}"></span><b>${PAR[x.p]}</b>`;ph.classList.add('in')};
+  /* night now: dawn then night. otherwise: night then dawn */
+  const run=async()=>{
+    if(nt){put(-.12);await wait(250);setPh(0);await tween(-.12,.1,1500);await wait(500);setPh(4);await tween(.1,1.16,1700)}
+    else{put(-.14);setPh(4);await wait(1600);setPh(0);await tween(-.14,.12,1900)}
     el.classList.add('end')};
   const done=run();
   const go2=()=>{if(left||!ready)return;left=true;el.classList.add('out');setTimeout(()=>{STACK=[];go(S.loc?'home':'onboard',{},false)},rm?0:400)};
-  const fin=()=>done.then(()=>setTimeout(()=>{ready=true;go2()},Math.max(skip?0:350,(rm?900:2100)-(Date.now()-t0))));
+  const fin=()=>done.then(()=>setTimeout(()=>{ready=true;go2()},Math.max(skip?0:500,(rm?900:4200)-(Date.now()-t0))));
   el.addEventListener('pointerdown',e=>{const r=el.getBoundingClientRect();const w=document.createElement('span');w.className='rip';w.style.left=(e.clientX-r.left)+'px';w.style.top=(e.clientY-r.top)+'px';el.appendChild(w);setTimeout(()=>w.remove(),1400);
     skip=true;if(navigator.vibrate)navigator.vibrate(5);setTimeout(()=>{ready=ready||Date.now()-t0>900;go2()},500)});
   if(S.loc)loadAll().then(fin).catch(()=>{G.online=false;fin()});else fin();
