@@ -1896,10 +1896,13 @@ AFTER.splash=()=>{
   const setPh=i=>{el.dataset.ph=i;const x=SPH[i];ph.classList.remove('in');void ph.offsetWidth;ph.innerHTML=`<span style="--pc:${PCOL[x.p]}"></span><b>${PAR[x.p]}</b>`;ph.classList.add('in')};
   /* night first, the sun rises at Fajr, then travels on to the next prayer. Before Isha: dawn then night */
   const nx=spNext();const ni=SPH.findIndex(x=>x.p===nx);
+  /* one continuous sweep: the phase (sky + label) changes as the sun passes each prayer */
+  const sweep=(fa,fb,ms,marks)=>{marks.forEach(([f,i])=>setTimeout(()=>{if(!skip)setPh(i)},Math.max(0,(f-fa)/(fb-fa))*ms*SPK*.8));return tween(fa,fb,ms)};
   const run=async()=>{
-    if(nx==='Isha'){put(-.12);await wait(300);setPh(0);await tween(-.12,.1,1900);await wait(700);setPh(3);await tween(.1,SPH[3].f,1900);await wait(500);setPh(4);await tween(SPH[3].f,1.16,1300)}
-    else{put(-.14);setPh(4);await wait(1900);setPh(0);await tween(-.14,SPH[0].f,2000);
-      if(ni>0){await wait(700);setPh(ni);await tween(SPH[0].f,SPH[ni].f,1700+ni*250)}}
+    if(nx==='Isha'){put(-.12);await wait(300);setPh(0);await sweep(-.12,1.16,3400,[[SPH[1].f,1],[SPH[2].f,2],[SPH[3].f,3],[1.03,4]]);if(skip)setPh(4)}
+    else{put(-.14);setPh(4);await wait(1900);
+      if(ni<=0){setPh(0);await tween(-.14,SPH[0].f,2000)}
+      else{const tf=SPH[ni].f;setPh(0);await sweep(-.14,tf,2600+ni*300,SPH.slice(1,ni+1).map((x,j)=>[x.f-(j+1===ni?.08:0),j+1]));if(skip)setPh(ni)}}
     el.classList.add('end')};
   const done=run();
   const go2=()=>{if(left||!ready)return;left=true;el.classList.add('out');setTimeout(()=>{STACK=[];go(S.loc?'home':'onboard',{},false)},rm?0:400)};
