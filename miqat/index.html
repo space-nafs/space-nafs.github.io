@@ -1458,6 +1458,38 @@ button.ap{color:#fff;font-family:var(--ui)}
 .nfp i b,.nfq i b{font:700 12px var(--num);transition:opacity .4s}
 .nfp i svg,.nfq i svg{position:absolute;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .6s ease .1s}
 .nfp.on{background:#fff;color:#2a3f5a}.nfp.on i b,.nfq.on i b{opacity:0}.nfp.on i svg,.nfq.on i svg{stroke-dashoffset:0}
+/* nawafil v4.1: alarms, week strip, celebration */
+.nvbl{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 9px;border-radius:15px;border:1px solid #ffffff33;background:#ffffff14;color:#ffffffb3;font:700 11.5px var(--num);cursor:pointer;flex:none;transition:all .5s}
+.nvbl.on{background:#ffffff2e;color:#fff;border-color:#ffffff59}
+.nva.dn .nvbl{display:none}
+.nva.cel::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,#ffffff40 50%,transparent 70%);transform:translateX(120%);animation:nfsw 1.8s ease forwards;pointer-events:none;z-index:1}
+@keyframes nfsw{to{transform:translateX(-120%)}}
+.nva.cel .nvok{animation:nfpop .9s cubic-bezier(.3,1.6,.5,1)}
+@keyframes nfpop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+.nfwk{margin:16px 12px 0;padding:14px 14px 10px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.nfwkh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.nfwkh b{font-size:14px}.nfwkh small{font-size:11px;color:color-mix(in srgb,var(--ink) 55%,var(--card))}
+.nfwkb{display:flex;gap:8px;margin-top:12px}
+.nfwkb button{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
+.nfwkb span{position:relative;width:100%;max-width:30px;height:64px;border-radius:10px;background:color-mix(in srgb,var(--ink) 7%,var(--card));overflow:hidden}
+.nfwkb i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--h)*100%);border-radius:10px;background:linear-gradient(180deg,#5f7c96,#33566b);transform-origin:bottom;animation:nfgrow 1.4s cubic-bezier(.3,.8,.3,1) both;animation-delay:var(--d);transition:height .9s cubic-bezier(.3,.8,.3,1)}
+.nfwkb .full i{background:linear-gradient(180deg,#7fb19f,#4f8a75)}
+.nfwkb .td span{box-shadow:0 0 0 2px color-mix(in srgb,#3d8fbf 45%,transparent)}
+.nfwkb small{font-size:9.5px;white-space:nowrap;color:color-mix(in srgb,var(--ink) 55%,var(--card))}.nfwkb .td small{color:var(--ink);font-weight:700}
+@keyframes nfgrow{from{transform:scaleY(0)}}
+.nfar .nfai{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;flex:none;margin-left:10px}
+.nfae{border-radius:22px;padding:14px;background:var(--g);color:#fff}
+.nfaeh{display:flex;align-items:center;gap:12px}.nfaeh>div{flex:1;min-width:0}.nfaeh b{display:block;font-size:16px}.nfaeh small{display:block;font-size:12px;opacity:.85;margin-top:2px}
+.nfab{width:46px;height:46px;border-radius:15px;background:#ffffff1f;padding:9px;box-sizing:border-box;flex:none}
+.nfaopt{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:14px;transition:opacity .5s}.nfaopt.off{opacity:.5}
+.nfaopt button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 6px;border-radius:14px;background:#ffffff14;border:1px solid #ffffff2e;color:#fff;cursor:pointer;transition:all .4s}
+.nfaopt button b{font:700 15px var(--num)}.nfaopt button small{font-size:10px;opacity:.8}
+.nfaopt button.on{background:#fff;color:#2a3f5a}
+.nfcel{position:absolute;inset:0;z-index:96;display:grid;place-items:center;padding:24px;background:#0d1626b3;animation:fd .6s}
+.nfcel.out{animation:nfbout .7s ease both}
+.nfcelc{width:100%;max-width:320px;text-align:center;padding:22px 20px 18px;border-radius:26px;background:linear-gradient(160deg,#24456e,#3e6ea8);color:#fff;animation:nfbin 1s cubic-bezier(.2,.8,.3,1) both}
+.nfcell{width:120px;height:120px;margin:-6px auto 4px}.nfcelc h3{margin:4px 0 8px;font:700 20px var(--disp)}.nfcelc p{margin:0;font-size:14px;line-height:1.9}.nfcelc small{display:block;opacity:.7;margin:4px 0 14px}
+#phone.tplay .nfwkb i{background:linear-gradient(180deg,#9a9da0,#6b6e71)}#phone.tplay .nfwkb .full i{background:linear-gradient(180deg,#c4c7c5,#9a9d9b)}#phone.tplay .nfcelc{background:#2d2e30}
+@media (prefers-reduced-motion:reduce){.nva.cel::before,.nfwkb i,.nfcelc{animation:none}}
 /* nawafil illustrations + reminders */
 .nv3hang{position:absolute;top:-8px;left:calc(50% - 72px);width:150px;height:262px;opacity:0;transition:opacity 1.6s ease;pointer-events:none}.nv3hang.on{opacity:.9}
 .nv3al{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:11px;font:600 11.5px var(--ui,inherit);background:#ffffff26;color:#fff;border:1px solid #ffffff2e;cursor:pointer}
@@ -2706,7 +2738,10 @@ function nafTap(x,el){const k=tzNow().key;const a=new Set(NAF[k]||[]);const on=!
   const dn=NAF[k];document.querySelectorAll(`[data-nk="${x}"]`).forEach(e=>e.classList.toggle('on',on));
   document.querySelectorAll('.nv3r,.nvx').forEach(c=>{const ks=c.dataset.ks.split(',');c.classList.toggle('dn',ks.every(q=>dn.includes(q)))});
   const rk=RAW.filter(r=>dn.includes(r.k)).reduce((s,r)=>s+r.n,0);const c=document.getElementById('nfc');if(c){c.textContent=rk;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
-  const xd=document.getElementById('nfx');if(xd)xd.textContent=['Duha','Asr-b','Witr'].filter(q=>dn.includes(q)).length}
+  const xd=document.getElementById('nfx');if(xd)xd.textContent=['Duha','Asr-b','Witr'].filter(q=>dn.includes(q)).length;
+  if(on){const cd=[...document.querySelectorAll('.nvx')].find(c=>c.dataset.ks.split(',').includes(x));if(cd&&cd.classList.contains('dn')){cd.classList.remove('cel');void cd.offsetWidth;cd.classList.add('cel')}}
+  const wt=document.getElementById('nfwtd');if(wt){wt.style.setProperty('--h',rk/12);wt.classList.toggle('full',rk===12)}
+  if(on&&rk===12)setTimeout(nafCelebrate,900)}
 function nafOpen(id){const c=document.getElementById('nx-'+id);if(!c)return;const o=c.classList.toggle('op');if(navigator.vibrate)navigator.vibrate(4)}
 /* nawafil v3: calm list + two daily hadiths about prayer */
 const SALAH_HD=[
@@ -2745,42 +2780,70 @@ function NIC(id,sz=26){const g={
  return `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${g}</svg>`}
 function nafPill(q,dn,cls='nfp'){const r=RAW.find(z=>z.k===q);const n=r?r.n:(q==='Asr-b'?4:q==='Witr'?1:2);const l=r?(r.n===2?'ركعتان':r.n+' ركعات')+' '+r.w+'ها':q==='Duha'?'ركعتان أو أكثر':q==='Witr'?'الوتر':'4 ركعات';
  return `<button class="${cls} ${dn.includes(q)?'on':''}" data-nk="${q}" onclick="event.stopPropagation();nafTap('${q}',this)"><i><b class="num">${n}</b><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><span>${l}</span></button>`}
-function nafBody(its,S2,ci,ni,dn,s){
+function nafBody(its,S2,ci,ni,dn,s,T){
  const sub=(it,i)=>{const cur=i===ci,nx=i===ni;const left=cur?((it.w[1]-s)%86400+86400)%86400:nx?it.w[0]-s:0;
    return cur?`<span class="nw"><i></i>الآن · ينتهي بعد <b class="num" id="nncd" data-e="${left}" data-t="${Date.now()}">⁦${fmtShort(left)}⁩</b></span>`:nx?`<span class="num">بعد ⁦${fmtShort(left)}⁩</span>`:`<span class="num">${it.tm}</span>`};
  const rw=its.map((it,i)=>[it,i]);const A=rw.filter(([it])=>!it.x),B=rw.filter(([it])=>it.x);
  {const card=([it,i])=>`<div class="nvx nva ${i===ci?'cur':''} ${S2[i].done?'dn':''}" data-ks="${it.ks.join(',')}" style="--g:${NGR[it.id]};--d:${i*60}ms" onclick="nafInfo('${it.id}')">
-   <div class="nvah"><span class="nvi">${NIC(it.id)}</span><div class="nvat"><b>${it.h}</b>${sub(it,i)}</div><span class="nvok">${I('check','14','stroke-width:3')}</span></div>
+   <div class="nvah"><span class="nvi">${NIC(it.id)}</span><div class="nvat"><b>${it.h}</b>${sub(it,i)}</div>${(()=>{const a=NAFAL.find(z=>z.k===it.id);const c=nafAlCfg(it.id);return `<button class="nvbl ${c.on?'on':''}" onclick="event.stopPropagation();nafAlEdit('${it.id}')" aria-label="منبّه">${I('bell','15')}${c.on?`<bdi class="num">${nafAlAt(a,T)}</bdi>`:''}</button>`})()}<span class="nvok">${I('check','14','stroke-width:3')}</span></div>
    <div class="nvap">${it.ks.map(q=>nafPill(q,dn)).join('')}</div></div>`;
   return `<div class="nv3sec"><h3>السنن الرواتب</h3><small>12 ركعة في اليوم</small></div><div class="nvas">${A.map(card).join('')}</div>
    <div class="nv3sec"><h3>نوافل مستحبة</h3><small>الضحى · قبل العصر · قيام الليل</small></div><div class="nvas">${B.map(card).join('')}</div>
-   <div class="swh">اضغط على الركعات بعد أدائها، وعلى البطاقة لعرض فضلها</div>`}
+   <div class="swh">اضغط على الركعات بعد أدائها، و🔔 لضبط المنبّه، وعلى البطاقة لعرض فضلها</div>`}
 }
-/* nawafil reminders (while the app is open) */
-const NAFAL=[{k:'raw',h:'السنن الرواتب',d:'بعد الأذان بـ 12 دقيقة، إن لم تُعلَّم بعد'},{k:'Duha',h:'صلاة الضحى',d:'بعد دخول وقتها بنصف ساعة'},{k:'Asr-b',h:'أربع قبل العصر',d:'عند أذان العصر'},{k:'Witr',h:'قيام الليل والوتر',d:'عند بداية الثلث الأخير من الليل'}];
+/* nawafil reminders, per nafila (while the app is open) */
+const NAFAL=[
+ {k:'Fajr',h:'سنة الفجر',ref:'Fajr',ks:['Fajr-b'],opt:[0,5,10,15,20],def:{on:true,m:5},b:'«ركعتا الفجر خيرٌ من الدنيا وما فيها»'},
+ {k:'Dhuhr',h:'سنة الظهر',ref:'Dhuhr',ks:['Dhuhr-b','Dhuhr-a'],opt:[0,10,15,20,30],def:{on:true,m:10},b:'4 ركعات قبلها وركعتان بعدها'},
+ {k:'Maghrib',h:'سنة المغرب',ref:'Maghrib',ks:['Maghrib-a'],opt:[5,10,15,20],def:{on:true,m:10},b:'ركعتان بعد صلاة المغرب'},
+ {k:'Isha',h:'سنة العشاء',ref:'Isha',ks:['Isha-a'],opt:[5,10,15,20,30],def:{on:true,m:15},b:'ركعتان بعد صلاة العشاء'},
+ {k:'Duha',h:'صلاة الضحى',ref:'DuhaS',ks:['Duha'],opt:[0,30,60,90,120],def:{on:true,m:30},b:'«ويجزئ من ذلك ركعتان يركعهما من الضحى»'},
+ {k:'Asr',h:'أربع قبل العصر',ref:'Asr',ks:['Asr-b'],opt:[0,3,5,10],def:{on:false,m:0},b:'«رحم الله امرأً صلى قبل العصر أربعاً»'},
+ {k:'Witr',h:'قيام الليل والوتر',ref:'Lastthird',ks:['Witr'],opt:[-60,-30,0,30],def:{on:true,m:0},b:'وقت التنزّل الإلهي، لا تنسَ قيام الليل والوتر'}];
 let NAFF=LS.get('naff',{});
-function nafAlN(){return NAFAL.filter(a=>S.nafAl&&S.nafAl[a.k]).length+'/'+NAFAL.length}
-function nafAlDue(T){const ts=x=>toSec(T[x]);const A=[];const al=S.nafAl||{};const raws=[['Fajr','سنة الفجر','ركعتان قبل الصلاة'],['Dhuhr','سنة الظهر','4 ركعات قبلها وركعتان بعدها'],['Maghrib','سنة المغرب','ركعتان بعد الصلاة'],['Isha','سنة العشاء','ركعتان بعد الصلاة']];
-  if(al.raw)raws.forEach(([p,h,b])=>A.push({id:'r'+p,t:ts(p)+720,ks:RAW.filter(r=>r.p===p).map(r=>r.k),h:'لا تنسَ '+h,b}));
-  if(al.Duha)A.push({id:'Duha',t:ts('Sunrise')+900+1800,ks:['Duha'],h:'وقت صلاة الضحى',b:'«يصبح على كل سُلامى من أحدكم صدقة… ويجزئ من ذلك ركعتان يركعهما من الضحى»'});
-  if(al['Asr-b'])A.push({id:'Asrb',t:ts('Asr')+30,ks:['Asr-b'],h:'أربع قبل العصر',b:'«رحم الله امرأً صلى قبل العصر أربعاً»'});
-  if(al.Witr)A.push({id:'Witr',t:ts('Lastthird'),ks:['Witr'],h:'الثلث الأخير من الليل',b:'وقت التنزّل الإلهي، لا تنسَ قيام الليل والوتر'});
-  return A}
-function nafAlCheck(st){if(!S.nafAl)return;const {now,T}=st;const s=now.secs;let k=now.key;const dn=NAF[k]||[];
-  for(const a of nafAlDue(T)){const t=((a.t%86400)+86400)%86400;let d=s-t;if(d<0)d+=86400;if(d>=120)continue;
-    const fk=k;const f=NAFF[fk]||[];if(f.includes(a.id))continue;
-    NAFF={[fk]:[...f,a.id]};LS.set('naff',NAFF);if(a.ks.every(q=>dn.includes(q)))continue;nafBanner(a.h,a.b)}}
+function nafAlCfg(k){if(!S.nafA)S.nafA={};if(!S.nafA[k]){const a=NAFAL.find(x=>x.k===k);const o=S.nafAl||{};let on=a.def.on;
+  if(['Fajr','Dhuhr','Maghrib','Isha'].includes(k)&&'raw'in o)on=!!o.raw;if(k==='Duha'&&'Duha'in o)on=!!o.Duha;if(k==='Asr'&&'Asr-b'in o)on=!!o['Asr-b'];if(k==='Witr'&&'Witr'in o)on=!!o.Witr;
+  S.nafA[k]={on,m:a.def.m}}return S.nafA[k]}
+function nafRef(a,T){return a.ref==='DuhaS'?toSec(T.Sunrise)+900:toSec(T[a.ref])}
+function nafAlAt(a,T){const t=(((nafRef(a,T)+nafAlCfg(a.k).m*60)%86400)+86400)%86400;return pad(Math.floor(t/3600))+':'+pad(Math.floor(t%3600/60))}
+function nafAlN(){return NAFAL.filter(a=>nafAlCfg(a.k).on).length+'/'+NAFAL.length}
+function nafMl(a,m){if(a.k==='Witr')return m===0?'عند الثلث الأخير':m<0?`قبله بـ ${-m} د`:`بعده بـ ${m} د`;const b=a.k==='Duha'?'دخول الوقت':'الأذان';return m===0?`عند ${b}`:`بعد ${b} بـ ${m} د`}
+function nafAlCheck(st){const {now,T}=st;const s=now.secs;const k=now.key;const dn=NAF[k]||[];
+  for(const a of NAFAL){const c=nafAlCfg(a.k);if(!c.on)continue;const t=(((nafRef(a,T)+c.m*60)%86400)+86400)%86400;let d=s-t;if(d<0)d+=86400;if(d>=120)continue;
+    const f=NAFF[k]||[];if(f.includes(a.k))continue;NAFF={[k]:[...f,a.k]};LS.set('naff',NAFF);if(a.ks.every(q=>dn.includes(q)))continue;
+    nafBanner(a.k==='Witr'?'الثلث الأخير من الليل':'حان وقت '+a.h,a.b)}}
 function nafBanner(h,b){sysNotify(h,b.replace(/[«»]/g,''));if(navigator.vibrate)navigator.vibrate([10,60,10]);
   document.querySelectorAll('.nfban').forEach(e=>e.remove());const ph=document.getElementById('phone');if(!ph)return;
   const e=document.createElement('button');e.className='nfban';e.innerHTML=`<span class="nfbi"></span><span class="nfbt"><b>${h}</b><small>${b}</small></span>`;
   e.onclick=()=>{e.remove();STACK=[];go('nawafil',{},false)};ph.appendChild(e);lotPlay(e.querySelector('.nfbi'),'nfbell',.55);
   setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),900)},9000)}
-function nafAlSheet(){askNotif();const el=sheet('تنبيهات النوافل',`<div class="nv3il bell" id="nfabl" aria-hidden="true"></div><div class="card" style="overflow:hidden">${NAFAL.map(a=>`<button class="srow" data-a="${a.k}"><span class="tx"><b>${a.h}</b><small>${a.d}</small></span><span class="tgl ${S.nafAl[a.k]?'on':''}"></span></button>`).join('')}</div>
-  <p class="muted" style="font-size:11.5px;padding:10px 4px;line-height:1.7">التنبيه يظهر بلطف أعلى الشاشة مع إشعار، ولا يظهر إن كنت قد علّمت النافلة. يعمل ما دام التطبيق مفتوحًا في المتصفح.</p>
-  <button class="btn navy" id="nfatest" style="margin-top:4px">${I('bell','18')} تجربة التنبيه</button>`);
+function nafRer(){const sc=document.getElementById('nsc');const t=sc?sc.scrollTop:0;render();const s2=document.getElementById('nsc');if(s2)s2.scrollTop=t}
+function nafAlSheet(){askNotif();const st=state();const T=st?st.T:null;
+  const el=sheet('منبّهات النوافل',`<div class="nv3il bell" id="nfabl" aria-hidden="true"></div><div class="card" style="overflow:hidden">${NAFAL.map(a=>{const c=nafAlCfg(a.k);return `<button class="srow nfar" data-a="${a.k}"><span class="nfai" style="background:${NGR[a.k]}">${NIC(a.k,18)}</span><span class="tx"><b>${a.h}</b><small>${c.on?`${nafMl(a,c.m)}${T?` · <bdi class="num">${nafAlAt(a,T)}</bdi>`:''}`:'متوقف'}</small></span>${I('chevL','16','opacity:.5')}</button>`}).join('')}</div>
+  <p class="muted" style="font-size:11.5px;padding:10px 4px;line-height:1.7">اضغط على أي نافلة لتشغيل منبّهها واختيار وقته. يظهر التنبيه بلطف أعلى الشاشة مع إشعار، ولا يظهر إن كنت قد علّمتها. يعمل ما دام التطبيق مفتوحًا.</p>`);
   lotPlay(el.querySelector('#nfabl'),'nfbell',.55);
-  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const k=b.dataset.a;S.nafAl[k]=!S.nafAl[k];save();b.querySelector('.tgl').classList.toggle('on',S.nafAl[k]);const n=document.getElementById('nfaln');if(n)n.textContent=nafAlN();if(navigator.vibrate)navigator.vibrate(6)});
-  el.querySelector('#nfatest').onclick=()=>{el.remove();setTimeout(()=>nafBanner('وقت صلاة الضحى','«ويجزئ من ذلك ركعتان يركعهما من الضحى» رواه مسلم'),400)}}
+  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{el.remove();nafAlEdit(b.dataset.a)})}
+function nafAlEdit(k){askNotif();const a=NAFAL.find(x=>x.k===k);if(!a)return;const st=state();const T=st?st.T:null;const c=nafAlCfg(k);
+  const body=()=>`<div class="nfae" style="--g:${NGR[k]}"><div class="nfaeh"><span class="nfab" id="nfab"></span><div><b>${a.h}</b><small id="nfat">${c.on?`سيرنّ ${nafMl(a,c.m)}${T?` · <bdi class="num">${nafAlAt(a,T)}</bdi>`:''}`:'المنبّه متوقف'}</small></div>
+   <button class="tgl ${c.on?'on':''}" id="nfaon" aria-label="تشغيل المنبّه"></button></div>
+   <div class="nfaopt ${c.on?'':'off'}">${a.opt.map(m=>`<button class="${c.m===m?'on':''}" data-m="${m}"><b class="num">${T?(()=>{const t=(((nafRef(a,T)+m*60)%86400)+86400)%86400;return pad(Math.floor(t/3600))+':'+pad(Math.floor(t%3600/60))})():m}</b><small>${nafMl(a,m)}</small></button>`).join('')}</div></div>
+   <button class="btn navy" id="nfatest" style="margin-top:12px">${I('bell','18')} جرّب المنبّه الآن</button>`;
+  const el=sheet('منبّه '+a.h,body());
+  const bind=()=>{lotPlay(el.querySelector('#nfab'),'nfbell',.55);
+    el.querySelector('#nfaon').onclick=()=>{c.on=!c.on;save();if(navigator.vibrate)navigator.vibrate(c.on?[8,40,8]:6);el.querySelector('.scroll').innerHTML=body();bind();nafRer()};
+    el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{c.m=+b.dataset.m;c.on=true;save();if(navigator.vibrate)navigator.vibrate(6);el.querySelector('.scroll').innerHTML=body();bind();nafRer()});
+    el.querySelector('#nfatest').onclick=()=>{el.remove();setTimeout(()=>nafBanner(k==='Witr'?'الثلث الأخير من الليل':'حان وقت '+a.h,a.b),400)}};
+  bind()}
+/* week strip + celebration */
+function nafWeek(){const k=tzNow().key;const out=[];for(let o=-6;o<=0;o++){const d=addDays(k,o);const dn=NAF[d]||[];const rk=RAW.filter(r=>dn.includes(r.k)).reduce((a,r)=>a+r.n,0);out.push({d,rk,o})}return out}
+function nafWeekHTML(){const w=nafWeek();const best=w.filter(x=>x.rk===12).length;
+  return `<div class="nfwk"><div class="nfwkh"><b>أسبوعك مع الرواتب</b><small>${best?`<bdi class="num">${best}</bdi> ${best===1?'يوم مكتمل':'أيام مكتملة'}`:'أكمل 12 ركعة لتمتلئ العمود'}</small></div>
+   <div class="nfwkb">${w.map((x,i)=>`<button class="${x.o===0?'td':''} ${x.rk===12?'full':''}" ${x.o===0?'id="nfwtd"':''} style="--h:${x.rk/12};--d:${i*90}ms" onclick="toast('${WD[wdOf(x.d)]}: ${x.rk} من 12 ركعة')"><span><i></i></span><small>${WD[wdOf(x.d)].replace(/^ال/,'')}</small></button>`).join('')}</div></div>`}
+function nafCelebrate(){const k=tzNow().key;const c=LS.get('nafcel','');if(c===k)return;LS.set('nafcel',k);
+  const ph=document.getElementById('phone');if(!ph)return;const e=document.createElement('div');e.className='nfcel';
+  e.innerHTML=`<div class="nfcelc"><div class="nfcell" id="nfcell"></div><h3>أتممت 12 ركعة اليوم</h3><p>«من صلّى اثنتي عشرة ركعة في يوم وليلة بُني له بهن بيت في الجنة»</p><small>رواه مسلم</small><button class="btn white">الحمد لله</button></div>`;
+  e.onclick=ev=>{if(ev.target===e||ev.target.tagName==='BUTTON'){e.classList.add('out');setTimeout(()=>e.remove(),700)}};ph.appendChild(e);
+  setTimeout(()=>lotPlay(e.querySelector('#nfcell'),'seal',.7),350);if(navigator.vibrate)navigator.vibrate([10,80,10,80,20])}
 SCREENS.nawafil=()=>{const st=state();const k=tzNow().key;const dn=NAF[k]||[];
   if(!st)return `<div class="pt light" style="flex:1;display:flex;flex-direction:column;min-height:0"><div class="hdr"><h1>النوافل</h1></div><div class="scroll"></div>${nav('nawafil')}</div>`;
   const {T,now}=st;const s=now.secs;const rk=RAW.filter(r=>dn.includes(r.k)).reduce((a,r)=>a+r.n,0);const sk=nafStreak();
@@ -2802,16 +2865,16 @@ SCREENS.nawafil=()=>{const st=state();const k=tzNow().key;const dn=NAF[k]||[];
     ${night?'<div class="stars"></div>':'<div class="deco"></div>'}
     <span class="nv3hang" data-l="nfhang" aria-hidden="true"></span>
     <div class="nv3top"><h1>النوافل</h1><div class="nv3sum"><b class="num" id="nfc">${rk}</b><span>/ 12 ركعة من الرواتب</span></div></div>
-    <div class="nv3chips">${sk?`<span>${I('check','12')} ${sk} ${sk===1?'يوم متتالٍ':'أيام متتالية'}</span>`:''}<span>${I('spark','12')} المستحبات <bdi dir="ltr" class="num"><b id="nfx">${xn}</b>/3</bdi></span><button class="nv3al" onclick="nafAlSheet()"><span class="nv3bell" id="nfbell">${I('bell','13')}</span>التنبيهات <bdi dir="ltr" class="num" id="nfaln">${nafAlN()}</bdi></button></div>
+    <div class="nv3chips">${sk?`<span>${I('check','12')} ${sk} ${sk===1?'يوم متتالٍ':'أيام متتالية'}</span>`:''}<span>${I('spark','12')} المستحبات <bdi dir="ltr" class="num"><b id="nfx">${xn}</b>/3</bdi></span><button class="nv3al" onclick="nafAlSheet()"><span class="nv3bell" id="nfbell">${I('bell','13')}</span>المنبّهات <bdi dir="ltr" class="num" id="nfaln">${nafAlN()}</bdi></button></div>
     <div class="nv3hd" id="nhw" onclick="nafHd(NHI+1)">
      <div class="nhl">${I('spark','12')} حديثا اليوم عن الصلاة</div>
      <div class="nhs">${hd.map((h,j)=>`<div class="nfh ${j===0?'on':''}"><p>${h[0]}</p><small>${h[1]}</small></div>`).join('')}</div>
      <div class="nhd"><i class="on"></i><i></i></div>
     </div>
    </div>
-   ${nafBody(its,S2,ci,ni,dn,s)}
+   ${nafWeekHTML()}${nafBody(its,S2,ci,ni,dn,s,T)}
   </div>${nav('nawafil')}</div>`};
-AFTER.nawafil=()=>{lotBg(document.querySelector('.nv3hang'),'nfhang');const bl=document.getElementById('nfbell');if(bl)setTimeout(()=>{if(bl.isConnected){bl.innerHTML='';lotPlay(bl,'nfbell',.55)}},900);NHI=0;clearInterval(NHT);NHT=setInterval(()=>{if(!document.getElementById('nhw')){clearInterval(NHT);return}nafHd(NHI+1)},12000);
+AFTER.nawafil=()=>{const nc=document.getElementById('nfc');if(nc&&!R.params._cu){R.params._cu=1;const to=+nc.textContent;let v=0;nc.textContent=0;const st0=performance.now();const step=t=>{const p=Math.min(1,(t-st0)/1400);nc.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1&&nc.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)}lotBg(document.querySelector('.nv3hang'),'nfhang');const bl=document.getElementById('nfbell');if(bl)setTimeout(()=>{if(bl.isConnected){bl.innerHTML='';lotPlay(bl,'nfbell',.55)}},900);NHI=0;clearInterval(NHT);NHT=setInterval(()=>{if(!document.getElementById('nhw')){clearInterval(NHT);return}nafHd(NHI+1)},12000);
   const w=document.getElementById('nhw');if(w){let x0=null;w.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});w.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){nafHd(NHI+1);clearInterval(NHT)}},{passive:true})}
   if(R.params._sc)return;R.params._sc=1;const c=document.querySelector('.nv3r.cur');const sc=document.getElementById('nsc');if(!c||!sc)return;
   setTimeout(()=>{const y=c.offsetTop-sc.clientHeight*.45;if(y>40)sc.scrollTo({top:y,behavior:'smooth'})},700)};
