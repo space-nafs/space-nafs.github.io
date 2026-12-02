@@ -1496,6 +1496,24 @@ button.ap{color:#fff;font-family:var(--ui)}
 .nv3h .nfwkb small{color:#ffffffa6}.nv3h .nfwkb .td small{color:#fff}.nv3h .nfwkb .td span{box-shadow:0 0 0 2px #ffffffb3}
 /* nawafil illustrations + reminders */
 .nv3hang{position:absolute;top:-8px;left:calc(50% - 72px);width:150px;height:262px;opacity:0;transition:opacity 1.6s ease;pointer-events:none}.nv3hang.on{opacity:.9}
+/* nawafil stats grid */
+.nfst{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.nfsc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;padding:10px 10px 11px;border-radius:16px;background:#ffffff17;border:1px solid #ffffff1f;color:#fff;font:inherit;font-size:14px;line-height:1.35;text-align:start;cursor:default}
+button.nfsc{cursor:pointer;justify-content:flex-start}.nfsi svg,.nfsi>div{max-width:16px;max-height:16px}button.nfsc:active{transform:scale(.97)}
+.nfsi{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:#ffffff1f;margin-bottom:4px}.nfsi svg{width:14px!important;height:14px!important}
+.nfsc bdi{margin-bottom:4px;display:flex;direction:ltr;align-items:baseline;gap:1px;line-height:1}.nfsc bdi b{font:700 20px var(--num)}.nfsc bdi b.bump{animation:nbump .7s ease}.nfsc bdi em{font:500 11px var(--num);font-style:normal;opacity:.65}
+.nfsc small{font-size:10.5px;line-height:1.5;margin-top:2px;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.nfsb{display:block;width:100%;height:3px;border-radius:2px;background:#ffffff1f;margin-top:auto;overflow:hidden}.nfsb i{display:block;height:100%;border-radius:2px;background:#ffffffcc;transition:width .9s cubic-bezier(.3,.8,.3,1)}
+#phone.tplay .nfsb i{background:#c4c7c5}
+.nv3top{align-items:center}
+.otd{position:relative;margin-top:16px;padding:14px 16px 13px;border-radius:20px;background:#ffffff14;border:1px solid #ffffff1f;color:#fff;transition:opacity .45s ease,transform .45s ease}.otd.sw{opacity:0;transform:translateY(4px)}
+.otd[onclick]{cursor:pointer}
+.otdl{display:flex;align-items:center;gap:6px;font-size:11px;opacity:.75}.otdl svg{width:13px;height:13px}
+.otd h3{margin:8px 0 4px;font-size:16px;font-weight:700;line-height:1.4}
+.otd p{margin:0;font-size:12.5px;line-height:1.75;opacity:.85}
+.otdf{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.otdf:empty{display:none}
+.otdy{font-size:10.5px;padding:3px 9px;border-radius:9px;background:#ffffff1a;opacity:.9}
+.otdd{display:flex;gap:4px;margin-inline-start:auto}.otdd i{width:5px;height:5px;border-radius:50%;background:#ffffff4d}.otdd i.on{background:#fff;width:12px;border-radius:3px}
 .nv3al{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:11px;font:600 11.5px var(--ui,inherit);background:#ffffff26;color:#fff;border:1px solid #ffffff2e;cursor:pointer}
 .nv3bell{width:16px;height:16px;display:grid;place-items:center}.nv3bell svg{width:16px!important;height:16px!important}
 .nv3il{width:96px;height:96px;margin:0 auto 6px;opacity:0;transition:opacity 1s}.nv3il.on,.nv3il.lon{opacity:1}
@@ -2741,8 +2759,8 @@ function nafState(it,s,dn){const [a,b]=it.w;const inW=a<=b?s>=a&&s<b:s>=a||s<b;c
 function nafTap(x,el){const k=tzNow().key;const a=new Set(NAF[k]||[]);const on=!a.has(x);on?(a.add(x),lotPop()):a.delete(x);NAF[k]=[...a];LS.set('naf',NAF);if(navigator.vibrate)navigator.vibrate(on?[8,40,8]:6);
   const dn=NAF[k];document.querySelectorAll(`[data-nk="${x}"]`).forEach(e=>e.classList.toggle('on',on));
   document.querySelectorAll('.nv3r,.nvx').forEach(c=>{const ks=c.dataset.ks.split(',');c.classList.toggle('dn',ks.every(q=>dn.includes(q)))});
-  const rk=RAW.filter(r=>dn.includes(r.k)).reduce((s,r)=>s+r.n,0);const c=document.getElementById('nfc');if(c){c.textContent=rk;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
-  const xd=document.getElementById('nfx');if(xd)xd.textContent=['Duha','Asr-b','Witr'].filter(q=>dn.includes(q)).length;
+  const rk=RAW.filter(r=>dn.includes(r.k)).reduce((s,r)=>s+r.n,0);const c=document.getElementById('nfc');if(c){c.textContent=rk;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');const cb=document.getElementById('nfcb');if(cb)cb.style.width=rk/12*100+'%'}
+  const xd=document.getElementById('nfx');const xv=['Duha','Asr-b','Witr'].filter(q=>dn.includes(q)).length;if(xd)xd.textContent=xv;const xb=document.getElementById('nfxb');if(xb)xb.style.width=xv/3*100+'%';
   if(on){const cd=[...document.querySelectorAll('.nvx')].find(c=>c.dataset.ks.split(',').includes(x));if(cd&&cd.classList.contains('dn')){cd.classList.remove('cel');void cd.offsetWidth;cd.classList.add('cel')}}
   const wt=document.getElementById('nfwtd');if(wt){wt.style.setProperty('--h',rk/12);wt.classList.toggle('full',rk===12)}
   if(on&&rk===12)setTimeout(nafCelebrate,900)}
@@ -2843,6 +2861,65 @@ function nafWeek(){const k=tzNow().key;const out=[];for(let o=-6;o<=0;o++){const
 function nafWeekHTML(){const w=nafWeek();const best=w.filter(x=>x.rk===12).length;
   return `<div class="nfwk"><div class="nfwkh"><b>أسبوعك مع الرواتب</b><small>${best?`<bdi class="num">${best}</bdi> ${best===1?'يوم مكتمل':'أيام مكتملة'}`:'أكمل 12 ركعة لتمتلئ العمود'}</small></div>
    <div class="nfwkb">${w.map((x,i)=>`<button class="${x.o===0?'td':''} ${x.rk===12?'full':''}" ${x.o===0?'id="nfwtd"':''} style="--h:${x.rk/12};--d:${i*90}ms" onclick="toast('${WD[wdOf(x.d)]}: ${x.rk} من 12 ركعة')"><span><i></i></span><small>${WD[wdOf(x.d)].replace(/^ال/,'')}</small></button>`).join('')}</div></div>`}
+/* on this day in Islamic history: [hijri month, day (0 = whole month), year AH (negative = before Hijra), title, line] */
+const OTD=[
+[1,1,1,'بداية السنة الهجرية','اعتمد عمر بن الخطاب رضي الله عنه التأريخ بالهجرة، وجعل المحرّم أول شهور السنة.'],
+[1,10,0,'يوم عاشوراء','اليوم الذي نجّى الله فيه موسى عليه السلام وقومه من فرعون، فصامه النبي ﷺ وأمر بصيامه.'],
+[1,0,7,'غزوة خيبر','خرج النبي ﷺ إلى خيبر في المحرّم، وفيها قال: «لأعطينّ الراية غدًا رجلًا يحبّ الله ورسوله».'],
+[2,0,2,'غزوة الأبواء (ودّان)','أول غزوة خرج فيها النبي ﷺ بنفسه، في صفر من السنة الثانية.'],
+[3,12,1,'وصول النبي ﷺ إلى المدينة','بعد هجرته من مكة، فاستقبله الأنصار وبنى المسجد النبوي.'],
+[3,12,11,'وفاة النبي ﷺ','انتقل رسول الله ﷺ إلى الرفيق الأعلى يوم الاثنين، على المشهور عند أهل السير.'],
+[5,0,8,'غزوة مؤتة','أول مواجهة مع الروم، استشهد فيها زيد وجعفر وابن رواحة رضي الله عنهم.'],
+[5,20,857,'فتح القسطنطينية','دخلها السلطان محمد الفاتح بعد حصار دام نحو 53 يومًا.'],
+[6,22,13,'وفاة أبي بكر الصديق رضي الله عنه','أول الخلفاء الراشدين، تُوفي بعد خلافة دامت سنتين وأشهرًا، ودُفن بجوار النبي ﷺ.'],
+[7,0,9,'غزوة تبوك','آخر غزوات النبي ﷺ، خرج فيها في رجب في حرّ شديد، وتُسمّى غزوة العسرة.'],
+[7,27,583,'تحرير بيت المقدس','دخل صلاح الدين الأيوبي القدس بعد معركة حطين، وعادت إلى المسلمين.'],
+[8,0,2,'فرض صيام رمضان','فُرض صيام شهر رمضان في شعبان من السنة الثانية للهجرة.'],
+[9,17,2,'غزوة بدر الكبرى','يوم الفرقان، نصر الله فيه المسلمين وهم قلّة على قريش.'],
+[9,20,8,'فتح مكة','دخل النبي ﷺ مكة فاتحًا وطهّر الكعبة من الأصنام وعفا عن أهلها.'],
+[9,21,40,'وفاة علي بن أبي طالب رضي الله عنه','رابع الخلفاء الراشدين، تُوفي متأثرًا بطعنته في الكوفة.'],
+[9,25,658,'معركة عين جالوت','انتصر فيها المسلمون بقيادة قطز على المغول وأوقفوا زحفهم.'],
+[9,28,92,'معركة وادي لكة','انتصر فيها طارق بن زياد، وفُتح بها باب الأندلس.'],
+[10,1,0,'عيد الفطر','يوم فرح المسلمين بعد إتمام صيام رمضان.'],
+[10,15,3,'غزوة أُحد','استشهد فيها حمزة عمّ النبي ﷺ، على المشهور في تاريخها.'],
+[10,0,5,'غزوة الخندق (الأحزاب)','حفر المسلمون الخندق بمشورة سلمان الفارسي، وردّ الله الأحزاب بغيظهم.'],
+[11,0,6,'صلح الحديبية','سمّاه الله فتحًا مبينًا، ونزلت فيه سورة الفتح.'],
+[12,8,0,'يوم التروية','يتوجّه فيه الحجاج إلى منى استعدادًا ليوم عرفة.'],
+[12,9,10,'يوم عرفة في حجة الوداع','نزل فيه قوله تعالى: ﴿اليوم أكملت لكم دينكم وأتممت عليكم نعمتي﴾.'],
+[12,10,0,'عيد الأضحى','يوم النحر، أعظم الأيام عند الله.'],
+[12,18,35,'استشهاد عثمان بن عفان رضي الله عنه','ثالث الخلفاء الراشدين وجامع المصحف، قُتل في بيته وهو يقرأ القرآن.'],
+];
+function hjToday(){const k=tzNow().key;const[y,m,d]=k.split('-').map(Number);const row=(G.month[y+'-'+m]||[]).find(x=>+x.date.gregorian.day===d);
+  if(row&&row.date.hijri)return{m:row.date.hijri.month.number,d:+row.date.hijri.day,y:+row.date.hijri.year};
+  try{const dt=new Date(Date.UTC(y,m-1,d+(S.hijriAdj||0),12));const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'}).formatToParts(dt);const g=t=>+(p.find(x=>x.type===t)||{}).value;return{m:g('month'),d:g('day'),y:parseInt(p.find(x=>x.type==='year').value)}}catch(e){return null}}
+let OTDI=0;
+/* live events from events.api.islamic.network, cached per Hijri day; the local list above is only the offline fallback */
+const OTDAPI='https://events.api.islamic.network/v1';
+const hasAr=t=>{t=String(t||'');const a=(t.match(/[\u0600-\u06FF]/g)||[]).length;return a>0&&a>=t.replace(/\s/g,'').length*.5};
+const pickL=o=>!o?'':typeof o==='string'?o:(o.ar||o.en||o['ar-Latn']||Object.values(o)[0]||'');
+const mdTxt=t=>String(t||'').replace(/<[^>]+>/g,'').replace(/[*_#>`]|\[([^\]]*)\]\([^)]*\)/g,(m,x)=>x||'').replace(/\s+/g,' ').trim();
+function otdDesc(d){if(!d)return '';if(d.ar)return mdTxt(pickL(d.ar.raw?d.ar.raw:d.ar));const r=mdTxt(d.raw||d.html||'');if(hasAr(r))return r;
+  const spans=String(d.html||'').match(/<span lang="ar">([\s\S]*?)<\/span>/g);return spans?mdTxt(spans.join(' ')):''}
+function otdMap(e){if(!e)return null;const t=e.title||e.name;const ti=t&&t.ar?t.ar:pickL(t);if(!ti)return null;const ds=otdDesc(e.description);
+  const dt=e.date||{};return [+dt.month||0,+dt.day||0,e.year&&e.year.hijri?+e.year.hijri:0,mdTxt(ti),ds.length>220?ds.slice(0,ds.lastIndexOf(' ',215))+'…':ds,e.slug||'']}
+async function otdJ(u){const r=await fetch(OTDAPI+u);if(!r.ok)throw 0;const j=await r.json();return j.data}
+async function otdFetch(){const h=hjToday();if(!h)return;const key=h.m+'-'+h.d;const c=LS.get('otd',null);if(c&&c.k===key&&c.t>Date.now()-864e5*3)return;
+  try{let d=await otdJ(`/calendar/${h.m}/${h.d}`);let arr=Array.isArray(d)?d:(d&&(d.events||d.items))||[];let mode='day',n=0;
+    if(!arr.length){const k=tzNow().key.split('-');const t=await otdJ(`/calendar/today?date=${k[2]}-${k[1]}-${k[0]}`).catch(()=>null);const nx=t&&(t.next&&(t.next.event||t.next.events&&t.next.events[0]||t.next));
+      if(nx&&(nx.title||nx.name)){arr=[nx];mode='next';const dm=nx.date||{};n=Math.round(((dm.month-h.m)*29.5+(dm.day-h.d)+354)%354)||0}}
+    let l=arr.map(otdMap).filter(Boolean).slice(0,6);
+    for(const e of l.slice(0,3))if(!e[4]&&e[5]){try{const f=otdMap(await otdJ('/events/'+e[5]));if(f){e[4]=f[4];if(!e[2])e[2]=f[2]}}catch(x){}}
+    if(!l.length)return;LS.set('otd',{k:key,t:Date.now(),mode,n,l});
+    const el=document.getElementById('otd');if(el){el.classList.add('sw');setTimeout(()=>{if(el.isConnected)el.outerHTML=otdHTML()},450)}}catch(e){}}
+function otdList(){const h=hjToday();if(!h)return null;const c=LS.get('otd',null);if(c&&c.k===h.m+'-'+h.d&&c.l&&c.l.length)return{h,mode:c.mode,l:c.l.map(e=>e[1]?e:[h.m,h.d].concat(e.slice(2))),n:c.n};const ex=OTD.filter(e=>e[0]===h.m&&e[1]===h.d);if(ex.length)return{h,mode:'day',l:ex};
+  const mo=OTD.filter(e=>e[0]===h.m&&e[1]===0);if(mo.length)return{h,mode:'month',l:mo};
+  const doy=(m,d)=>(m-1)*29.5+d;const t=doy(h.m,h.d);let best=null,bd=999;OTD.forEach(e=>{if(!e[1])return;let dd=doy(e[0],e[1])-t;if(dd<=0)dd+=354;if(dd<bd){bd=dd;best=e}});return{h,mode:'next',l:[best],n:Math.round(bd)}}
+function otdHTML(){const o=otdList();if(!o||!o.l[0])return '';const e=o.l[OTDI%o.l.length];
+  const lab=o.mode==='day'?`في مثل هذا اليوم · <bdi class="num">${o.h.d}</bdi> ${HM[o.h.m-1]}`:o.mode==='month'?`في مثل هذا الشهر · ${HM[o.h.m-1]}`:`حدث قادم · <bdi class="num">${e[1]}</bdi> ${HM[e[0]-1]} (بعد <bdi class="num">${o.n}</bdi> ${o.n<=10?'أيام':'يومًا'})`;
+  const yr=e[2]>0?`<span class="otdy"><bdi class="num">${e[2]}</bdi>هـ · قبل <bdi class="num">${o.h.y-e[2]}</bdi> سنة</span>`:'';
+  if(!e[0])e[0]=o.h.m;return `<div class="otd" id="otd" ${o.l.length>1?'onclick="OTDI++;const n=document.getElementById(\'otd\');n.classList.add(\'sw\');setTimeout(()=>{n.outerHTML=otdHTML()},450)"':''}>
+   <div class="otdl">${I('book','13')}<span>${lab}</span></div><h3>${esc(e[3])}</h3>${e[4]?`<p>${esc(e[4])}</p>`:''}
+   <div class="otdf">${yr}${o.l.length>1?`<span class="otdd">${o.l.map((_,i)=>`<i class="${i===OTDI%o.l.length?'on':''}"></i>`).join('')}</span>`:''}</div></div>`}
 function nafCelebrate(){const k=tzNow().key;const c=LS.get('nafcel','');if(c===k)return;LS.set('nafcel',k);
   const ph=document.getElementById('phone');if(!ph)return;const e=document.createElement('div');e.className='nfcel';
   e.innerHTML=`<div class="nfcelc"><div class="nfcell" id="nfcell"></div><h3>أتممت 12 ركعة اليوم</h3><p>«من صلّى اثنتي عشرة ركعة في يوم وليلة بُني له بهن بيت في الجنة»</p><small>رواه مسلم</small><button class="btn white">الحمد لله</button></div>`;
@@ -2868,13 +2945,18 @@ SCREENS.nawafil=()=>{const st=state();const k=tzNow().key;const dn=NAF[k]||[];
    <div class="hero pt ahh ahx nfx nv3h sky-${sky} ${night?'night':'day'}">
     ${night?'<div class="stars"></div>':'<div class="deco"></div>'}
     <span class="nv3hang" data-l="nfhang" aria-hidden="true"></span>
-    <div class="nv3top"><h1>النوافل</h1><div class="nv3sum"><b class="num" id="nfc">${rk}</b><span>/ 12 ركعة من الرواتب</span></div></div>
-    <div class="nv3chips">${sk?`<span>${I('check','12')} ${sk} ${sk===1?'يوم متتالٍ':'أيام متتالية'}</span>`:''}<span>${I('spark','12')} المستحبات <bdi dir="ltr" class="num"><b id="nfx">${xn}</b>/3</bdi></span><button class="nv3al" onclick="nafAlSheet()"><span class="nv3bell" id="nfbell">${I('bell','13')}</span>المنبّهات <bdi dir="ltr" class="num" id="nfaln">${nafAlN()}</bdi></button></div>
-    ${nafWeekHTML()}
+    <div class="nv3top"><h1>النوافل</h1></div>
+    <div class="nfst">
+     <div class="nfsc"><span class="nfsi">${I('check','14')}</span><bdi dir="ltr" class="num"><b id="nfc">${rk}</b><em>/12</em></bdi><small>ركعة اليوم</small><span class="nfsb"><i id="nfcb" style="width:${rk/12*100}%"></i></span></div>
+     <div class="nfsc"><span class="nfsi">${I('spark','14')}</span><bdi dir="ltr" class="num"><b id="nfx">${xn}</b><em>/3</em></bdi><small>المستحبات</small><span class="nfsb"><i id="nfxb" style="width:${xn/3*100}%"></i></span></div>
+     <div class="nfsc"><span class="nfsi">${I('cal','14')}</span><bdi dir="ltr" class="num"><b>${sk}</b><em>/7</em></bdi><small>${sk===1?'يوم متتالٍ':'أيام متتالية'}</small><span class="nfsb"><i style="width:${Math.min(sk,7)/7*100}%"></i></span></div>
+     <button class="nfsc" onclick="nafAlSheet()" aria-label="المنبّهات"><span class="nfsi" id="nfbell">${I('bell','14')}</span><bdi dir="ltr" class="num" id="nfaln"><b>${NAFAL.filter(a=>nafAlCfg(a.k).on).length}</b><em>/${NAFAL.length}</em></bdi><small>المنبّهات</small><span class="nfsb"><i style="width:${NAFAL.filter(a=>nafAlCfg(a.k).on).length/NAFAL.length*100}%"></i></span></button>
+    </div>
+    ${otdHTML()}
    </div>
    ${nafBody(its,S2,ci,ni,dn,s,T)}
   </div>${nav('nawafil')}</div>`};
-AFTER.nawafil=()=>{const nc=document.getElementById('nfc');if(nc&&!R.params._cu){R.params._cu=1;const to=+nc.textContent;let v=0;nc.textContent=0;const st0=performance.now();const step=t=>{const p=Math.min(1,(t-st0)/1400);nc.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1&&nc.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)}lotBg(document.querySelector('.nv3hang'),'nfhang');const bl=document.getElementById('nfbell');if(bl)setTimeout(()=>{if(bl.isConnected){bl.innerHTML='';lotPlay(bl,'nfbell',.55)}},900);NHI=0;clearInterval(NHT);NHT=setInterval(()=>{if(!document.getElementById('nhw')){clearInterval(NHT);return}nafHd(NHI+1)},12000);
+AFTER.nawafil=()=>{otdFetch();const nc=document.getElementById('nfc');if(nc&&!R.params._cu){R.params._cu=1;const to=+nc.textContent;let v=0;nc.textContent=0;const st0=performance.now();const step=t=>{const p=Math.min(1,(t-st0)/1400);nc.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1&&nc.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)}lotBg(document.querySelector('.nv3hang'),'nfhang');const bl=document.getElementById('nfbell');if(bl)setTimeout(()=>{if(bl.isConnected){bl.innerHTML='';lotPlay(bl,'nfbell',.55)}},900);NHI=0;clearInterval(NHT);NHT=setInterval(()=>{if(!document.getElementById('nhw')){clearInterval(NHT);return}nafHd(NHI+1)},12000);
   const w=document.getElementById('nhw');if(w){let x0=null;w.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});w.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){nafHd(NHI+1);clearInterval(NHT)}},{passive:true})}
   if(R.params._sc)return;R.params._sc=1;const c=document.querySelector('.nv3r.cur');const sc=document.getElementById('nsc');if(!c||!sc)return;
   setTimeout(()=>{const y=c.offsetTop-sc.clientHeight*.45;if(y>40)sc.scrollTo({top:y,behavior:'smooth'})},700)};
