@@ -1549,6 +1549,26 @@ button.nfsc{cursor:pointer;justify-content:flex-start}.nfsi svg,.nfsi>div{max-wi
 .nkd i.on{background:var(--pc)}
 #phone.dark .nkq{background:color-mix(in srgb,var(--pc) 10%,var(--card))}
 @media (prefers-reduced-motion:reduce){.nk{transition:none}.nk .ks.kx i{animation:none}}
+/* nawafil v5b: dark gradient (old colours), compact, equal cards */
+.nk{width:172px;padding:12px;gap:9px;align-items:stretch;border:0;background:var(--g);color:#fff;box-shadow:0 8px 18px -6px color-mix(in srgb,var(--pc) 55%,transparent)}
+.nkc{padding:6px calc(50% - 86px) 14px;align-items:stretch}
+.nkt{display:flex;align-items:center;gap:9px;min-width:0}
+.nk .ki{width:40px;height:40px;border-radius:13px;margin:0;flex:none;box-shadow:0 0 0 1px #ffffff26}
+.nkn{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.nk .kn{font-size:13px;color:#fff;overflow:hidden;text-overflow:ellipsis}
+.nk .kt{font:700 15px var(--num);color:#ffffffd9}.nk .kt.lg{font-size:11.5px;padding:0}
+.nkm{display:flex;align-items:center;gap:5px}
+.nk .ks{margin:0;height:22px;padding:0 8px;font-size:10px;color:#fff;background:#ffffff1f;flex:1;justify-content:center;min-width:0;overflow:hidden}
+.nk .ks.ok{background:#7fb19f}.nk .ks.kx{background:#ffffff33}
+.nkb{position:static;flex:none;height:22px;padding:0 7px;background:#ffffff1f;color:#ffffffb3}.nkb.on{color:#fff}
+.nkp{flex-direction:row;padding:0;margin-top:auto;gap:6px}
+.nkq{flex:1;justify-content:center;gap:5px;padding:6px 4px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff14;color:#fff;font-size:11.5px}
+.nkq i{width:20px;height:20px;border-color:currentColor;color:#fff}.nkq i b{font-size:10.5px}
+.nkq.on{background:#fff;color:#2a3f5a;border-color:transparent}.nkq.on i{border-color:currentColor;color:#2a3f5a}
+.nkok{top:8px;left:8px;right:auto;width:18px;height:18px;background:#7fb19f}
+.nk.dn{box-shadow:0 0 0 2px #7fb19f,0 8px 18px -6px color-mix(in srgb,var(--pc) 55%,transparent)}
+#phone.dark .nkq{background:#ffffff14}
+#phone.tplay .nk{background:linear-gradient(135deg,#3a3c3f,#55585b)}
 .nv3al{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:11px;font:600 11.5px var(--ui,inherit);background:#ffffff26;color:#fff;border:1px solid #ffffff2e;cursor:pointer}
 .nv3bell{width:16px;height:16px;display:grid;place-items:center}.nv3bell svg{width:16px!important;height:16px!important}
 .nv3il{width:96px;height:96px;margin:0 auto 6px;opacity:0;transition:opacity 1s}.nv3il.on,.nv3il.lon{opacity:1}
@@ -2845,12 +2865,14 @@ function nafBody(its,S2,ci,ni,dn,s,T){
    if(cur){const left=((it.w[1]-s)%86400+86400)%86400;return `<span class="ks kx"><i></i>ينتهي بعد <b class="num" id="nncd" data-e="${left}" data-t="${Date.now()}">⁦${fmtShort(left)}⁩</b></span>`}
    if(nx)return `<span class="ks">بعد ⁦${fmtShort(it.w[0]-s)}⁩</span>`;
    return `<span class="ks">${z.past?'مضى وقتها':'لاحقًا'}</span>`};
+ const kp=q=>{const r=RAW.find(z=>z.k===q);const n=r?r.n:(q==='Asr-b'?4:q==='Witr'?1:2);const l=r?r.w+'ها':q==='Duha'?'الضحى':q==='Witr'?'الوتر':'قبلها';
+   return `<button class="nkq ${dn.includes(q)?'on':''}" data-nk="${q}" onclick="event.stopPropagation();nafTap('${q}',this)"><i><b class="num">${n}</b><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><span>${l}</span></button>`};
  const card=([it,i])=>{const a=NAFAL.find(z=>z.k===it.id);const c=nafAlCfg(it.id);
-   return `<div class="nk nvk ${i===ci?'cur':''} ${S2[i].done?'dn':''}" data-ks="${it.ks.join(',')}" data-id="${it.id}" style="--pc:${it.pc}" onclick="nafInfo('${it.id}')">
-    <button class="nkb ${c.on?'on':''}" onclick="event.stopPropagation();nafAlEdit('${it.id}')" aria-label="منبّه">${I('bell','12')}${c.on?`<bdi class="num">${nafAlAt(a,T)}</bdi>`:''}</button>
-    <span class="nkok">${I('check','12','stroke-width:3')}</span>
-    <span class="ki sc">${PSc(SC[it.id],i===ci)}</span><span class="kn">${it.h}</span><span class="kt num ${String(it.tm).length>6?'lg':''}">${it.tm}</span>${stat(it,i)}
-    <div class="nkp">${it.ks.map(q=>nafPill(q,dn,'nkq')).join('')}</div></div>`};
+   return `<div class="nk nvk ${i===ci?'cur':''} ${S2[i].done?'dn':''}" data-ks="${it.ks.join(',')}" data-id="${it.id}" style="--pc:${it.pc};--g:${NGR[it.id]}" onclick="nafInfo('${it.id}')">
+    <span class="nkok">${I('check','11','stroke-width:3')}</span>
+    <div class="nkt"><span class="ki sc">${PSc(SC[it.id],i===ci)}</span><div class="nkn"><span class="kn">${it.h}</span><span class="kt num ${String(it.tm).length>6?'lg':''}">${it.tm}</span></div></div>
+    <div class="nkm">${stat(it,i)}<button class="nkb ${c.on?'on':''}" onclick="event.stopPropagation();nafAlEdit('${it.id}')" aria-label="منبّه">${I('bell','11')}${c.on?`<bdi class="num">${nafAlAt(a,T)}</bdi>`:''}</button></div>
+    <div class="nkp">${it.ks.map(kp).join('')}</div></div>`};
  const rk=RAW.filter(r=>dn.includes(r.k)).reduce((a,r)=>a+r.n,0);const xn=['Duha','Asr-b','Witr'].filter(q=>dn.includes(q)).length;
  const head=(t,sm,v,n,id)=>`<div class="pdh nkh"><div><h3>${t}</h3><small>${sm}</small></div><div class="pdr" id="${id}" style="--v:${v/n}"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15" pathLength="100"/></svg><b class="num"><span>${v}</span><small>/${n}</small></b></div></div>`;
  const car=(L,id)=>{const f=L.find(([,i])=>i===ci)||L.find(([,i])=>i===ni)||L.find(([,i])=>!S2[i].done)||L[0];setTimeout(()=>nkInit(id,f[0].id),40);
